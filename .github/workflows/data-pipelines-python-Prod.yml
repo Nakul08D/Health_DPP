@@ -1,0 +1,59 @@
+name: data-pipelines-python-Prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag version to deploy (e.g., v1.0.0)"
+        required: true
+        type: string
+
+jobs:
+  check-membership:
+    name: Authorize DevOps Team Membership
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if user is in DevOps Team
+        uses: TheModdingInquisition/actions-team-membership@1.0.1
+        id: check-membership
+        with:
+          team: "DevOps"
+          token: ${{ secrets.PAT_TOKEN }}
+
+  Build-Deploy-Prod:
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-east-1
+    permissions:
+      contents: read
+      id-token: write
+    needs: check-membership
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ secrets.OIDC_AWS_ROLE_NAME }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Build Docker image
+        run: |
+          docker build -t 529088256236.dkr.ecr.us-east-1.amazonaws.com/data-pipelines-python-prod:${{ github.event.inputs.tag }} \
+            -t 529088256236.dkr.ecr.us-east-1.amazonaws.com/data-pipelines-python-prod:latest .
+
+      - name: Push Docker image to ECR
+        run: |
+          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 529088256236.dkr.ecr.us-east-1.amazonaws.com
+          docker push 529088256236.dkr.ecr.us-east-1.amazonaws.com/data-pipelines-python-prod:${{ github.event.inputs.tag }}
+          docker push 529088256236.dkr.ecr.us-east-1.amazonaws.com/data-pipelines-python-prod:latest
+
+      - name: Deploy to ECS
+        run: |
+          aws ecs update-service --cluster Data-Pipeline-Python-Prod --service data-pipelines-python-Prod-service-yud1evuo --force-new-deployment
+
+      - name: Cleanup Docker images
+        run: |
+          docker image prune -a -f

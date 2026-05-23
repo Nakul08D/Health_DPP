@@ -1,0 +1,24 @@
+name: Branch Freshness
+
+on:
+  pull_request:
+    branches: [dev]
+
+jobs:
+  check:
+    name: branch-is-current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check branch is up to date with dev
+        run: |
+          git fetch origin dev
+          if git merge-base --is-ancestor origin/dev HEAD; then
+            echo "Branch includes latest dev."
+          else
+            echo "::error::This branch is behind dev. Please merge or rebase dev into your branch before merging."
+            exit 1
+          fi

@@ -1,0 +1,445 @@
+{
+  "fileFormat": "excel",
+  "fileExtension": ".xlsx",
+  "hasHeader": true,
+  "fileNameTemplate": "QualexaMemberimport{date}_{timestamp}",
+  "sheetName": "Sheet1",
+  "headers": [
+    "CardHolderID",
+    "PersonCode",
+    "Relationship",
+    "LastName",
+    "FirstName",
+    "MiddleName",
+    "Suffix",
+    "Gender",
+    "DOB",
+    "SSN",
+    "Addr1",
+    "Addr2",
+    "City",
+    "State",
+    "Zip",
+    "Homephone",
+    "ARType",
+    "EffectiveStart",
+    "EffectiveEnd",
+    "EmployeeStatus",
+    "EmployeeStatusDetail",
+    "PrintCard",
+    "PrintCardDate",
+    "ExternalID",
+    "ARDelete",
+    "Secondary Coverage Only",
+    "Suspend",
+    "EmployeeStatusStart",
+    "Client ID",
+    "EmployeeLocation",
+    "EmployeeLocationDetail",
+    "EmployeeLocationStart",
+    "Coverage Level Code",
+    "AlternateID",
+    "OtherStatus",
+    "OtherStatusDetail",
+    "OtherStatusStart",
+    "COBRA",
+    "OtherStatus2",
+    "OtherStatusDetail2",
+    "OtherStatusStart2",
+    "OtherStatus3",
+    "OtherStatusDetail3",
+    "OtherStatusStart3",
+    "Medicare Indicator",
+    "Medicare ID",
+    "Medicare Plan",
+    "Medicare Effective Date",
+    "Email Address",
+    "Mailing Addr1",
+    "Mailing Addr2",
+    "Mailing City",
+    "Mailing State",
+    "Mailing Zip",
+    "Employee Status Effective End",
+    "Other Status Effective End",
+    "Other Status Effective End 2",
+    "Other Status Effective End 3",
+    "Employee Location Effective End",
+    "Marital Status",
+    "Hire Date"
+  ],
+  "field_mappings": {
+    "CardHolderID": {
+      "source": "CardHolderID",
+      "required": true,
+      "max_length": 20
+    },
+    "PersonCode": {
+      "source": "PersonCode",
+      "required": false,
+      "max_length": 2,
+      "format": "zero_padded"
+    },
+    "Relationship": {
+      "source": "Relationship",
+      "required": true,
+      "max_length": 1,
+      "valid_values": ["1", "2", "3"]
+    },
+    "LastName": {
+      "source": "LastName",
+      "required": true,
+      "max_length": 50
+    },
+    "FirstName": {
+      "source": "FirstName",
+      "required": true,
+      "max_length": 50
+    },
+    "MiddleName": {
+      "source": "MiddleName",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "Suffix": {
+      "source": "Suffix",
+      "required": false,
+      "max_length": 10,
+      "default": ""
+    },
+    "Gender": {
+      "source": "Gender",
+      "required": false,
+      "max_length": 1,
+      "valid_values": ["M", "F"]
+    },
+    "DOB": {
+      "source": "DOB",
+      "required": true,
+      "format": "MM/DD/YYYY"
+    },
+    "SSN": {
+      "source": "SSN",
+      "required": false,
+      "max_length": 9,
+      "format": "digits_only"
+    },
+    "Addr1": {
+      "source": "Addr1",
+      "required": false,
+      "max_length": 100
+    },
+    "Addr2": {
+      "source": "Addr2",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "City": {
+      "source": "City",
+      "required": false,
+      "max_length": 50
+    },
+    "State": {
+      "source": "State",
+      "required": false,
+      "max_length": 2
+    },
+    "Zip": {
+      "source": "Zip",
+      "required": false,
+      "max_length": 10
+    },
+    "Homephone": {
+      "source": "Homephone",
+      "required": false,
+      "max_length": 15,
+      "format": "digits_only",
+      "default": ""
+    },
+    "ARType": {
+      "source": "ARType",
+      "required": true,
+      "max_length": 20,
+      "default": "NWAECH"
+    },
+    "EffectiveStart": {
+      "source": "EffectiveStart",
+      "required": true,
+      "format": "MM/DD/YYYY"
+    },
+    "EffectiveEnd": {
+      "source": "EffectiveEnd",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "EmployeeStatus": {
+      "source": "EmployeeStatus",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "EmployeeStatusDetail": {
+      "source": "EmployeeStatusDetail",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "PrintCard": {
+      "source": "PrintCard",
+      "required": false,
+      "max_length": 10,
+      "default": ""
+    },
+    "PrintCardDate": {
+      "source": "PrintCardDate",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "ExternalID": {
+      "source": "ExternalID",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "ARDelete": {
+      "source": "ARDelete",
+      "required": false,
+      "max_length": 10,
+      "default": ""
+    },
+    "Secondary Coverage Only": {
+      "source": "Secondary Coverage Only",
+      "required": false,
+      "max_length": 10,
+      "default": ""
+    },
+    "Suspend": {
+      "source": "Suspend",
+      "required": false,
+      "max_length": 10,
+      "default": ""
+    },
+    "EmployeeStatusStart": {
+      "source": "EmployeeStatusStart",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Client ID": {
+      "source": "Client ID",
+      "required": true,
+      "max_length": 20
+    },
+    "EmployeeLocation": {
+      "source": "EmployeeLocation",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "EmployeeLocationDetail": {
+      "source": "EmployeeLocationDetail",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "EmployeeLocationStart": {
+      "source": "EmployeeLocationStart",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Coverage Level Code": {
+      "source": "Coverage Level Code",
+      "required": false,
+      "max_length": 20,
+      "default": ""
+    },
+    "AlternateID": {
+      "source": "AlternateID",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "OtherStatus": {
+      "source": "OtherStatus",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "OtherStatusDetail": {
+      "source": "OtherStatusDetail",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "OtherStatusStart": {
+      "source": "OtherStatusStart",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "COBRA": {
+      "source": "COBRA",
+      "required": false,
+      "max_length": 10,
+      "default": ""
+    },
+    "OtherStatus2": {
+      "source": "OtherStatus2",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "OtherStatusDetail2": {
+      "source": "OtherStatusDetail2",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "OtherStatusStart2": {
+      "source": "OtherStatusStart2",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "OtherStatus3": {
+      "source": "OtherStatus3",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "OtherStatusDetail3": {
+      "source": "OtherStatusDetail3",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "OtherStatusStart3": {
+      "source": "OtherStatusStart3",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Medicare Indicator": {
+      "source": "Medicare Indicator",
+      "required": false,
+      "max_length": 10,
+      "default": ""
+    },
+    "Medicare ID": {
+      "source": "Medicare ID",
+      "required": false,
+      "max_length": 20,
+      "default": ""
+    },
+    "Medicare Plan": {
+      "source": "Medicare Plan",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "Medicare Effective Date": {
+      "source": "Medicare Effective Date",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Email Address": {
+      "source": "Email Address",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "Mailing Addr1": {
+      "source": "Mailing Addr1",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "Mailing Addr2": {
+      "source": "Mailing Addr2",
+      "required": false,
+      "max_length": 100,
+      "default": ""
+    },
+    "Mailing City": {
+      "source": "Mailing City",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "Mailing State": {
+      "source": "Mailing State",
+      "required": false,
+      "max_length": 2,
+      "default": ""
+    },
+    "Mailing Zip": {
+      "source": "Mailing Zip",
+      "required": false,
+      "max_length": 10,
+      "default": ""
+    },
+    "Employee Status Effective End": {
+      "source": "Employee Status Effective End",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Other Status Effective End": {
+      "source": "Other Status Effective End",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Other Status Effective End 2": {
+      "source": "Other Status Effective End 2",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Other Status Effective End 3": {
+      "source": "Other Status Effective End 3",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Employee Location Effective End": {
+      "source": "Employee Location Effective End",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    },
+    "Marital Status": {
+      "source": "Marital Status",
+      "required": false,
+      "max_length": 20,
+      "default": ""
+    },
+    "Hire Date": {
+      "source": "Hire Date",
+      "required": false,
+      "format": "MM/DD/YYYY",
+      "default": ""
+    }
+  },
+  "validation_rules": {
+    "required_fields": [
+      "CardHolderID",
+      "Relationship",
+      "LastName",
+      "FirstName",
+      "DOB",
+      "ARType",
+      "EffectiveStart",
+      "Client ID"
+    ],
+    "date_format": "MM/DD/YYYY",
+    "gender_values": ["M", "F"],
+    "relationship_values": ["1", "2", "3"]
+  }
+}
+

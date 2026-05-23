@@ -1,0 +1,330 @@
+{
+  "fileFormat": "txt",
+  "fileExtension": ".txt",
+  "hasHeader": true,
+  "fileNameTemplate": "RXCLAIMS_{date}",
+  "delimiter": "\t",
+  "headers": [
+    "Claim_ID",
+    "Insured_ID",
+    "Patient_First_Name",
+    "Patient_Last_Name",
+    "Patient_Birth_Date",
+    "Patient_SSN",
+    "Patient_Relationship_to_Insured",
+    "Insured_First_Name",
+    "Insured_Last_Name",
+    "Insured_Birth_Date",
+    "Insured_SSN",
+    "Provider_ID",
+    "Network_ID",
+    "Advice_To_Pay",
+    "Procedure_Code",
+    "Place_Of_Service",
+    "Service_Date",
+    "Service_Thru",
+    "Billed_Price",
+    "Plan_Price",
+    "Co_Pay_Amt",
+    "Deductible_Amt",
+    "Co_Ins_Amt",
+    "Paid_Amt",
+    "Drug_Code",
+    "Prescription_Date",
+    "Fill_Date",
+    "Drug_Quantity",
+    "Unit_Of_Measure",
+    "Days_Supply",
+    "Prescription_Number",
+    "Refill_Indicator",
+    "Unit_Dose",
+    "Dispense_As_Written",
+    "Pharmacy_Name",
+    "Formulary_Indicator",
+    "Mail_Order_Indicator",
+    "Brand_Indicator",
+    "Prescriber_ID",
+    "Ex_Code1",
+    "Ex_Code2",
+    "Ex_Code3",
+    "Dispensing_Fee",
+    "Ingredient_Cost"
+  ],
+  "field_mappings": {
+    "Claim_ID": {
+      "source": "claim_number",
+      "required": false,
+      "max_length": 32,
+      "default": ""
+    },
+    "Insured_ID": {
+      "source": "submitted_cardholder_id",
+      "required": true,
+      "max_length": 32,
+      "default": ""
+    },
+    "Patient_First_Name": {
+      "source": "patient_first_name",
+      "required": true,
+      "max_length": 25,
+      "default": ""
+    },
+    "Patient_Last_Name": {
+      "source": "patient_last_name",
+      "required": true,
+      "max_length": 25,
+      "default": ""
+    },
+    "Patient_Birth_Date": {
+      "source": "date_of_birth",
+      "required": true,
+      "format": "YYYYMMDD",
+      "default": ""
+    },
+    "Patient_SSN": {
+      "source": "patient_ssn",
+      "required": false,
+      "max_length": 9,
+      "default": ""
+    },
+    "Patient_Relationship_to_Insured": {
+      "source": "patient_relationship_code",
+      "required": false,
+      "max_length": 2,
+      "default": ""
+    },
+    "Insured_First_Name": {
+      "source": "",
+      "required": false,
+      "max_length": 25,
+      "default": ""
+    },
+    "Insured_Last_Name": {
+      "source": "",
+      "required": false,
+      "max_length": 25,
+      "default": ""
+    },
+    "Insured_Birth_Date": {
+      "source": "",
+      "required": false,
+      "format": "YYYYMMDD",
+      "default": ""
+    },
+    "Insured_SSN": {
+      "source": "",
+      "required": false,
+      "max_length": 9,
+      "default": ""
+    },
+    "Provider_ID": {
+      "source": "",
+      "required": true,
+      "max_length": 9,
+      "default": "2324903179"
+    },
+    "Network_ID": {
+      "source": "",
+      "required": true,
+      "max_length": 10,
+      "default": "PBM"
+    },
+    "Advice_To_Pay": {
+      "source": "",
+      "required": true,
+      "default": "1"
+    },
+    "Procedure_Code": {
+      "source": "",
+      "required": true,
+      "max_length": 8,
+      "default": "RX"
+    },
+    "Place_Of_Service": {
+      "source": "",
+      "required": true,
+      "max_length": 5,
+      "default": "01"
+    },
+    "Service_Date": {
+      "source": "date_of_service",
+      "required": true,
+      "format": "YYYYMMDD",
+      "default": ""
+    },
+    "Service_Thru": {
+      "source": "date_of_service",
+      "required": true,
+      "format": "YYYYMMDD",
+      "default": ""
+    },
+    "Billed_Price": {
+      "source": "usual_and_customary_charge",
+      "required": true,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Plan_Price": {
+      "source": "total_amount_paid",
+      "required": true,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Co_Pay_Amt": {
+      "source": "amount_of_copay",
+      "required": true,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Deductible_Amt": {
+      "source": "amount_applied_to_periodic_deductible",
+      "required": true,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Co_Ins_Amt": {
+      "source": "amount_of_coinsurance",
+      "required": true,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Paid_Amt": {
+      "source": "plan_pay_amount",
+      "required": false,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Drug_Code": {
+      "source": "ndc",
+      "required": false,
+      "max_length": 20,
+      "default": ""
+    },
+    "Prescription_Date": {
+      "source": "date_prescription_written",
+      "required": false,
+      "format": "YYYYMMDD",
+      "default": ""
+    },
+    "Fill_Date": {
+      "source": "date_of_service",
+      "required": false,
+      "format": "YYYYMMDD",
+      "default": ""
+    },
+    "Drug_Quantity": {
+      "source": "quantity_dispensed",
+      "required": false,
+      "format": "decimal_2",
+      "default": ""
+    },
+    "Unit_Of_Measure": {
+      "source": "",
+      "required": false,
+      "max_length": 2,
+      "default": ""
+    },
+    "Days_Supply": {
+      "source": "days_supply",
+      "required": false,
+      "default": ""
+    },
+    "Prescription_Number": {
+      "source": "prescription_service_reference_number",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "Refill_Indicator": {
+      "source": "",
+      "required": false,
+      "default": ""
+    },
+    "Unit_Dose": {
+      "source": "",
+      "required": false,
+      "default": ""
+    },
+    "Dispense_As_Written": {
+      "source": "daw",
+      "required": false,
+      "max_length": 1,
+      "default": ""
+    },
+    "Pharmacy_Name": {
+      "source": "pharmacy_name",
+      "required": false,
+      "max_length": 128,
+      "default": ""
+    },
+    "Formulary_Indicator": {
+      "source": "",
+      "required": false,
+      "max_length": 1,
+      "default": ""
+    },
+    "Mail_Order_Indicator": {
+      "source": "",
+      "required": false,
+      "max_length": 1,
+      "default": ""
+    },
+    "Brand_Indicator": {
+      "source": "multi_source",
+      "required": false,
+      "max_length": 1,
+      "default": ""
+    },
+    "Prescriber_ID": {
+      "source": "",
+      "required": false,
+      "max_length": 32,
+      "default": ""
+    },
+    "Ex_Code1": {
+      "source": "",
+      "required": false,
+      "max_length": 6,
+      "default": ""
+    },
+    "Ex_Code2": {
+      "source": "",
+      "required": false,
+      "max_length": 6,
+      "default": ""
+    },
+    "Ex_Code3": {
+      "source": "",
+      "required": false,
+      "max_length": 6,
+      "default": ""
+    },
+    "Dispensing_Fee": {
+      "source": "dispensing_fee_paid",
+      "required": false,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Ingredient_Cost": {
+      "source": "ingredient_cost_paid",
+      "required": false,
+      "format": "decimal_2",
+      "default": "0.00"
+    }
+  },
+  "validation_rules": {
+    "required_fields": [
+      "Insured_ID",
+      "Patient_First_Name",
+      "Patient_Last_Name",
+      "Patient_Birth_Date",
+      "Service_Date",
+      "Service_Thru",
+      "Billed_Price",
+      "Plan_Price",
+      "Co_Pay_Amt",
+      "Deductible_Amt",
+      "Co_Ins_Amt"
+    ]
+  }
+}

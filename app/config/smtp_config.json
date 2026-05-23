@@ -1,0 +1,49 @@
+{
+  "smtp_settings": {
+    "secret_name": "qualexa/dev/smtp/office365/config",
+    "secret_keys": {
+      "smtp_host": "host",
+      "smtp_port": "port",
+      "smtp_username": "username",
+      "smtp_password": "password"
+    },
+    "email_settings": {
+      "from_email": "noreply@healthy-ms.com",
+      "from_name": "Qualexa Data Pipeline",
+      "subject_template": "Diagnosis and Procedure Report - {date}",
+      "body_template": "Please find attached the Diagnosis and Procedure Report for your review and records.\n\nTotal Records: {record_count}\n\nThis is an automated message. Please do not reply.",
+      "to_emails": [
+        "balapts1@gmail.com",
+        "balasundaramc.ss@smartdatainc.net"
+      ],
+      "cc_emails": [],
+      "bcc_emails": [],
+      "attachment_name_template": "DiagnosisProcedureClaim_{date}_{timestamp}.csv"
+    },
+    "environment_specific": {
+      "local": {
+        "to_emails": [
+          "balapts1@gmail.com",
+          "balasundaramc.ss@smartdatainc.net"
+        ],
+        "subject_prefix": "[LOCAL] "
+      },
+      "development": {
+        "to_emails": [
+          "balapts1@gmail.com",
+           "balasundaramc.ss@smartdatainc.net"
+        ],
+        "subject_prefix": "[DEV] "
+      },
+      "production": {
+        "to_emails": [
+          "Ksnyder@qualexahealthcare.com",
+           "reporting@qualexahealthcare.com"
+
+        ],
+        "subject_prefix": ""
+      }
+    }
+  }
+}
+

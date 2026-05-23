@@ -1,0 +1,197 @@
+{
+  "fileFormat": "text",
+  "fileExtension": ".txt",
+  "hasHeader": true,
+  "fileNameTemplate": "MX_Eligibility_{date}_{timestamp}",
+  "delimiter": "|",
+  "headers": [
+    "SSN",
+    "SubscriberSSN",
+    "LastName",
+    "FirstName",
+    "MiddleName",
+    "DateOfBirth",
+    "Gender",
+    "Relationship",
+    "Address1",
+    "Address2",
+    "City",
+    "State",
+    "PostalCode",
+    "CountryCode",
+    "Email",
+    "HomePhone",
+    "WorkPhone",
+    "CellPhone",
+    "GroupNumber",
+    "GroupName",
+    "InsuranceType",
+    "PlanId",
+    "PlanCoverageTier",
+    "EffectiveDate",
+    "TerminationDate",
+    "MemberNumber",
+    "PersonNumber"
+  ],
+ "field_mappings": {
+  "SSN": {
+    "source": "SSN",
+    "required": false,
+    "max_length": 9,
+    "format": "digits_only"
+  },
+  "SubscriberSSN": {
+    "source": "SubscriberSSN",
+    "required": false,
+    "max_length": 9,
+    "format": "digits_only"
+  },
+  "LastName": {
+    "source": "LastName",
+    "required": true,
+    "max_length": 50
+  },
+  "FirstName": {
+    "source": "FirstName",
+    "required": true,
+    "max_length": 50
+  },
+  "MiddleName": {
+    "source": "MiddleName",
+    "required": false,
+    "max_length": 50,
+    "default": ""
+  },
+  "DateOfBirth": {
+    "source": "DateOfBirth",
+    "required": true,
+    "format": "YYYYMMDD"
+  },
+  "Gender": {
+    "source": "Gender",
+    "required": false,
+    "max_length": 1,
+    "valid_values": ["M","F","U"]
+  },
+  "Relationship": {
+    "source": "Relationship",
+    "required": true,
+    "max_length": 2,
+    "valid_values": ["1", "2", "3"]
+  },
+  "Address1": {
+    "source": "Address1",
+    "required": true,
+    "max_length": 100
+  },
+  "Address2": {
+    "source": "Address2",
+    "required": false,
+    "max_length": 100,
+    "default": ""
+  },
+  "City": {
+    "source": "City",
+    "required": true,
+    "max_length": 50
+  },
+  "State": {
+    "source": "State",
+    "required": true,
+    "max_length": 2
+  },
+  "PostalCode": {
+    "source": "PostalCode",
+    "required": false,
+    "max_length": 9,
+    "format": "digits_only"
+  },
+  "CountryCode": {
+    "source": "CountryCode",
+    "required": false,
+    "max_length": 5
+  },
+  "Email": {
+    "source": "Email",
+    "required": false,
+    "max_length": 100
+  },
+  "HomePhone": {
+    "source": "HomePhone",
+    "required": false,
+    "max_length": 10,
+    "format": "digits_only"
+  },
+  "WorkPhone": {
+    "source": "WorkPhone",
+    "required": false,
+    "max_length": 10,
+    "format": "digits_only"
+  },
+  "CellPhone": {
+    "source": "CellPhone",
+    "required": false,
+    "max_length": 10,
+    "format": "digits_only"
+  },
+  "GroupNumber": {
+    "source": "GroupNumber",
+    "required": true,
+    "max_length": 7
+  },
+  "GroupName": {
+    "source": "GroupName",
+    "required": true,
+    "max_length": 100
+  },
+  "InsuranceType": {
+    "source": "InsuranceType",
+    "required": true,
+    "max_length": 3,
+    "format": "map_values",
+    "valid_values": ["MED", "DEN", "VIS"],
+    "map_values": {"MRX": "MED", "UNK": "MED", "RX": "MED"},
+    "default": "MED"
+  },
+  "PlanId": {
+    "source": "PlanId",
+    "required": false,
+    "max_length": 50
+  },
+  "PlanCoverageTier": {
+    "source": "PlanCoverageTier",
+    "required": true,
+    "max_length": 3,
+    "format": "map_values",
+    "valid_values": ["EMP", "ES", "EC", "FAM"],
+    "map_values": {"EM": "EMP", "FA": "FAM", "IN":"EMP"}
+  },
+  "EffectiveDate": {
+    "source": "EffectiveDate",
+    "required": true,
+    "format": "YYYYMMDD"
+  },
+  "TerminationDate": {
+    "source": "TerminationDate",
+    "required": false,
+    "format": "YYYYMMDD",
+    "default": ""
+  },
+  "MemberNumber": {
+    "source": "MemberNumber",
+    "required": true,
+    "max_length": 10
+  },
+  "PersonNumber": {
+    "source": "PersonNumber",
+    "required": false,
+    "max_length": 2,
+    "format":"zero_padded",
+    "valid_values": ["00", "01", "02"]
+  }
+},
+  "validation_rules": {
+    "required_fields": []
+  }
+}
+

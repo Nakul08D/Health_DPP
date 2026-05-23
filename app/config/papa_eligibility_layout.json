@@ -1,0 +1,849 @@
+{
+  "file_name_pattern": "HMI_Eligibility{test_suffix}_{date}.csv",
+  "headers": [
+    "ORGANIZATION",
+    "BUSINESS",
+    "BUSINESS_TYPE",
+    "MEMBER_ID",
+    "RELATIONSHIP",
+    "FIRST_NAME",
+    "MIDDLE_INITIAL",
+    "LAST_NAME",
+    "DOB",
+    "GENDER",
+    "ADDRESS_LN_1",
+    "ADDRESS_LN_2",
+    "CITY",
+    "STATE",
+    "ZIP",
+    "COUNTY",
+    "PHONE_1",
+    "PHONE_2",
+    "PHONE_3",
+    "PHONE_4",
+    "EMAIL",
+    "LANGUAGE",
+    "RACE",
+    "ETHNICITY",
+    "HEARING_IMPAIRED",
+    "VISUALLY_IMPAIRED",
+    "WHEELCHAIR_BOUND",
+    "LENGTH_OF_TIME_WITH_PLAN",
+    "OREC",
+    "MEDICAID_DUAL_STATUS_CODE",
+    "LOW_INCOME_SUBSIDY_CODE",
+    "HEALTH_PLAN",
+    "PLAN_TYPE",
+    "PLAN_ID",
+    "PLAN_PHONE",
+    "PCP_NAME",
+    "PCP_ADDRESS",
+    "PCP_CITY",
+    "PCP_STATE",
+    "PCP_ZIP",
+    "PCP_PHONE",
+    "PBP",
+    "SUBSCRIBER_ID",
+    "LINE_OF_BUSINESS",
+    "BENEFIT_DATE_ACTIVE",
+    "BENEFIT_DATE_INACTIVE",
+    "DNC_IND",
+    "PLAN_RISK_FLAG",
+    "COUNTY_CODE",
+    "MAIN_GROUP_NAME",
+    "MAIN_GROUP_NO",
+    "INS_GROUP_ID",
+    "MEDICARE_NUM",
+    "BARCODE_ID",
+    "STROKE",
+    "CANCER",
+    "DIABETES",
+    "HEART_DISEASE",
+    "HYPERTENSION",
+    "ALZHEIMERS_DISEASE",
+    "KIDNEY_DISEASE",
+    "SP_NEEDS_PLAN_CARE_MGMT",
+    "RHEUM_ARTHRITIS_MGMT",
+    "ARTHRITIS",
+    "CHRONIC_BRONCHITIS",
+    "ASTHMA",
+    "DEPRESSION",
+    "EMPHYSEMA",
+    "AWV",
+    "HRA",
+    "PAIN_ASSESSMENT",
+    "DIABETES_EYE_EXAM",
+    "DIABETES_KIDNEY_FUNCTION",
+    "DIABETES_A1C",
+    "DIABETES_NEPHROPATHY_TEST",
+    "DIABETES_STATIN",
+    "HEART_DISEASE_STATIN",
+    "MED_REVIEW",
+    "MED_ADHERENCE_DIABETES",
+    "MED_ADHERENCE_HYPERTENSION",
+    "MED_ADHERENCE_CHOLESTEROL",
+    "BREAST_CANCER_SCREENING",
+    "COLORECTAL_CANCER_SCREENING",
+    "CERVICAL_CANCER_SCREENING",
+    "OSTEOPOROSIS_MGMT_WOMEN",
+    "FLU_VACCINE",
+    "DENTAL_VISIT",
+    "COVID_VACCINE",
+    "PCP_SPC_ELIGIBLE",
+    "PPC_PRENATAL",
+    "PPC_POSTPARTUM",
+    "CHILD_IMMUNIZATIONS",
+    "ADOLESC_IMMUNIZATIONS",
+    "LEAD_SCREENING",
+    "CHILD_ADOLESC_VISIT",
+    "CHLAMYDIA_SCREENING",
+    "NUM_ER_VISITS_12_MOS",
+    "NUM_ER_VISITS_6_MOS",
+    "NUM_IP_STAYS",
+    "PRIOR_AWV_DATE",
+    "IHA",
+    "OMW_FRACTURE_DOS",
+    "POSTPARTUM_DATE",
+    "SOCIAL_NEEDS_SCREENING",
+    "PLAN_DIGITAL_HEALTH_LITERACY_FLAG",
+    "CONTROLLING_BLOOD_PRESSURE"
+  ],
+  "field_mappings": {
+    "ORGANIZATION": {
+      "source": "organization_name",
+      "required": true,
+      "default": ""
+    },
+    "BUSINESS": {
+      "source": "business_name",
+      "required": true,
+      "default": ""
+    },
+    "BUSINESS_TYPE": {
+      "source": "business_type",
+      "required": true,
+      "default": "health plan - commercial"
+    },
+    "MEMBER_ID": {
+      "source": "member_id",
+      "required": true
+    },
+    "RELATIONSHIP": {
+      "source": "relationship",
+      "required": true,
+      "default": "PRIMARY MEMBER"
+    },
+    "FIRST_NAME": {
+      "source": "first_name",
+      "required": true
+    },
+    "MIDDLE_INITIAL": {
+      "source": "middle_initial",
+      "required": false,
+      "max_length": 2
+    },
+    "LAST_NAME": {
+      "source": "last_name",
+      "required": true
+    },
+    "DOB": {
+      "source": "date_of_birth",
+      "required": true,
+      "format": "YYYY-MM-DD"
+    },
+    "GENDER": {
+      "source": "gender",
+      "required": true,
+      "valid_values": ["male", "female", "diverse", "unknown"]
+    },
+    "ADDRESS_LN_1": {
+      "source": "address_line_1",
+      "required": true
+    },
+    "ADDRESS_LN_2": {
+      "source": "address_line_2",
+      "required": false
+    },
+    "CITY": {
+      "source": "city",
+      "required": true
+    },
+    "STATE": {
+      "source": "state",
+      "required": true,
+      "max_length": 2,
+      "min_length": 2
+    },
+    "ZIP": {
+      "source": "zip_code",
+      "required": true
+    },
+    "COUNTY": {
+      "source": "county",
+      "required": false
+    },
+    "PHONE_1": {
+      "source": "primary_phone",
+      "required": false,
+      "format": "10_digits",
+      "exact_length": 10,
+      "note": "Leave blank if you do not have it"
+    },
+    "PHONE_2": {
+      "source": "secondary_phone",
+      "required": false,
+      "format": "10_digits",
+      "exact_length": 10
+    },
+    "PHONE_3": {
+      "source": "phone_3",
+      "required": false,
+      "format": "10_digits",
+      "exact_length": 10
+    },
+    "PHONE_4": {
+      "source": "phone_4",
+      "required": false,
+      "format": "10_digits",
+      "exact_length": 10
+    },
+    "EMAIL": {
+      "source": "email",
+      "required": false,
+      "format": "email",
+      "note": "Leave blank if you do not have it"
+    },
+    "LANGUAGE": {
+      "source": "preferred_language",
+      "required": false,
+      "default": "English",
+      "note": "Leave blank if you do not have it or default to English"
+    },
+    "RACE": {
+      "source": "race",
+      "required": false,
+      "note": "Leave blank if you do not have it"
+    },
+    "ETHNICITY": {
+      "source": "ethnicity",
+      "required": false,
+      "note": "Leave blank if you do not have it"
+    },
+    "HEARING_IMPAIRED": {
+      "source": "hearing_impaired",
+      "required": false,
+      "format": "boolean",
+      "max_length": 1
+    },
+    "VISUALLY_IMPAIRED": {
+      "source": "visually_impaired",
+      "required": false,
+      "format": "boolean",
+      "max_length": 1
+    },
+    "WHEELCHAIR_BOUND": {
+      "source": "wheelchair_bound",
+      "required": false,
+      "format": "boolean",
+      "max_length": 1
+    },
+    "LENGTH_OF_TIME_WITH_PLAN": {
+      "source": "length_of_time_with_plan",
+      "required": false,
+      "note": "Leave blank if you do not have it"
+    },
+    "OREC": {
+      "source": "orec",
+      "required": false,
+      "valid_values": ["0", "1", "2", "3", "9", ""],
+      "max_length": 1,
+      "note": "0 - age, 1 - disability, 2 - ESRD, 3 - disability+ESRD, 9 - None of the above, Leave blank if you do not know, identify DSNP yes/no"
+    },
+    "MEDICAID_DUAL_STATUS_CODE": {
+      "source": "medicaid_dual_status_code",
+      "required": false,
+      "data_type": "integer",
+      "note": "Member identified as dual eligible or low income subsidy, Leave blank if you do not know"
+    },
+    "LOW_INCOME_SUBSIDY_CODE": {
+      "source": "low_income_subsidy_code",
+      "required": false,
+      "format": "boolean",
+      "max_length": 1,
+      "note": "1 = TRUE, 0 = FALSE, Member identified as eligible for low income subsidy"
+    },
+    "HEALTH_PLAN": {
+      "source": "health_plan",
+      "required": true
+    },
+    "PLAN_TYPE": {
+      "source": "plan_type",
+      "required": true,
+      "valid_values": ["Medicare Advantage", "Medicaid", "DSNP"]
+    },
+    "PLAN_ID": {
+      "source": "plan_id",
+      "required": true,
+      "note": "For MA plans, this would be the H Plan ID"
+    },
+    "PLAN_PHONE": {
+      "source": "plan_phone",
+      "required": false,
+      "format": "10_digits",
+      "exact_length": 10,
+      "note": "Leave blank if you do not have it"
+    },
+    "PCP_NAME": {
+      "source": "pcp_name",
+      "required": false
+    },
+    "PCP_ADDRESS": {
+      "source": "pcp_address",
+      "required": false
+    },
+    "PCP_CITY": {
+      "source": "pcp_city",
+      "required": false
+    },
+    "PCP_STATE": {
+      "source": "pcp_state",
+      "required": false
+    },
+    "PCP_ZIP": {
+      "source": "pcp_zip",
+      "required": false
+    },
+    "PCP_PHONE": {
+      "source": "pcp_phone",
+      "required": false,
+      "format": "10_digits",
+      "exact_length": 10
+    },
+    "PBP": {
+      "source": "pbp",
+      "required": false,
+      "data_type": "integer",
+      "max_length": 3,
+      "min_length": 0,
+      "note": "Alternative member's plan ID, 0-3 integers"
+    },
+    "SUBSCRIBER_ID": {
+      "source": "subscriber_id",
+      "required": false
+    },
+    "LINE_OF_BUSINESS": {
+      "source": "line_of_business",
+      "required": false
+    },
+    "BENEFIT_DATE_ACTIVE": {
+      "source": "benefit_date_active",
+      "required": false,
+      "format": "YYYY-MM-DD"
+    },
+    "BENEFIT_DATE_INACTIVE": {
+      "source": "benefit_date_inactive",
+      "required": false,
+      "format": "YYYY-MM-DD"
+    },
+    "DNC_IND": {
+      "source": "dnc_ind",
+      "required": false,
+      "format": "boolean",
+      "max_length": 1,
+      "note": "1 - DO NOT CONTACT; 0 - ALLOWED TO CONTACT"
+    },
+    "PLAN_RISK_FLAG": {
+      "source": "plan_risk_flag",
+      "required": false,
+      "valid_values": ["H", "M", "L", ""],
+      "max_length": 1,
+      "note": "Provide member risk tier based on health plan's stratification methodology"
+    },
+    "COUNTY_CODE": {
+      "source": "county_code",
+      "required": false
+    },
+    "MAIN_GROUP_NAME": {
+      "source": "main_group_name",
+      "required": false
+    },
+    "MAIN_GROUP_NO": {
+      "source": "main_group_no",
+      "required": false
+    },
+    "INS_GROUP_ID": {
+      "source": "ins_group_id",
+      "required": false
+    },
+    "MEDICARE_NUM": {
+      "source": "medicare_num",
+      "required": false
+    },
+    "BARCODE_ID": {
+      "source": "barcode_id",
+      "required": false
+    },
+    "STROKE": {
+      "source": "stroke",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "CANCER": {
+      "source": "cancer",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "DIABETES": {
+      "source": "diabetes",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "HEART_DISEASE": {
+      "source": "heart_disease",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "HYPERTENSION": {
+      "source": "hypertension",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "ALZHEIMERS_DISEASE": {
+      "source": "alzheimers_disease",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "KIDNEY_DISEASE": {
+      "source": "kidney_disease",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "SP_NEEDS_PLAN_CARE_MGMT": {
+      "source": "sp_needs_plan_care_mgmt",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "RHEUM_ARTHRITIS_MGMT": {
+      "source": "rheum_arthritis_mgmt",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "ARTHRITIS": {
+      "source": "arthritis",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "CHRONIC_BRONCHITIS": {
+      "source": "chronic_bronchitis",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "ASTHMA": {
+      "source": "asthma",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "DEPRESSION": {
+      "source": "depression",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "EMPHYSEMA": {
+      "source": "emphysema",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "AWV": {
+      "source": "awv",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "HRA": {
+      "source": "hra",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "PAIN_ASSESSMENT": {
+      "source": "pain_assessment",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "DIABETES_EYE_EXAM": {
+      "source": "diabetes_eye_exam",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "DIABETES_KIDNEY_FUNCTION": {
+      "source": "diabetes_kidney_function",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "DIABETES_A1C": {
+      "source": "diabetes_a1c",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "DIABETES_NEPHROPATHY_TEST": {
+      "source": "diabetes_nephropathy_test",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "DIABETES_STATIN": {
+      "source": "diabetes_statin",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "HEART_DISEASE_STATIN": {
+      "source": "heart_disease_statin",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "MED_REVIEW": {
+      "source": "med_review",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "MED_ADHERENCE_DIABETES": {
+      "source": "med_adherence_diabetes",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "MED_ADHERENCE_HYPERTENSION": {
+      "source": "med_adherence_hypertension",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "MED_ADHERENCE_CHOLESTEROL": {
+      "source": "med_adherence_cholesterol",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "BREAST_CANCER_SCREENING": {
+      "source": "breast_cancer_screening",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "COLORECTAL_CANCER_SCREENING": {
+      "source": "colorectal_cancer_screening",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "CERVICAL_CANCER_SCREENING": {
+      "source": "cervical_cancer_screening",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "OSTEOPOROSIS_MGMT_WOMEN": {
+      "source": "osteoporosis_mgmt_women",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "FLU_VACCINE": {
+      "source": "flu_vaccine",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "DENTAL_VISIT": {
+      "source": "dental_visit",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "COVID_VACCINE": {
+      "source": "covid_vaccine",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "PCP_SPC_ELIGIBLE": {
+      "source": "pcp_spc_eligible",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "PPC_PRENATAL": {
+      "source": "ppc_prenatal",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "PPC_POSTPARTUM": {
+      "source": "ppc_postpartum",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "CHILD_IMMUNIZATIONS": {
+      "source": "child_immunizations",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "ADOLESC_IMMUNIZATIONS": {
+      "source": "adolesc_immunizations",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "LEAD_SCREENING": {
+      "source": "lead_screening",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "CHILD_ADOLESC_VISIT": {
+      "source": "child_adolesc_visit",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "CHLAMYDIA_SCREENING": {
+      "source": "chlamydia_screening",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "NUM_ER_VISITS_12_MOS": {
+      "source": "num_er_visits_12_mos",
+      "required": false,
+      "data_type": "integer",
+      "note": "Number of times member has visited ER in the last 12 months, Leave blank if you do not know"
+    },
+    "NUM_ER_VISITS_6_MOS": {
+      "source": "num_er_visits_6_mos",
+      "required": false,
+      "data_type": "integer", 
+      "note": "Number of times member has visited ER in the last 6 months, Leave blank if you do not know"
+    },
+    "NUM_IP_STAYS": {
+      "source": "num_ip_stays",
+      "required": false,
+      "data_type": "integer",
+      "note": "The number of inpatient stays or observation the member has had in the last 12 months, Leave blank if you do not know"
+    },
+    "PRIOR_AWV_DATE": {
+      "source": "prior_awv_date",
+      "required": false,
+      "format": "YYYY-MM-DD",
+      "note": "The DOS of most recent annual wellness visit, Required if providing AWV"
+    },
+    "IHA": {
+      "source": "iha",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "OMW_FRACTURE_DOS": {
+      "source": "omw_fracture_dos",
+      "required": false,
+      "format": "YYYY-MM-DD",
+      "note": "The DOS for denominator OMW fracture, Required if providing OSTEOPOROSIS_MGMT_WOMEN"
+    },
+    "POSTPARTUM_DATE": {
+      "source": "postpartum_date", 
+      "required": false,
+      "format": "YYYY-MM-DD",
+      "note": "The DOS of delivery of baby, Required for Medicaid & based on SOW"
+    },
+    "SOCIAL_NEEDS_SCREENING": {
+      "source": "social_needs_screening",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "PLAN_DIGITAL_HEALTH_LITERACY_FLAG": {
+      "source": "plan_digital_health_literacy_flag",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    },
+    "CONTROLLING_BLOOD_PRESSURE": {
+      "source": "controlling_blood_pressure",
+      "required": false,
+      "format": "boolean",
+      "note": "1 if true, 0 if false, leave blank if you do not know"
+    }
+  },
+  "transformations": {
+    "boolean_fields": [
+      "HEARING_IMPAIRED", "VISUALLY_IMPAIRED", "WHEELCHAIR_BOUND",
+      "LOW_INCOME_SUBSIDY_CODE", "DNC_IND", "STROKE", "CANCER", "DIABETES",
+      "HEART_DISEASE", "HYPERTENSION", "ALZHEIMERS_DISEASE", "KIDNEY_DISEASE",
+      "SP_NEEDS_PLAN_CARE_MGMT", "RHEUM_ARTHRITIS_MGMT", "ARTHRITIS",
+      "CHRONIC_BRONCHITIS", "ASTHMA", "DEPRESSION", "EMPHYSEMA", "AWV", "HRA",
+      "PAIN_ASSESSMENT", "DIABETES_EYE_EXAM", "DIABETES_KIDNEY_FUNCTION",
+      "DIABETES_A1C", "DIABETES_NEPHROPATHY_TEST", "DIABETES_STATIN",
+      "HEART_DISEASE_STATIN", "MED_REVIEW", "MED_ADHERENCE_DIABETES",
+      "MED_ADHERENCE_HYPERTENSION", "MED_ADHERENCE_CHOLESTEROL",
+      "BREAST_CANCER_SCREENING", "COLORECTAL_CANCER_SCREENING",
+      "CERVICAL_CANCER_SCREENING", "OSTEOPOROSIS_MGMT_WOMEN", "FLU_VACCINE",
+      "DENTAL_VISIT", "COVID_VACCINE", "PCP_SPC_ELIGIBLE", "PPC_PRENATAL",
+      "PPC_POSTPARTUM", "CHILD_IMMUNIZATIONS", "ADOLESC_IMMUNIZATIONS",
+      "LEAD_SCREENING", "CHILD_ADOLESC_VISIT", "CHLAMYDIA_SCREENING", "IHA",
+      "SOCIAL_NEEDS_SCREENING", "PLAN_DIGITAL_HEALTH_LITERACY_FLAG",
+      "CONTROLLING_BLOOD_PRESSURE"
+    ],
+    "date_fields": [
+      "DOB", "BENEFIT_DATE_ACTIVE", "BENEFIT_DATE_INACTIVE", "PRIOR_AWV_DATE",
+      "OMW_FRACTURE_DOS", "POSTPARTUM_DATE"
+    ],
+    "phone_fields": [
+      "PHONE_1", "PHONE_2", "PHONE_3", "PHONE_4", "PLAN_PHONE", "PCP_PHONE"
+    ],
+    "integer_fields": [
+      "LENGTH_OF_TIME_WITH_PLAN", "OREC", "MEDICAID_DUAL_STATUS_CODE", "NUM_ER_VISITS_12_MOS", "NUM_ER_VISITS_6_MOS", "NUM_IP_STAYS"
+    ],
+    "conditional_required_fields": {
+      "PRIOR_AWV_DATE": {
+        "condition": "AWV",
+        "condition_value": "1"
+      },
+      "OMW_FRACTURE_DOS": {
+        "condition": "OSTEOPOROSIS_MGMT_WOMEN", 
+        "condition_value": "1"
+      },
+      "POSTPARTUM_DATE": {
+        "condition": "PLAN_TYPE",
+        "condition_value": "Medicaid"
+      }
+    },
+    "sow_based_fields": [
+      "AWV", "HRA", "PAIN_ASSESSMENT", "DIABETES_EYE_EXAM", "DIABETES_KIDNEY_FUNCTION",
+      "DIABETES_A1C", "DIABETES_NEPHROPATHY_TEST", "DIABETES_STATIN", 
+      "HEART_DISEASE_STATIN", "MED_REVIEW", "MED_ADHERENCE_DIABETES",
+      "MED_ADHERENCE_HYPERTENSION", "MED_ADHERENCE_CHOLESTEROL",
+      "BREAST_CANCER_SCREENING", "COLORECTAL_CANCER_SCREENING", 
+      "CERVICAL_CANCER_SCREENING", "OSTEOPOROSIS_MGMT_WOMEN", "FLU_VACCINE",
+      "DENTAL_VISIT", "PCP_SPC_ELIGIBLE", "PPC_PRENATAL", "PPC_POSTPARTUM",
+      "CHILD_IMMUNIZATIONS", "ADOLESC_IMMUNIZATIONS", "LEAD_SCREENING",
+      "CHILD_ADOLESC_VISIT", "CHLAMYDIA_SCREENING", "IHA", 
+      "SOCIAL_NEEDS_SCREENING", "PLAN_DIGITAL_HEALTH_LITERACY_FLAG",
+      "CONTROLLING_BLOOD_PRESSURE"
+    ],
+    "medicaid_specific_fields": [
+      "PPC_PRENATAL", "PPC_POSTPARTUM", "CHILD_IMMUNIZATIONS", 
+      "ADOLESC_IMMUNIZATIONS", "LEAD_SCREENING", "CHILD_ADOLESC_VISIT",
+      "CHLAMYDIA_SCREENING", "POSTPARTUM_DATE"
+    ]
+  },
+  "validation_rules": {
+    "gender_values": ["male", "female", "diverse", "unknown"],
+    "plan_type_values": ["Medicare Advantage", "Medicaid", "DSNP"],
+    "orec_values": ["0", "1", "2", "3", "9"],
+    "risk_flag_values": ["H", "M", "L"],
+    "boolean_values": ["1", "0", ""],
+    "phone_format": "^\\d{10}$",
+    "email_format": "^[\\w\\.-]+@[\\w\\.-]+\\.[a-zA-Z]{2,}$",
+    "date_format": "^\\d{4}-\\d{2}-\\d{2}$",
+    "state_format": "^[A-Z]{2}$",
+    "pbp_format": "^\\d{0,3}$",
+    "length_validations": {
+      "STATE": {
+        "exact_length": 2,
+        "type": "string"
+      },
+      "MIDDLE_INITIAL": {
+        "max_length": 2,
+        "type": "string"
+      },
+      "PHONE_1": {
+        "exact_length": 10,
+        "type": "digits_only"
+      },
+      "PHONE_2": {
+        "exact_length": 10,
+        "type": "digits_only"
+      },
+      "PHONE_3": {
+        "exact_length": 10,
+        "type": "digits_only"
+      },
+      "PHONE_4": {
+        "exact_length": 10,
+        "type": "digits_only"
+      },
+      "PLAN_PHONE": {
+        "exact_length": 10,
+        "type": "digits_only"
+      },
+      "PCP_PHONE": {
+        "exact_length": 10,
+        "type": "digits_only"
+      },
+      "PBP": {
+        "max_length": 3,
+        "min_length": 0,
+        "type": "integer"
+      },
+      "OREC": {
+        "max_length": 1,
+        "type": "integer_or_blank"
+      },
+      "HEARING_IMPAIRED": {
+        "max_length": 1,
+        "type": "boolean_or_blank"
+      },
+      "VISUALLY_IMPAIRED": {
+        "max_length": 1,
+        "type": "boolean_or_blank"
+      },
+      "WHEELCHAIR_BOUND": {
+        "max_length": 1,
+        "type": "boolean_or_blank"
+      },
+      "LOW_INCOME_SUBSIDY_CODE": {
+        "max_length": 1,
+        "type": "boolean_or_blank"
+      },
+      "DNC_IND": {
+        "max_length": 1,
+        "type": "boolean_or_blank"
+      },
+      "PLAN_RISK_FLAG": {
+        "max_length": 1,
+        "type": "enum_or_blank"
+      }
+    },
+    "all_boolean_fields_length": 1,
+    "all_phone_fields_length": 10,
+    "date_fields_format": "YYYY-MM-DD"
+  },
+  "file_config": {
+    "production_pattern": "HMI_Eligibility_{date}.csv",
+    "test_pattern": "HMI_EligibilityTest_{date}.csv",
+    "date_format": "YYYYMMDD"
+  }
+}
+

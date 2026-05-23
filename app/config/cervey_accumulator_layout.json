@@ -1,0 +1,161 @@
+{
+  "fileFormat": "xlsx",
+  "fileExtension": ".xlsx",
+  "hasHeader": true,
+  "fileNameTemplate": "CAS_Accums_{date}",
+  "delimiter": "|",
+  "headers": [
+    "Cardholder ID",
+    "SSN",
+    "LastName",
+    "FirstName",
+    "DOB",
+    "Gender",
+    "Relationship",
+    "Date Of Service",
+    "Amount Applied To Deductible",
+    "Amount Applied To OOP",
+    "Benefit Code",
+    "File Date",
+    "Period Begin",
+    "Notes",
+    "Client ID",
+    "PersonCode",
+    "Plan Pd Amt",
+    "Alternate ID",
+    "Member SSN",
+    "Unique Key"
+  ],
+  "field_mappings": {
+    "Cardholder ID": {
+      "source": "Cardholder ID",
+      "required": true,
+      "max_length": 9
+    },
+    "SSN": {
+      "source": "SSN",
+      "required": false,
+      "max_length": 9,
+      "default": "",
+      "format": "digits_only"
+    },
+    "LastName": {
+      "source": "LastName",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "FirstName": {
+      "source": "FirstName",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "DOB": {
+      "source": "DOB",
+      "required": false,
+      "default": "",
+      "format": "MM/DD/YYYY"
+    },
+    "Gender": {
+      "source": "Gender",
+      "required": false,
+      "max_length": 1,
+      "default": "U",
+      "format": "gender_fmu"
+    },
+    "Relationship": {
+      "source": "Relationship",
+      "required": false,
+      "max_length": 1,
+      "default": "3"
+    },
+    "Date Of Service": {
+      "source": "Date of Service",
+      "required": false,
+      "default": "",
+      "format": "MM/DD/YYYY"
+    },
+    "Amount Applied To Deductible": {
+      "source": "Amount Applied to Deductible",
+      "required": false,
+      "max_length": 64,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Amount Applied To OOP": {
+      "source": "Amount Applied to OOP",
+      "required": false,
+      "max_length": 64,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Benefit Code": {
+      "source": "Benefit Code",
+      "required": false,
+      "max_length": 30,
+      "default": ""
+    },
+    "File Date": {
+      "source": "File Date",
+      "required": false,
+      "default": "",
+      "format": "MM/DD/YYYY"
+    },
+    "Period Begin": {
+      "source": "Period Begin",
+      "required": false,
+      "default": "",
+      "format": "MM/DD/YYYY"
+    },
+    "Notes": {
+      "source": "Notes",
+      "required": false,
+      "max_length": 255,
+      "default": ""
+    },
+    "Client ID": {
+      "source": "Client ID",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "PersonCode": {
+      "source": "PersonCode",
+      "required": false,
+      "max_length": 2,
+      "format": "zero_padded"
+    },
+    "Plan Pd Amt": {
+      "source": "Plan Pd Amt",
+      "required": false,
+      "max_length": 64,
+      "format": "decimal_2",
+      "default": "0.00"
+    },
+    "Alternate ID": {
+      "source": "Alternate ID",
+      "required": false,
+      "max_length": 50,
+      "default": ""
+    },
+    "Member SSN": {
+      "source": "Member SSN",
+      "required": false,
+      "max_length": 9,
+      "default": "",
+      "format": "digits_only"
+    },
+    "Unique Key": {
+      "source": "Unique Key",
+      "required": false,
+      "max_length": 64,
+      "default": ""
+    }
+  },
+  "validation_rules": {
+    "required_fields": [
+      "Cardholder ID"
+    ]
+  }
+}

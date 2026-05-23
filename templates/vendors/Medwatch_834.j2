@@ -1,0 +1,107 @@
+{#---------------------------------------------#}
+{# Context expected:                            #}
+{#  isa.control_number, isa.sender_id,          #}
+{#  isa.receiver_id, date, time, usage_indicator,#}
+{#  gs.group_control_number, gs.transaction_set_count, #}
+{#  st.control_number, st.segment_count,        #}
+{#  bgn.reference_number,                       #}
+{#  ref_policy.number,                          #}
+{#  sponsor.name, sponsor.tax_id,               #}
+{#  payer.name, payer.tax_id,                   #}
+{#  members: [                                  #}
+{#    {                                        #}
+{#      yes_no_condition, relationship_code,    #}
+{#      maintenance_type_code, benefit_status_code,
+         subscriber_number, family_number,
+         group_id,                              #}
+{#      member_id_qualifier, member_id_number, #}
+{#      dates: { eligibility_begin, eligibility_end },#}
+{#      personal: { last_name, first_name, middle_name, prefix, suffix, ssn },#}
+{#      contact: { name, phone },              #}
+{#      address: { line1, line2, city, state, postal, country },#}
+{#      demographics: { dob, gender, marital },#}
+{#      coverage: { maintenance_type, insurance_line, plan_description, coverage_level,
+                       benefit_begin, benefit_end, policy_number }#}
+{#    }, ... ]                                  #}
+{#---------------------------------------------#}
+
+{# ===== HEADER LOOP – ISA SEGMENT ===== #}
+Col. D	Usage EDPS Explanation
+N/U	Not Used for EDPS as stated in TR3
+R	Required as stated on TR3, Participant Guide or Companion Guide
+S	Required when the situational rule detailed in column F is met. 
+W	Situational segment or element, that Dynamic will only send when data is provided on the in bound 837 by the Plan; a generic rule is applied to the segment or element. See row 11, column D above for more information.
+Col. G	Type Explanation
+AN	Alphanumeric data type
+D8	Single value Date
+RD8	Date Range
+DT	Date date type
+ID	Identifier data type
+N	Numeric
+N0	Number 
+Non-negative Integer	Non-negative Integer data type
+Non-negative R	Non-negative Real Number data type
+R	Real number data type
+TM	Time data type
+ISA*00*          *00*          *30*{{ '{:<15}'.format(isa.sender_id|default('')) }}*30*{{ '{:<15}'.format(isa.receiver_id) }}*{{ date|default('') }}*{{ time|default('') }}*U*00501*{{ isa.control_number|default('') }}*0*{{ usage_indicator|default('') }}*:~
+
+{# ===== HEADER LOOP – GS SEGMENT ===== #}
+GS*BE*{{ '{:<15}'.format(isa.sender_id|default('  ')) }}*{{ '{:<15}'.format(isa.receiver_id|default('  ')) }}*{{ date|replace('-','')|default('') }}*{{ time|default('') }}*{{ gs.group_control_number|default('') }}*X*005010X220A1~
+
+{# ===== HEADER LOOP – ST SEGMENT ===== #}
+ST*834*{{ st.control_number }}*005010X220A1~
+
+{# ===== HEADER LOOP – BGN SEGMENT ===== #}
+BGN*00*{{ bgn.reference_number|default('') }}*{{ date|replace('-','')|default('') }}*{{ time|default('') }}****4~
+
+{# ===== HEADER LOOP – REF (Policy) ===== #}
+REF*38*{{ ref_policy.number|default('') }}~
+
+{# ===== 1000A LOOP – Sponsor ===== #}
+N1*P5*{{ sponsor.name|default('') }}*FI*{{ sponsor.tax_id|default('') }}~
+
+{# ===== 1000B LOOP – Payer ===== #}
+N1*IN*{{ payer.name|default('') }}*FI*{{ payer.tax_id|default('') }}~
+
+{# ===== MEMBER LOOPS ===== #}
+{%- for m in members %}
+  {# -- 2000 LOOP: Member-Level Detail -- #}
+INS*{{ m.yes_no_condition|default('Y') }}*{{ m.relationship_code|default('18') }}*{{ m.maintenance_type_code|default('030') }}*{{ m.maintenance_reason_code|default('') }}*{{ m.benefit_status_code|default('A') }}*{{ m.medicare_plan_code|default('') }}*{{ m.cobra_qualifying_event|default('') }}*{{ m.employment_status_code|default('') }}~
+
+REF*0F*{{ m.subscriber_number|default('') }}~
+REF*0F*{{ m.family_number|default('') }}~
+
+REF*1L*{{ m.group_id|default('') }}~
+REF*{{ m.member_id_qualifier|default('XX') }}*{{ m.member_id_number|default('') }}~
+
+DTP*356*D8*{{ m.dates.eligibility_begin|default('') }}~
+DTP*357*D8*{{ m.dates.eligibility_end|default('') }}~
+
+  {# -- 2100A LOOP: Name & Contact -- #}
+NM1*IL*1*{{ m.personal.last_name|default('') }}*{{ m.personal.first_name|default('') }}*{{ m.personal.middle_name|default('') }}*{{ m.personal.prefix|default('') }}*{{ m.personal.suffix|default('') }}*34*{{ m.personal.ssn|default('') }}~
+
+PER*IP*{{ m.contact.name|default('') }}*TE*{{ m.contact.phone|default('') }}~
+
+N3*{{ m.address.line1|default('') }}*{{ m.address.line2|default('') }}~
+N4*{{ m.address.city|default('') }}*{{ m.address.state|default('') }}*{{ m.address.postal|default('') }}*{{ m.address.country|default('US') }}~
+
+DMG*D8*{{ m.demographics.dob|default('') }}*{{ m.demographics.gender|default('') }}*{{ m.demographics.marital|default('') }}~
+
+  {# -- 2300 LOOP: Health Coverage -- #}
+HD*{{ m.coverage.maintenance_type|default('021') }}*{{ m.coverage.insurance_line|default('') }}*{{ m.coverage.plan_description|default('') }}*{{ m.coverage.coverage_level|default('') }}~
+
+DTP*348*D8*{{ m.coverage.benefit_begin|default('') }}~
+DTP*349*D8*{{ m.coverage.benefit_end|default('') }}~
+
+REF*1L*{{ m.coverage.policy_number|default('') }}~
+
+{%- endfor %}
+
+{# ===== TRAILER LOOP – SE SEGMENT ===== #}
+SE*{{ st.segment_count|default('') }}*{{ st.control_number|default('') }}~
+
+{# ===== TRAILER LOOP – GE SEGMENT ===== #}
+GE*{{ gs.transaction_set_count|default('') }}*{{ gs.group_control_number|default('') }}~
+
+{# ===== TRAILER LOOP – IEA SEGMENT ===== #}
+IEA*1*{{ isa.control_number|default('') }}~

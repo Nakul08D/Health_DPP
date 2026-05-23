@@ -1,0 +1,22 @@
+{
+  "standard_fields": [
+    {"field_number": 1, "field_name": "NetworkCode", "field_format": "ALPHANUMERIC", "required": "R", "source_field": "network_code", "default_value": null, "transformation": "string_value", "max_length": 20},
+    {"field_number": 2, "field_name": "MedicareContractID", "field_format": "ALPHANUMERIC", "required": "R", "source_field": "medicare_contract_id", "default_value": null, "transformation": "string_value", "max_length": 5},
+    {"field_number": 3, "field_name": "MedicarePlanID", "field_format": "ALPHANUMERIC", "required": "R", "source_field": "medicare_plan_id", "default_value": null, "transformation": "string_value", "max_length": 3},
+    {"field_number": 4, "field_name": "MedicareSegmentID", "field_format": "ALPHANUMERIC", "required": "R", "source_field": "medicare_segment_id", "default_value": null, "transformation": "string_value", "max_length": 3},
+    {"field_number": 5, "field_name": "PlanYear", "field_format": "NUMERIC", "required": "R", "source_field": "plan_year", "default_value": null, "transformation": "numeric_value", "max_length": 4}
+  ],
+  "field_transformations": {
+    "string_value": "Return string value as-is, respecting max_length",
+    "numeric_value": "Return numeric value as string (4 digits for year)"
+  },
+  "notes": {
+    "file_format": "Pipe delimited text file",
+    "delimiter": "|",
+    "file_naming": "Network_YYYYMMDD_hhmmss.txt",
+    "required_codes": {
+      "R": "Required"
+    },
+    "description": "Sunfire Network file layout specification - pipe delimited format"
+  }
+}

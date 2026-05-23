@@ -1,0 +1,690 @@
+{
+  "fileFormat": "pipe_delimited",
+  "delimiter": "|",
+  "hasHeader": true,
+  "hasTrailer": true,
+  "fileNameTemplate": "H729_ELF2_NPP_WLY_{environment}_{date}",
+  "field_mappings": {
+    "MemberID": {
+      "source": "member_id",
+      "required": true,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "SubscriberID": {
+      "source": "subscriber_id",
+      "required": true,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "FamilyLinkID": {
+      "source": "family_link_id",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "AlternateID": {
+      "source": "alternate_id",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "MedicaidID": {
+      "source": "medicaid_id",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "MedicareID": {
+      "source": "medicare_id",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "FirstName": {
+      "source": "first_name",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "MiddleInitial": {
+      "source": "middle_name",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Alpha"
+    },
+    "LastName": {
+      "source": "last_name",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Gender": {
+      "source": "gender",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "valid_values": ["M", "F", ""]
+    },
+    "Birthdate": {
+      "source": "date_of_birth",
+      "required": true,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "MemberLanguage": {
+      "source": "language",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha",
+      "default": "English"
+    },
+    "PhoneNbr": {
+      "source": "phone",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Numeric",
+      "format": "10_digits",
+      "default": "9999999999"
+    },
+    "AlternatePhoneNbr": {
+      "source": "alternate_phone",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Numeric",
+      "format": "10_digits"
+    },
+    "EffectiveDate": {
+      "source": "effective_date",
+      "required": true,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "TerminationDate": {
+      "source": "termination_date",
+      "required": false,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "ContractNbr": {
+      "source": null,
+      "required": true,
+      "max_length": 20,
+      "field_type": "Alpha",
+      "default": "H8879001"
+    },
+    "PBPID": {
+      "source": "pbp_id",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha",
+      "default": "001"
+    },
+    "PlanID": {
+      "source": "plan_id",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha",
+      "default": "MSH8879001"
+    },
+    "SSBCI_IND": {
+      "source": "ssbci_indicator",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Alpha",
+      "valid_values": ["Y", "N", ""]
+    },
+    "PlanName": {
+      "source": "plan_name",
+      "required": true,
+      "max_length": 100,
+      "field_type": "Alpha",
+      "default": "Healthy MS 001"
+    },
+    "BenefitLevel": {
+      "source": "benefit_level",
+      "required": false,
+      "max_length": 30,
+      "field_type": "Alpha"
+    },
+    "GroupNbr": {
+      "source": "group_number",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha",
+      "default": "HMH8879"
+    },
+    "GroupName": {
+      "source": "group_name",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha",
+      "default": "Healthy Mississippi Inc"
+    },
+    "ResidentialAddress1": {
+      "source": "address1",
+      "required": true,
+      "max_length": 150,
+      "field_type": "Alpha"
+    },
+    "ResidentialAddress2": {
+      "source": "address2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "ResidentialCity": {
+      "source": "city",
+      "required": true,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "ResidentialState": {
+      "source": "state",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "ResidentialZipcode": {
+      "source": "zipcode",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "IsResidentialForeign": {
+      "source": "is_foreign",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Alpha",
+      "default": "N",
+      "valid_values": ["Y", "N"]
+    },
+    "MailingAddress1": {
+      "source": "mailing_address1",
+      "required": false,
+      "max_length": 150,
+      "field_type": "Alpha"
+    },
+    "MailingAddress2": {
+      "source": "mailing_address2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "MailingCity": {
+      "source": "mailing_city",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "MailingState": {
+      "source": "mailing_state",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "MailingZipcode": {
+      "source": "mailing_zipcode",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "IsMailingForeign": {
+      "source": "is_mailing_foreign",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Alpha",
+      "default": "N",
+      "valid_values": ["Y", "N"]
+    },
+    "PCP_NPI": {
+      "source": "pcp_npi",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Numeric"
+    },
+    "PCP_PhoneNbr": {
+      "source": "pcp_phone",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Numeric",
+      "format": "10_digits"
+    },
+    "PCP_EffectiveDate": {
+      "source": "pcp_effective_date",
+      "required": false,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "PCP_EndDate": {
+      "source": "pcp_end_date",
+      "required": false,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "CaregiverName": {
+      "source": "caregiver_name",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "CaregiverRelationShip": {
+      "source": "caregiver_relationship",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "CaregiverPhoneNbr": {
+      "source": "caregiver_phone",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Numeric",
+      "format": "10_digits"
+    },
+    "Condition_Code": {
+      "source": "condition_code",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    }
+  },
+  "transformations": {
+    "date_fields": [
+      "Birthdate", "EffectiveDate", "TerminationDate", "PCP_EffectiveDate", "PCP_EndDate"
+    ],
+    "phone_fields": [
+      "PhoneNbr", "AlternatePhoneNbr", "PCP_PhoneNbr", "CaregiverPhoneNbr"
+    ],
+    "boolean_fields": [
+      "SSBCI_IND", "IsResidentialForeign", "IsMailingForeign"
+    ]
+  },
+  "validation_rules": {
+    "gender_values": ["M", "F", ""],
+    "boolean_values": ["Y", "N", ""],
+    "phone_format": "^\\d{10}$",
+    "date_format": "^\\d{8}$",
+    "npi_format": "^\\d{10}$"
+  },
+  "fields": [
+    {
+      "fieldNumber": 1,
+      "fieldName": "MemberID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": true,
+      "description": "Unique number for each member. This can be alpha or Numeric."
+    },
+    {
+      "fieldNumber": 2,
+      "fieldName": "SubscriberID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": true,
+      "description": "Subscriber ID or Policy Nbr of the member. Could be the same as MemberID"
+    },
+    {
+      "fieldNumber": 3,
+      "fieldName": "FamilyLinkID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "If multiple members of the same family are in the file, this identifies or ties all the members with the policy holder"
+    },
+    {
+      "fieldNumber": 4,
+      "fieldName": "AlternateID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "Any AlternateID by which the member can be identified"
+    },
+    {
+      "fieldNumber": 5,
+      "fieldName": "MedicaidID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "Medicaid ID of the member"
+    },
+    {
+      "fieldNumber": 6,
+      "fieldName": "MedicareID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "Medicare Beneficiary Identifier of the member"
+    },
+    {
+      "fieldNumber": 7,
+      "fieldName": "FirstName",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "Member's first name"
+    },
+    {
+      "fieldNumber": 8,
+      "fieldName": "MiddleInitial",
+      "fieldType": "Alpha",
+      "maxLength": 1,
+      "required": false,
+      "description": "Member's middle initial"
+    },
+    {
+      "fieldNumber": 9,
+      "fieldName": "LastName",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "Member's last name"
+    },
+    {
+      "fieldNumber": 10,
+      "fieldName": "Gender",
+      "fieldType": "Alpha",
+      "maxLength": 10,
+      "required": false,
+      "description": "M (Male)/ F (Female) ; If unavailable or unknown leave blank."
+    },
+    {
+      "fieldNumber": 11,
+      "fieldName": "Birthdate",
+      "fieldType": "Numeric",
+      "maxLength": 8,
+      "required": true,
+      "description": "YYYYMMDD - The member's date of birth."
+    },
+    {
+      "fieldNumber": 12,
+      "fieldName": "MemberLanguage",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "Member's language preference"
+    },
+    {
+      "fieldNumber": 13,
+      "fieldName": "PhoneNbr",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": true,
+      "default": "9999999999",
+      "description": "Telephone number for the member"
+    },
+    {
+      "fieldNumber": 14,
+      "fieldName": "AlternatePhoneNbr",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": false,
+      "description": "Additional telephone number for the member"
+    },
+    {
+      "fieldNumber": 15,
+      "fieldName": "EffectiveDate",
+      "fieldType": "Numeric",
+      "maxLength": 8,
+      "required": true,
+      "description": "YYYYMMDD - Date the members current plan became effective"
+    },
+    {
+      "fieldNumber": 16,
+      "fieldName": "TerminationDate",
+      "fieldType": "Numeric",
+      "maxLength": 8,
+      "required": false,
+      "description": "YYYYMMDD - Date the members benefit expires in current plan."
+    },
+    {
+      "fieldNumber": 17,
+      "fieldName": "ContractNbr",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": true,
+      "description": "CMS assigned plan ID, combine with PBP to provide complete plan information."
+    },
+    {
+      "fieldNumber": 18,
+      "fieldName": "PBPID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "Additional CMS assigned plan ID when used with the Contract number defines the plan benefits available to the member."
+    },
+    {
+      "fieldNumber": 19,
+      "fieldName": "PlanID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "PlanId used to determine members plan"
+    },
+    {
+      "fieldNumber": 20,
+      "fieldName": "SSBCI_IND",
+      "fieldType": "Alpha",
+      "maxLength": 1,
+      "required": false,
+      "description": "Special supplemental benefits for the chronically ill indicator"
+    },
+    {
+      "fieldNumber": 21,
+      "fieldName": "PlanName",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": true,
+      "description": "Plan or contract name"
+    },
+    {
+      "fieldNumber": 22,
+      "fieldName": "BenefitLevel",
+      "fieldType": "Alpha",
+      "maxLength": 30,
+      "required": false,
+      "description": "Additional identifiers used to determine plan benefits."
+    },
+    {
+      "fieldNumber": 23,
+      "fieldName": "GroupNbr",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "Additional identifiers used to determine plan benefits."
+    },
+    {
+      "fieldNumber": 24,
+      "fieldName": "GroupName",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": false,
+      "description": "Identifies the sponsor of the employee health plan. Blank for individual (non-employer) plans"
+    },
+    {
+      "fieldNumber": 25,
+      "fieldName": "ResidentialAddress1",
+      "fieldType": "Alpha",
+      "maxLength": 150,
+      "required": true,
+      "description": "Street address of the member's residence"
+    },
+    {
+      "fieldNumber": 26,
+      "fieldName": "ResidentialAddress2",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": false,
+      "description": "Additional address information, e.g., apartment number, suite number etc."
+    },
+    {
+      "fieldNumber": 27,
+      "fieldName": "ResidentialCity",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": true,
+      "description": "City where the member resides"
+    },
+    {
+      "fieldNumber": 28,
+      "fieldName": "ResidentialState",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "State where the member resides"
+    },
+    {
+      "fieldNumber": 29,
+      "fieldName": "ResidentialZipcode",
+      "fieldType": "Alpha",
+      "maxLength": 10,
+      "required": true,
+      "description": "ZIP code where the member resides"
+    },
+    {
+      "fieldNumber": 30,
+      "fieldName": "IsResidentialForeign",
+      "fieldType": "Alpha",
+      "maxLength": 1,
+      "required": false,
+      "description": "Is the residential address provided a foreign address. Default 'N'"
+    },
+    {
+      "fieldNumber": 31,
+      "fieldName": "MailingAddress1",
+      "fieldType": "Alpha",
+      "maxLength": 150,
+      "required": false,
+      "description": "The mailing address street information that the member has requested. It may be the same or different form their residential address."
+    },
+    {
+      "fieldNumber": 32,
+      "fieldName": "MailingAddress2",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": false,
+      "description": "Additional address information, e.g., apartment number, suite number etc. that the member has requested. It may be the same or different form their residential address."
+    },
+    {
+      "fieldNumber": 33,
+      "fieldName": "MailingCity",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": false,
+      "description": "The mailing address city information that the member has requested. It may be the same or different form their residential address."
+    },
+    {
+      "fieldNumber": 34,
+      "fieldName": "MailingState",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "The mailing address state information that the member has requested. It may be the same or different form their residential address."
+    },
+    {
+      "fieldNumber": 35,
+      "fieldName": "MailingZipcode",
+      "fieldType": "Alpha",
+      "maxLength": 10,
+      "required": false,
+      "description": "The mailing address Zip Code information that the member has requested. It may be the same or different form their residential address."
+    },
+    {
+      "fieldNumber": 36,
+      "fieldName": "IsMailingForeign",
+      "fieldType": "Alpha",
+      "maxLength": 1,
+      "required": false,
+      "description": "Is the mailing address provided a foreign address. Default 'N'"
+    },
+    {
+      "fieldNumber": 37,
+      "fieldName": "PCP_NPI",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": false,
+      "description": "Member's primary care physician NPI"
+    },
+    {
+      "fieldNumber": 38,
+      "fieldName": "PCP_PhoneNbr",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": false,
+      "description": "Member's primary care physician phone number"
+    },
+    {
+      "fieldNumber": 39,
+      "fieldName": "PCP_EffectiveDate",
+      "fieldType": "Numeric",
+      "maxLength": 8,
+      "required": false,
+      "description": "Date when the primary care physician is effective from for the member"
+    },
+    {
+      "fieldNumber": 40,
+      "fieldName": "PCP_EndDate",
+      "fieldType": "Numeric",
+      "maxLength": 8,
+      "required": false,
+      "description": "Date when primary care physician is termed for the member"
+    },
+    {
+      "fieldNumber": 41,
+      "fieldName": "CaregiverName",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": false,
+      "description": "Member's caregiver first and last name"
+    },
+    {
+      "fieldNumber": 42,
+      "fieldName": "CaregiverRelationShip",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": false,
+      "description": "Relationship of the member to caregiver"
+    },
+    {
+      "fieldNumber": 43,
+      "fieldName": "CaregiverPhoneNbr",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": false,
+      "description": "Caregivers phone number"
+    },
+    {
+      "fieldNumber": 44,
+      "fieldName": "Condition_Code",
+      "fieldType": "Alpha",
+      "maxLength": 10,
+      "required": false,
+      "description": "Members Condition Code (High Risk Pregnancy, Aging out foster care etc)"
+    }
+  ],
+  "trailerRecord": {
+    "fields": [
+      {
+        "fieldNumber": 1,
+        "fieldName": "RecordType",
+        "fieldType": "Alpha",
+        "maxLength": 5,
+        "required": true,
+        "value": "TRL",
+        "description": "TRL for Trailer record"
+      },
+      {
+        "fieldNumber": 2,
+        "fieldName": "RecordCount",
+        "fieldType": "Numeric",
+        "maxLength": 10,
+        "required": true,
+        "description": "Total number of records including Header/Trailer"
+      }
+    ]
+  }
+}

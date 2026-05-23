@@ -1,0 +1,111 @@
+{
+  "fileFormat": "text",
+  "fileExtension": ".txt",
+  "hasHeader": true,
+  "fileNameTemplate": "MX_Accumulator_{date}_{timestamp}",
+  "delimiter": "|",
+  "headers": [
+    "SSN",
+    "LastName",
+    "FirstName",
+    "DateOfBirth",
+    "GroupNumber",
+    "MemberNumber",
+    "PersonNumber",
+    "InsuranceType",
+    "PayerName", 
+    "PlanId",
+    "RecordType",
+    "NetworkTier",
+    "FamilyIndicator",
+    "CurrentAmount",
+    "MaxAmount"
+  ],
+ "field_mappings": {
+  "SSN": {
+    "source": "SSN",
+    "required": false,
+    "max_length": 9,
+    "format": "digits_only"
+  },
+  "LastName": {
+    "source": "LastName",
+    "required": true,
+    "max_length": 50
+  },
+  "FirstName": {
+    "source": "FirstName",
+    "required": true,
+    "max_length": 50
+  },
+  "DateOfBirth": {
+    "source": "DateOfBirth",
+    "required": true,
+    "format": "YYYY-MM-DD"
+  },
+  "GroupNumber": {
+    "source": "GroupNumber",
+    "required": true,
+    "max_length": 7
+  },
+  "MemberNumber": {
+    "source": "MemberNumber",
+    "required": true,
+    "max_length": 10
+  },
+  "PersonNumber": {
+    "source": "PersonNumber",
+    "required": false,
+    "max_length": 2,
+    "format":"zero_padded",
+    "valid_values": ["00", "01", "02"]
+  },
+  "InsuranceType": {
+    "source": "InsuranceType",
+    "required": false,
+    "max_length": 3,
+    "valid_values": ["MED", "DEN", "VIS", "RX"]
+  },
+  "PayerName": {
+    "source": "PayerName",
+    "required": false,
+    "max_length": 100
+  },
+  "PlanId": {
+    "source": "PlanId",
+    "required": false,
+    "max_length": 50
+  },
+  "RecordType": {
+    "source": "RecordType",
+    "required": false,
+    "max_length": 3
+  },
+  "NetworkTier": {
+    "source": "NetworkTier",
+    "required": false,
+    "max_length": 3
+  },
+  "FamilyIndicator": {
+    "source": "FamilyIndicator",
+    "required": false,
+    "max_length": 3
+  },
+  "CurrentAmount": {
+    "source": "CurrentAmount",
+    "required": false,
+    "max_length": 64,
+    "format": "decimal_two_places"
+  },
+  "MaxAmount": {
+    "source": "MaxAmount",
+    "required": false,
+    "max_length": 64,
+    "format": "decimal_two_places"
+  }
+},
+  "validation_rules": {
+    "required_fields": []
+  }
+}
+

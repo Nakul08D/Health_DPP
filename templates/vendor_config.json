@@ -1,0 +1,71 @@
+{
+  "vendor1": {
+    "837": "vendors/vendor1_837.j2",
+    "834": "vendors/vendor1_834.j2"
+  },
+  "Medwatch": {
+    "834": "vendors/Medwatch_834.j2"
+  },
+  "Reveleer": {
+    "base_url": "${COREAPI_BASE_URL}",
+    "edi_types": {
+      "837P": {
+        "endpoint": "reveleer/837P",
+        "template": "vendors/Reveleer_837P.j2",
+        "file_code": "PROF"
+      },
+      "837I": {
+        "endpoint": "reveleer/837I",
+        "template": "vendors/Reveleer_837I.j2",
+        "file_code": "INST"
+      }
+    }
+  },
+  "Scripius": {
+    "base_url": "${COREAPI_BASE_URL}",
+    "edi_types": {
+      "834": {
+        "template": "vendors/834_edi_template.j2",
+        "endpoint": "scripius/834/generate/{group_id}",
+        "file_code": "HMH8879",
+        "pathparams": {
+          "group_id": "HMH8879"
+        } 
+      }
+    }
+  },
+  "cigna": {
+    "base_url": "${COREAPI_BASE_URL}",
+    "edi_types": {
+      "834": {
+        "template": "vendors/834_edi_template.j2",
+        "endpoint": "cigna/834/generate",
+        "file_code": "CIGNA"
+      }
+    }
+  },
+  "Avesis": {
+    "base_url": "${COREAPI_BASE_URL}",
+    "edi_types": {
+      "834": {
+        "template": "vendors/834_edi_template.j2",
+        "endpoint": "avesis/834/generate/{group_id}",
+        "file_code": "Qualexa",
+        "pathparams": {
+          "group_id": "HMH8879"
+        }
+      }
+    }
+  },
+  "hri": {
+    "base_url": "${COREAPI_BASE_URL}",
+    "edi_types": {
+      "834": {
+        "template": "vendors/834_edi_template.j2",
+        "endpoint": "hri/834/generate",
+        "file_code": "HRI"
+      }
+    }
+  }
+
+}

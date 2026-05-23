@@ -1,0 +1,378 @@
+{# ─────────────────────────────────────────────────────────────────────────────── #}
+{# SBSC CODES DICTIONARY (hard-coded benefit carve-out codes)                   #}
+{%- set SBSC_CODES = {
+  "1a1":"Inpatient Acute Additional Days","1a2":"Inpatient Acute Non-Medicare-Covered Stay",
+  "1a3":"Inpatient Acute Upgrades","1b4":"Inpatient Hospital - Acute Services (For B-Only Plans)",
+  "1b1":"Inpatient Psychiatric Additional Days","1b2":"Inpatient Psychiatric Non-Medicare-Covered Stay",
+  "1b3":"Inpatient Psychiatric Hospital Services (For B-Only Plans)","2-1":"SNF Additional Days Beyond Medicare-Covered",
+  "2-2":"SNF Non-Medicare-Covered Stay","2-3":"SNF - Waive Hospital Stay","2-4":"SNF - Waive Hospital Stay, 3 days",
+  "2-5":"SNF Care (For B-Only Plans)","3-1":"Additional Cardiac Rehabilitation Services",
+  "3-2":"Additional Pulmonary Rehabilitation Services","3-3":"Additional Intensive Cardiac Rehabilitation Services",
+  "3-4":"Additional Supervised Exercise Therapy for Peripheral Artery Disease Services",
+  "4c1":"Worldwide Emergency Coverage","4c2":"Worldwide Urgent Coverage","4c3":"Worldwide Emergency Transportation",
+  "7b1":"Routine Chiropractic Care","7b2":"Chiropractic - Other Service","7f":"Routine Foot Care",
+  "9d":"Three (3) Pint Deductible Waived","10b1":"Transportation To Any Health-related Location",
+  "10b2":"Transportation To Plan-approved Location","13a":"Acupuncture Treatments","13b":"Over-the-Counter (OTC) Items",
+  "13c":"Meals","13d":"Other 1","13e":"Other 2","13f":"Other 3","13g":"Dual Eligible SNPs with Highly Integrated Services",
+  "13i1":"Food and Produce","13i2":"Meals (Beyond limited basis)","13i3":"Pest Control",
+  "13i4":"Transportation for Non-Medical Needs","13i5":"Indoor Air Quality Equipment and Services",
+  "13i6":"Social Needs Benefit","13i7":"Complementary Therapies","13i8":"Services Supporting Self-Direction",
+  "13i9":"Structural Home Modifications","13i10":"General Supports for Living",
+  "13i11":"Non-Primarily Health Related Benefits for the Chronically Ill Other 1",
+  "13i12":"Non-Primarily Health Related Benefits for the Chronically Ill Other 2",
+  "13i13":"Non-Primarily Health Related Benefits for the Chronically Ill Other 3",
+  "13i14":"Non-Primarily Health Related Benefits for the Chronically Ill Other 4",
+  "13i15":"Non-Primarily Health Related Benefits for the Chronically Ill Other 5",
+  "14b":"Annual Physical Exam","14c1":"Health Education","14c2":"Nutritional/Dietary Benefit",
+  "14c3":"Additional Smoking and Tobacco Cessation Counseling","14c4-1":"Fitness Benefit - Physical Fitness",
+  "14c4-2":"Fitness Benefit - Memory Fitness","14c4-3":"Fitness Benefit - Activity Tracker",
+  "14c5":"Enhanced Disease Management","14c6":"Telemonitoring Services",
+  "14c7-1":"Remote Access Technologies - Nursing Hotline",
+  "14c7-2":"Remote Access Technologies - Web/Phone-based Technologies",
+  "14c8":"Home and Bathroom Safety Devices and Modifications","14c9":"Counseling Services",
+  "14c10":"In-Home Safety Assessment","14c11":"Personal Emergency Response System (PERS)",
+  "14c12":"Medical Nutrition Therapy (MNT)","14c13":"Post Discharge In-home Medication Reconciliation",
+  "14c14":"Re-admission Prevention","14c15":"Wigs for Hair Loss Related to Chemotherapy",
+  "14c16":"Weight Management Programs","14c17":"Alternative Therapies","14c18":"Therapeutic Massage",
+  "14c19":"Adult Day Health Services","14c20":"Home-Based Palliative Care","14c21":"In-Home Support Services",
+  "14c22-1":"Support for Caregivers of Enrollees - Respite Care",
+  "14c22-2":"Support for Caregivers of Enrollees - Caregiver Training",
+  "14c22-3":"Support for Caregivers of Enrollees - Other","16a1":"Routine Oral Exams",
+  "16a2":"Prophylaxis (Cleaning)","16a3":"Fluoride Treatment","16a4":"Dental X-Rays",
+  "16b1":"Dental Non-Routine Services","16b2":"Dental Diagnostic Services",
+  "16b3":"Dental Restorative Services","16b4":"Endodontics","16b5":"Periodontics",
+  "16b6":"Extractions","16b7":"Prosthodontics / Oral Surgery / Other","17a1":"Routine Eye Exams",
+  "17a2":"Eye Exams - Other Service","17b1":"Contact Lenses","17b2":"Eyeglasses (Lenses and Frames)",
+  "17b3":"Eyeglass Lenses","17b4":"Eyeglass Frames","17b5":"Eyewear Upgrades","18a1":"Routine Hearing Exams",
+  "18a2":"Fitting/Evaluation for Hearing Aid","18b1":"Hearing Aids","18b2":"Hearing Aids - Inner Ear",
+  "18b3":"Hearing Aids - Outer Ear","18b4":"Hearing Aids - Over the Ear",
+  "18b4":"Hearing Aids - Over the Ear"
+} -%}
+
+{# ============================================================================================================  #}
+{# File:    837_institutional.j2                                                                                 #}
+{# Purpose: ANSI X12 837/5010I (Institutional) Jinja2 template                                       #}
+{# Usage:   Render with a context providing a dict for each segment/object.                                      #}
+{#          Required fields (Usage="R") have no defaults; optional fields only emit when nonempty.               #}
+{# ============================================================================================================  #}
+
+{# === ISA Segment === #}
+{%- if isa.usage != 'N/U' -%}
+ISA*{{ isa.auth_info_qualifier|default('00') }}*{{ "%-10s"|format(isa.auth_information|default('')) }}*{{ isa.security_info_qualifier|default('00') }}*{{ "%-10s"|format(isa.security_information|default('')) }}*{{ isa.id_qualifier_sender|default('ZZ') }}*{{ "%-15s"|format(isa.sender_id) }}*{{ isa.id_qualifier_receiver|default('ZZ') }}*{{ "%-15s"|format(isa.receiver_id|default('80881')) }}*{{ isa.date }}*{{ isa.time }}*{{ isa.control_standards_id|default('^') }}*{{ isa.control_version|default('00501') }}*{{ "{:0>9}".format(isa.control_number) }}*{{ isa.acknowledgment_requested|default('0') }}*{{ isa.usage_indicator|default('T') }}*{{ isa.component_separator|default(':') }}~
+{%- endif %}
+
+{# === GS Segment === #}
+{%- if gs.usage != 'N/U' -%}
+GS*{{ gs.functional_id_code|default('HC') }}*{{ gs.sender_code }}*{{ gs.receiver_code|default('80881') }}*{{ gs.date }}*{{ gs.time }}*{{ gs.control_number }}*{{ gs.responsible_agency_code|default('X') }}*{{ gs.version_id|default('005010X223A2') }}~
+{%- endif %}
+
+{# === ST Segment === #}
+{%- if st.usage != 'N/U' -%}
+ST*{{ st.transaction_set_id|default('837') }}*{{ "{:0>4}".format(st.control_number)}}*{{ st.implementation_convention|default('005010X223A2') }}~
+{%- endif %}
+
+{# === BHT Segment === #}
+{%- if bht.usage != 'N/U' -%}
+BHT*{{ bht.hierarchical_structure_code|default('0019') }}*{{ bht.transaction_set_purpose|default('00') }}*{{ bht.originator_application_transaction_id }}*{{ bht.transaction_set_creation_date }}*{{ bht.transaction_set_creation_time }}*{{ bht.claim_or_encounter_id|default('CH') }}~
+{%- endif %}
+
+{# === 1000A: Submitter === #}
+{%- if submitter.usage_nm1 != 'N/U' and submitter.submitter_last_or_org_name and submitter.submitter_identifier -%}
+NM1*{{ submitter.entity_id_code|default('41') }}*{{ submitter.entity_type_qualifier|default('2') }}*{{ submitter.submitter_last_or_org_name }}{% if submitter.submitter_first_name %}*{{ submitter.submitter_first_name }}{% else %}*{% endif %}{% if submitter.submitter_middle_name %}*{{ submitter.submitter_middle_name }}{% else %}*{% endif %}{% if submitter.name_prefix %}*{{ submitter.name_prefix }}{% else %}*{% endif %}**{{ submitter.id_code_qualifier|default('46') }}*{{ submitter.submitter_identifier }}~
+{%- endif %}
+{%- if submitter.usage_per != 'N/U' and submitter.contact_name and submitter.contact_phone -%}
+PER*{{ submitter.contact_function_code|default('IC') }}*{{ submitter.contact_name }}*{{ submitter.communication_number_qualifier|default('TE') }}*{{ submitter.contact_phone }}{% if submitter.communication_number_qualifier2 and submitter.communication_number2 %}*{{ submitter.communication_number_qualifier2 }}*{{ submitter.communication_number2 }}{% endif %}{% if submitter.communication_number_qualifier3 and submitter.communication_number3 %}*{{ submitter.communication_number_qualifier3 }}*{{ submitter.communication_number3 }}{% endif %}~
+{%- endif %}
+
+{# === 1000B: Receiver === #}
+{%- if receiver.usage_nm1 != 'N/U' and receiver.receiver_name -%}
+NM1*{{ receiver.entity_id_code|default('40') }}*{{ receiver.entity_type_qualifier|default('2') }}*{{ receiver.receiver_name }}*****{{ receiver.id_code_qualifier|default('46') }}*{{ receiver.receiver_primary_identifier|default('80881') }}~
+{%- endif %}
+
+{# === 2000A / 2010AA: Billing Provider === #}
+{%- if hl_2000a.usage != 'N/U' -%}
+HL*{{ hl_2000a.id }}*{{ hl_2000a.parent_id|default('') }}*20*1~
+{%- endif %}
+{%- if prv_2000a.usage != 'N/U' and prv_2000a.specialty_code -%}
+PRV*BI*PXC*{{ prv_2000a.specialty_code }}~
+{%- endif %}
+{%- if billing_provider.usage_nm1 != 'N/U' and billing_provider.name and billing_provider.npi -%}
+NM1*85*2*{{ billing_provider.name }}*****XX*{{ billing_provider.npi }}~
+{%- endif %}
+{%- if billing_provider.usage_n3 != 'N/U' and billing_provider.address_line1 -%}
+N3*{{ billing_provider.address_line1 }}{% if billing_provider.address_line2 %}*{{ billing_provider.address_line2 }}{% endif %}~
+{%- endif %}
+{%- if billing_provider.usage_n4 != 'N/U' and billing_provider.city|default('') and billing_provider.state|default('') and billing_provider.postal_code|default('') -%}
+N4*{{ billing_provider.city|default('') }}*{{ billing_provider.state|default('') }}*{{ billing_provider.postal_code|default('') }}*US~
+{%- endif %}
+{%- if billing_provider.usage_per != 'N/U' and billing_provider.contact_name and billing_provider.contact_phone -%}
+PER*IC*{{ billing_provider.contact_name }}*TE*{{ billing_provider.contact_phone }}~
+{%- endif %}
+{%- if billing_provider.usage_ref != 'N/U' and billing_provider.ref_id -%}
+REF*EI*{{ billing_provider.ref_id }}~
+{%- endif %}
+
+{# === 2000B / 2010BB: Subscriber & Payer === #}
+{%- if hl_2000b.usage != 'N/U' -%}
+HL*{{ hl_2000b.id }}*{{ hl_2000b.parent_id|default('') }}*22*1~
+{%- endif %}
+{%- if sbr.usage != 'N/U' and sbr.insurance_type -%}
+SBR*S*18*{{ sbr.group_number|default('') }}*{{ sbr.group_name|default('') }}*{{ sbr.insurance_type_code|default('') }}****MA~
+{%- endif %}
+{%- if subscriber_name.usage != 'N/U' and subscriber_name.last|default('') and subscriber_name.first|default('') and subscriber_name.id|default('') -%}
+NM1*IL*1*{{ subscriber_name.last|default('') }}*{{ subscriber_name.first|default('') }}{% if subscriber_name.middle|default('') %}*{{ subscriber_name.middle }}{% endif %}***MI*{{ subscriber_name.id|default('') }}~
+{%- endif %}
+{%- if subscriber_address.usage != 'N/U' and subscriber_address.line1|default('') -%}
+N3*{{ subscriber_address.line1|default('') }}{% if subscriber_address.line2|default('') %}*{{ subscriber_address.line2 }}{% endif %}~
+{%- endif %}
+{%- if subscriber_location.usage != 'N/U' and subscriber_location.city|default('') and subscriber_location.state|default('') and subscriber_location.postal_code|default('') -%}
+N4*{{ subscriber_location.city|default('') }}*{{ subscriber_location.state|default('') }}*{{ subscriber_location.postal_code|default('') }}*US~
+{%- endif %}
+{%- if subscriber_dmg.usage != 'N/U' and subscriber_dmg.dob|default('') and subscriber_dmg.gender|default('') -%}
+DMG*D8*{{ subscriber_dmg.dob|default('') }}*{{ subscriber_dmg.gender|default('') }}~
+{%- endif %}
+{%- if subscriber_ref.usage != 'N/U' and subscriber_ref.id -%}
+REF*SY*{{ subscriber_ref.id }}~
+{%- endif %}
+{%- if payer_name.usage_nm1 != 'N/U' -%}
+NM1*PR*2*EDCMS*****PI*{{ receiver.receiver_primary_identifier|default('80881') }}~
+{%- endif %}
+{%- if payer_address.usage_n3 != 'N/U' and payer_address.line1 -%}
+N3*{{ payer_address.line1 }}{% if payer_address.line2 %}*{{ payer_address.line2 }}{% endif %}~
+{%- endif %}
+{%- if payer_location.usage_n4 != 'N/U' and payer_location.city and payer_location.state and payer_location.postal_code -%}
+N4*{{ payer_location.city }}*{{ payer_location.state }}*{{ payer_location.postal_code }}*US~
+{%- endif %}
+REF*2U*HMSHEALTHMISS~
+
+{# === 2300: Claim Information === #}
+{%- if claim.clm.usage != 'N/U' and claim.clm.claim_number and claim.clm.total_charge_amount -%}
+CLM*{{ claim.clm.claim_number }}*{{ claim.clm.total_charge_amount }}***{{ claim.clm.facility_type_code }}:A:{{ claim.clm.frequency_code[-1:] }}**{{ claim.clm.release_of_info_code|default('A') }}*N*I~
+{%- endif %}
+{%- if claim.dtp_from.usage != 'N/U' and claim.dtp_from.from_date|default('') and claim.dtp_from.to_date|default('') -%}
+DTP*434*RD8*{{ claim.dtp_from.from_date|default('') }}-{{ claim.dtp_from.to_date|default('') }}~
+{%- endif %}
+{%- if claim.cl1.usage != 'N/U' and claim.cl1.admission_type -%}
+CL1*3*{{ claim.cl1.admission_source }}*{{ claim.cl1.patient_status }}~
+{%- endif %}
+{%- if claim.ref_prior.usage != 'N/U' and claim.ref_prior.id -%}
+REF*F8*{{ claim.ref_prior.id }}~
+{%- endif %}
+{%- if claim.amt.usage != 'N/U' and claim.amt.amount -%}
+AMT*D8*{{ claim.amt.amount }}~
+{%- endif %}
+{%- if claim.qty.usage != 'N/U' and claim.qty.units -%}
+QTY*RQ*{{ claim.qty.units }}~
+{%- endif %}
+{%- if claim.crc.usage != 'N/U' and claim.crc.category and claim.crc.code -%}
+CRC*{{ claim.crc.category }}*{{ claim.crc.code }}~
+{%- endif %}
+
+{# === HI: Principal Diagnosis (X223.184) === #}
+{%- if claim.principal_diagnosis and claim.principal_diagnosis.usage != 'N/U' -%}
+HI*ABK:{{ claim.principal_diagnosis.code.replace('.', '') }}{% if claim.principal_diagnosis.poa_indicator %}:{{ claim.principal_diagnosis.poa_indicator }}{% endif %}~
+{%- endif %}
+
+{# === HI: Other Diagnosis Information (X223.220) === #}
+{%- if claim.other_diagnosis_codes and claim.other_diagnosis_codes.usage != 'N/U' -%}
+HI{% for diag in claim.other_diagnosis_codes.codes[:12] %}{% if diag.code %}*ABF:{{ diag.code.replace('.', '') }}{% if diag.poa_indicator %}:{{ diag.poa_indicator }}{% endif %}{% endif %}{% endfor %}~
+{%- endif %}
+
+{# === HCP: Claim Pricing/Repricing Information (X223.313.2300.HCP) === #}
+{%- if claim.hcp.usage != 'N/U' and claim.hcp.repriced_saving_amount and claim.hcp.repriced_allowed_amount -%}
+HCP*02*{{ claim.hcp.repriced_allowed_amount }}*{{ claim.hcp.repriced_saving_amount }}********UN*{{claim.hcp.units}}~
+{%- endif %}
+
+{# === 2310A: Referring Provider === #}
+{%- if claim.referring_provider and claim.referring_provider.usage != 'N/U' -%}
+  {%- set ref_prov = claim.referring_provider -%}
+{%- if ref_prov.last_name and ref_prov.first_name and ref_prov.npi -%}
+NM1*DN*1*{{ ref_prov.last_name }}*{{ ref_prov.first_name }}*{{ ref_prov.middle_name | default('') }}****XX*{{ ref_prov.npi }}~
+{%- endif %}
+{%- endif %}
+
+{# === 2310B: Rendering Provider === #}
+{%- if claim.rendering_provider and claim.rendering_provider.usage != 'N/U' -%}
+  {%- set rend_prov = claim.rendering_provider -%}
+{%- if rend_prov.last_name and rend_prov.first_name and rend_prov.npi -%}
+NM1*82*1*{{ rend_prov.last_name }}*{{ rend_prov.first_name }}*{{ rend_prov.middle_name | default('') }}****XX*{{ rend_prov.npi }}~
+{%- if rend_prov.taxonomy_code -%}
+PRV*PE*PXC*{{ rend_prov.taxonomy_code }}~
+{%- endif %}
+{%- endif %}
+{%- endif %}
+
+{# === 2310C: Service Facility === #}
+{%- if claim.service_facility and claim.service_facility.usage != 'N/U' -%}
+  {%- set facility = claim.service_facility -%}
+{%- if facility.organization_name and facility.npi -%}
+NM1*77*2*{{ facility.organization_name }}*****XX*{{ facility.npi }}~
+{%- if facility.address_line1 and facility.city and facility.state and facility.zip_code -%}
+N3*{{ facility.address_line1 }}{% if facility.address_line2 %}*{{ facility.address_line2 }}{% endif %}~
+N4*{{ facility.city }}*{{ facility.state }}*{{ facility.zip_code }}~
+{%- endif %}
+{%- endif %}
+{%- endif %}
+{%- if claim.supervising_provider and claim.supervising_provider.usage != 'N/U' -%}
+  {%- set sup_prov = claim.supervising_provider -%}
+{%- if sup_prov.last_name and sup_prov.first_name and sup_prov.npi -%}
+NM1*DQ*1*{{ sup_prov.last_name }}*{{ sup_prov.first_name }}*{{ sup_prov.middle_name | default('') }}****XX*{{ sup_prov.npi }}~
+{%- endif %}
+{%- endif %}
+
+{# === 2320: Other Subscriber Information (Secondary Insurance) === #}
+SBR*P*18*******16~
+{%- if claim.secondary_insurance.total_claim_charge -%}
+AMT*D*{{ claim.secondary_insurance.total_claim_charge }}~
+{%- endif %}
+OI***Y***Y~
+{%- if claim.secondary_insurance and claim.secondary_insurance.usage != 'N/U' -%}
+  {%- set secondary = claim.secondary_insurance -%}
+
+{# === 2330A: Other Subscriber (Secondary) === #}
+{%- if secondary.usage != 'N/U' and secondary.subscriber_id -%}
+NM1*IL*1*{{ secondary.last_name }}*{{ secondary.first_name }}*{{ secondary.middle_name }}***MI*{{ secondary.subscriber_id }}~
+{%- endif %}
+{%- endif %}
+
+{# === 2330B: Other Payer (Secondary) === #}
+NM1*PR*2*Healthy Mississippi, Inc.*****XV*H8879~
+N3*10996 Four Seasons Place*Ste 100C~
+N4*Crown Point*IN*46307~
+REF*T4*Y~
+
+
+{# === 2310E: Ambulance Pick-up === #}
+{%- if claim.ambulance_pickup and claim.ambulance_pickup.usage != 'N/U' -%}
+  {%- set pickup = claim.ambulance_pickup -%}
+{%- if pickup.organization_name and pickup.npi -%}
+NM1*PW*2*{{ pickup.organization_name }}****XX*{{ pickup.npi }}~
+{%- if pickup.address_line1 and pickup.city and pickup.state and pickup.zip_code -%}
+N3*{{ pickup.address_line1 }}{% if pickup.address_line2 %}*{{ pickup.address_line2 }}{% endif %}~
+N4*{{ pickup.city }}*{{ pickup.state }}*{{ pickup.zip_code }}~
+{%- endif %}
+{%- endif %}
+{%- endif %}
+
+{# === 2310F: Ambulance Drop-off === #}
+{%- if claim.ambulance_dropoff and claim.ambulance_dropoff.usage != 'N/U' -%}
+  {%- set dropoff = claim.ambulance_dropoff -%}
+{%- if dropoff.organization_name and dropoff.npi -%}
+NM1*45*2*{{ dropoff.organization_name }}****XX*{{ dropoff.npi }}~
+{%- if dropoff.address_line1 and dropoff.city and dropoff.state and dropoff.zip_code -%}
+N3*{{ dropoff.address_line1 }}{% if dropoff.address_line2 %}*{{ dropoff.address_line2 }}{% endif %}~
+N4*{{ dropoff.city }}*{{ dropoff.state }}*{{ dropoff.zip_code }}~
+{%- endif %}
+{%- endif %}
+{%- endif %}
+
+{# === 2400: Service Lines === #}
+{%- for svc in services -%}
+  {# Only generate service line if we have complete SV2 data #}
+  {%- if svc.sv2.usage != 'N/U' -%}
+    {%- if svc.lx.usage != 'N/U' and svc.lx.assigned_number -%}
+LX*{{ svc.lx.assigned_number }}~
+    {%- endif %}
+SV2*{{ svc.sv2.revenue_code }}*{% if svc.sv2.procedure_code %}HC:{{ svc.sv2.procedure_code }}{% if svc.sv2.modifier_1 %}:{{ svc.sv2.modifier_1 }}{% endif %}{% if svc.sv2.modifier_2 %}:{{ svc.sv2.modifier_2 }}{% endif %}{% if svc.sv2.modifier_3 %}:{{ svc.sv2.modifier_3 }}{% endif %}{% if svc.sv2.modifier_4 %}:{{ svc.sv2.modifier_4 }}{% endif %}{% if svc.sv2.description %}:{{ svc.sv2.description }}{% endif %}{% endif %}*{{ svc.sv2.charge_amount }}*{{ svc.sv2.unit_basis_code|default('UN') }}*{{ svc.sv2.unit_count|default(1) }}*{% if svc.sv2.monetary_amount %}{{ svc.sv2.monetary_amount }}{% endif %}***~
+    {# === PWK: Line Supplemental Information === #}
+    {%- if svc.pwk.usage != 'N/U' -%}
+PWK*{{ svc.pwk.report_type_code|default('IR') }}*{{ svc.pwk.transmission_code|default('EM') }}*{% if svc.pwk.identification_code_qualifier %}{{ svc.pwk.identification_code_qualifier }}{% else %}{% endif %}*{% if svc.pwk.identification_code %}{{ svc.pwk.identification_code }}{% else %}{% endif %}**~
+    {%- endif %}
+    {# === DTP: Date - Service Date === #}
+    {%- if svc.dtp.usage != 'N/U' and svc.dtp.date and svc.dtp.date != '' -%}
+DTP*{{ svc.dtp.qualifier|default('472') }}*{{ svc.dtp.format_qualifier|default('D8') }}*{{ svc.dtp.date }}~
+    {%- endif %}
+    {# === REF: Line Item Control Number === #}
+    {%- if svc.ref.usage != 'N/U' and svc.ref.id and svc.ref.id != '' -%}
+REF*{{ svc.ref.qualifier|default('6R') }}*{{ svc.ref.id }}~
+    {%- endif %}
+    {# === REF: Repriced Line Item Reference Number === #}
+    {%- if svc.ref_repriced.usage != 'N/U' and svc.ref_repriced.id -%}
+REF*{{ svc.ref_repriced.qualifier|default('9B') }}*{{ svc.ref_repriced.id }}~
+    {%- endif %}
+    {# === REF: Adjusted Repriced Line Item Reference Number === #}
+    {%- if svc.ref_adjusted.usage != 'N/U' and svc.ref_adjusted.id -%}
+REF*{{ svc.ref_adjusted.qualifier|default('9D') }}*{{ svc.ref_adjusted.id }}~
+    {%- endif %}
+    {# === AMT: Service Tax Amount === #}
+    {%- if svc.amt_service_tax.usage != 'N/U' and svc.amt_service_tax.amount -%}
+AMT*{{ svc.amt_service_tax.qualifier|default('GT') }}*{{ svc.amt_service_tax.amount }}~
+    {%- endif %}
+    {# === AMT: Facility Tax Amount === #}
+    {%- if svc.amt_facility_tax.usage != 'N/U' and svc.amt_facility_tax.amount -%}
+AMT*{{ svc.amt_facility_tax.qualifier|default('N8') }}*{{ svc.amt_facility_tax.amount }}~
+    {%- endif %}
+    {# === NTE: Third Party Organization Notes === #}
+    {%- if svc.nte.usage != 'N/U' and svc.nte.text -%}
+NTE*{{ svc.nte.code|default('TPO') }}*{{ svc.nte.text }}~
+    {%- endif %}
+    {# === HCP: Line Pricing/Repricing Information === #}
+    {%- if svc.hcp.usage != 'N/U' and svc.hcp.pricing_methodology and svc.hcp.repriced_allowed_amount -%}
+HCP*{{ svc.hcp.pricing_methodology }}*{{ svc.hcp.repriced_allowed_amount }}*{% if svc.hcp.repriced_saving_amount %}{{ svc.hcp.repriced_saving_amount }}{% endif %}*{% if svc.hcp.repricing_org_id %}{{ svc.hcp.repricing_org_id }}{% endif %}*{% if svc.hcp.per_diem_amount %}{{ svc.hcp.per_diem_amount }}{% endif %}*{% if svc.hcp.apg_code %}{{ svc.hcp.apg_code }}{% endif %}*{% if svc.hcp.apg_amount %}{{ svc.hcp.apg_amount }}{% endif %}*{% if svc.hcp.product_service_id %}{{ svc.hcp.product_service_id }}{% endif %}*{% if svc.hcp.id_qualifier %}{{ svc.hcp.id_qualifier }}{% endif %}*{% if svc.hcp.procedure_code %}{{ svc.hcp.procedure_code }}{% endif %}*{% if svc.hcp.unit_basis_code %}{{ svc.hcp.unit_basis_code }}{% endif %}*{% if svc.hcp.unit_count %}{{ svc.hcp.unit_count }}{% endif %}*{% if svc.hcp.reject_reason %}{{ svc.hcp.reject_reason }}{% endif %}*{% if svc.hcp.policy_compliance %}{{ svc.hcp.policy_compliance }}{% endif %}*{% if svc.hcp.exception_code %}{{ svc.hcp.exception_code }}{% endif %}~
+    {%- endif %}
+    {%- if svc.cas.usage != 'N/U' and svc.cas.group_code and svc.cas.reason_code and svc.cas.amount -%}
+CAS*{{ svc.cas.group_code }}*{{ svc.cas.reason_code }}*{{ svc.cas.amount }}~
+    {%- endif %}
+    {%- if svc.amt.usage != 'N/U' and svc.amt.qualifier and svc.amt.amount -%}
+AMT*{{ svc.amt.qualifier }}*{{ svc.amt.amount }}~
+    {%- endif %}
+    {%- if svc.crc.usage != 'N/U' and svc.crc.category and svc.crc.code -%}
+CRC*{{ svc.crc.category }}*{{ svc.crc.code }}~
+    {%- endif %}
+    {%- if svc.svd.usage != 'N/U' and svc.svd.unit_count -%}
+SVD*H8879*{{ svc.svd.paid_amount }}*{% if svc.svd.procedure_code %}HC:{{ svc.svd.procedure_code }}{% if svc.svd.modifier_1 %}:{{ svc.svd.modifier_1 }}{% endif %}{% if svc.svd.modifier_2 %}:{{ svc.svd.modifier_2 }}{% endif %}{% if svc.svd.modifier_3 %}:{{ svc.svd.modifier_3 }}{% endif %}{% if svc.svd.modifier_4 %}:{{ svc.svd.modifier_4 }}{% endif %}{% endif %}*{{svc.svd.revenue_code}}*{{ svc.svd.unit_count }}*{{svc.lx.assigned_number}}~
+    {%- endif %}
+    {%- if svc.dtp_line.usage != 'N/U' and svc.dtp_line.date and svc.dtp_line.date != '' and svc.svd.usage != 'N/U' -%}
+DTP*573*D8*{{ svc.dtp_line.date }}~
+    {%- endif %}
+  {%- endif %}
+{%- endfor %}
+
+{# === 2410–2430 & Trailers === #}
+{%- if sup_nm1.usage != 'N/U' and sup_nm1.last and sup_nm1.first and sup_nm1.npi -%}
+NM1*DQ*1*{{ sup_nm1.last }}*{{ sup_nm1.first }}{% if sup_nm1.middle %}*{{ sup_nm1.middle }}{% endif %}{% if sup_nm1.prefix %}*{{ sup_nm1.prefix }}{% endif %}**XX*{{ "%-15s"|format(sup_nm1.npi) }}~
+{%- if sup_prv.usage != 'N/U' and sup_prv.specialty -%}
+PRV*SY*P*{{ sup_prv.specialty }}~
+{%- endif %}
+{%- if sup_ref.usage != 'N/U' and sup_ref.id -%}
+REF*1G*{{ sup_ref.id }}~
+{%- endif %}
+{%- if sup_per.usage != 'N/U' and sup_per.name and sup_per.phone -%}
+PER*IC*{{ sup_per.name }}*TE*{{ sup_per.phone }}~
+{%- endif %}
+{%- endif %}
+{%- if amb_pickup_nm1.usage != 'N/U' and amb_pickup_nm1.name -%}
+NM1*PW*2*{{ amb_pickup_nm1.name }}{% if amb_pickup_nm1.npi %}****XX*{{ "%-15s"|format(amb_pickup_nm1.npi) }}{% endif %}~
+{%- if amb_pickup_n3.usage != 'N/U' and amb_pickup_n3.address_line1 -%}
+N3*{{ amb_pickup_n3.address_line1 }}{% if amb_pickup_n3.address_line2 %}*{{ amb_pickup_n3.address_line2 }}{% endif %}~
+{%- endif %}
+{%- if amb_pickup_n4.usage != 'N/U' and amb_pickup_n4.city and amb_pickup_n4.state and amb_pickup_n4.postal_code -%}
+N4*{{ amb_pickup_n4.city }}*{{ amb_pickup_n4.state }}*{{ amb_pickup_n4.postal_code }}*US~
+{%- endif %}
+{%- if amb_pickup_ref.usage != 'N/U' and amb_pickup_ref.id -%}
+REF*6R*{{ amb_pickup_ref.id }}~
+{%- endif %}
+{%- endif %}
+{%- if amb_dropoff_nm1.usage != 'N/U' and amb_dropoff_nm1.name -%}
+NM1*PW*2*{{ amb_dropoff_nm1.name }}{% if amb_dropoff_nm1.npi %}****XX*{{ "%-15s"|format(amb_dropoff_nm1.npi) }}{% endif %}~
+{%- if amb_dropoff_n3.usage != 'N/U' and amb_dropoff_n3.address_line1 -%}
+N3*{{ amb_dropoff_n3.address_line1 }}{% if amb_dropoff_n3.address_line2 %}*{{ amb_dropoff_n3.address_line2 }}{% endif %}~
+{%- endif %}
+{%- if amb_dropoff_n4.usage != 'N/U' and amb_dropoff_n4.city and amb_dropoff_n4.state and amb_dropoff_n4.postal_code -%}
+N4*{{ amb_dropoff_n4.city }}*{{ amb_dropoff_n4.state }}*{{ amb_dropoff_n4.postal_code }}*US~
+{%- endif %}
+{%- if amb_dropoff_ref.usage != 'N/U' and amb_dropoff_ref.id -%}
+REF*6R*{{ amb_dropoff_ref.id }}~
+{%- endif %}
+{%- endif %}
+
+{# === Trailers SE/GE/IEA === #}
+{%- if se.usage != 'N/U' -%}
+SE*{{ se.segment_count }}*{{ "{:0>4}".format(st.control_number) }}~
+{%- endif %}
+{%- if ge.usage != 'N/U' -%}
+GE*{{ ge.transaction_set_count|default('1') }}*{{ gs.control_number }}~
+{%- endif %}
+{%- if iea.usage != 'N/U' -%}
+IEA*{{ iea.functional_group_count|default('1') }}*{{ "{:0>9}".format(isa.control_number) }}~
+{%- endif %}

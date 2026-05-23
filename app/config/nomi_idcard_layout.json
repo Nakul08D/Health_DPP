@@ -1,0 +1,433 @@
+{
+  "fileFormat": "pipe_delimited",
+  "delimiter": "|",
+  "hasHeader": true,
+  "hasTrailer": false,
+  "fileNameTemplate": "NOMI_IDCard_{date}",
+  "field_mappings": {
+    "FIRST_NAME": {
+      "source": "first_name",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "LAST_NAME": {
+      "source": "last_name",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "MEMBER_ID": {
+      "source": "member_id",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "SUBSCRIBER_FIRST_NAME": {
+      "source": "subscriber_first_name",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "SUBSCRIBER_LAST_NAME": {
+      "source": "subscriber_last_name",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "SUBSCRIBER_ID": {
+      "source": "subscriber_id",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RELATIONSHIP_CODE": {
+      "source": "relationship_code",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "GROUP_ID": {
+      "source": "group_id",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "PAYER_ID": {
+      "source": "payer_id",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "STREET_ADDRESS_1": {
+      "source": "street_address_1",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "STREET_ADDRESS_2": {
+      "source": "street_address_2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "CITY": {
+      "source": "city",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "STATE": {
+      "source": "state",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "ZIP CODE": {
+      "source": "zip_code",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "COUNTRY": {
+      "source": "country",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "EMPLOYER": {
+      "source": "employer",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "RETURN_STREET_ADDRESS_1": {
+      "source": "return_street_address_1",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "RETURN_STREET_ADDRESS_2": {
+      "source": "return_street_address_2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "RETURN_CITY": {
+      "source": "return_city",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RETURN_STATE": {
+      "source": "return_state",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RETURN_ZIP_CODE": {
+      "source": "return_zip_code",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RETURN_COUNTRY": {
+      "source": "return_country",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "HDHP": {
+      "source": "hdhp",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "PLAN_NAME": {
+      "source": "plan_name",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "EMAIL_DELIVERY": {
+      "source": "email_delivery",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "EMAIL_ADDRESS": {
+      "source": "email_address",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "PRINT_DELIVERY": {
+      "source": "print_delivery",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "COPAY_1_VALUE": {
+      "source": "copay_1_value",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "COPAY_1_TEXT": {
+      "source": "copay_1_text",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "COPAY_2_VALUE": {
+      "source": "copay_2_value",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "COPAY_2_TEXT": {
+      "source": "copay_2_text",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "COPAY_3_VALUE": {
+      "source": "copay_3_value",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "COPAY_3_TEXT": {
+      "source": "copay_3_text",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "COPAY_4_VALUE": {
+      "source": "copay_4_value",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "COPAY_4_TEXT": {
+      "source": "copay_4_text",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "DEDUCTIBLE_VALUE_1": {
+      "source": "deductible_value_1",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "DEDUCTIBLE_TEXT_1": {
+      "source": "deductible_text_1",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "DEDUCTIBLE_VALUE_2": {
+      "source": "deductible_value_2",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "DEDUCTIBLE_TEXT_2": {
+      "source": "deductible_text_2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "DEDUCTIBLE_VALUE_3": {
+      "source": "deductible_value_3",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "DEDUCTIBLE_TEXT_3": {
+      "source": "deductible_text_3",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "DEDUCTIBLE_VALUE_4": {
+      "source": "deductible_value_4",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "DEDUCTIBLE_TEXT_4": {
+      "source": "deductible_text_4",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "OUT_OF_POCKET_MAX_VALUE_1": {
+      "source": "out_of_pocket_max_value_1",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "OUT_OF_POCKET_MAX_TEXT_1": {
+      "source": "out_of_pocket_max_text_1",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "OUT_OF_POCKET_MAX_VALUE_2": {
+      "source": "out_of_pocket_max_value_2",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "OUT_OF_POCKET_MAX_TEXT_2": {
+      "source": "out_of_pocket_max_text_2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "OUT_OF_POCKET_MAX_VALUE_3": {
+      "source": "out_of_pocket_max_value_3",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "OUT_OF_POCKET_MAX_TEXT_3": {
+      "source": "out_of_pocket_max_text_3",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "OUT_OF_POCKET_MAX_VALUE_4": {
+      "source": "out_of_pocket_max_value_4",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "OUT_OF_POCKET_MAX_TEXT_4": {
+      "source": "out_of_pocket_max_text_4",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "RXBIN": {
+      "source": "rxbin",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RXPCN": {
+      "source": "rxpcn",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RXGRP": {
+      "source": "rxgrp",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RX_HELP_LINE": {
+      "source": "rx_help_line",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RX_PHARMACY": {
+      "source": "rx_pharmacy",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "RX_CO_PAY_VALUE_1": {
+      "source": "rx_co_pay_value_1",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RX_CO_PAY_TEXT_1": {
+      "source": "rx_co_pay_text_1",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "RX_CO_PAY_VALUE_2": {
+      "source": "rx_co_pay_value_2",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RX_CO_PAY_TEXT_2": {
+      "source": "rx_co_pay_text_2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "RX_CO_PAY_VALUE_3": {
+      "source": "rx_co_pay_value_3",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RX_CO_PAY_TEXT_3": {
+      "source": "rx_co_pay_text_3",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "RX_CO_PAY_VALUE_4": {
+      "source": "rx_co_pay_value_4",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "RX_CO_PAY_TEXT_4": {
+      "source": "rx_co_pay_text_4",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "MEMBER_SUPPORT_NUMBER": {
+      "source": "member_support_number",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "MEMBER_SUPPORT_URL": {
+      "source": "member_support_url",
+      "required": false,
+      "max_length": 200,
+      "field_type": "Alpha"
+    },
+    "MEMBER_SUPPORT_TEXT": {
+      "source": "member_support_text",
+      "required": false,
+      "max_length": 200,
+      "field_type": "Alpha"
+    },
+    "CARD_STATUS": {
+      "source": "card_status",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "REPRINT_REASON": {
+      "source": "reprint_reason",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "PLAN_ID": {
+      "source": "plan_id",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    }
+  },
+  "validation_rules": {
+    "state_format": "^[A-Z]{2}$"
+  }
+}
+

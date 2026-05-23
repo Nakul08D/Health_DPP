@@ -1,0 +1,456 @@
+{# ─────────────────────────────────────────────────────────────────────────────── #}
+{# 837P PROFESSIONAL EDI TEMPLATE - REVELEER IMPLEMENTATION                      #}
+{# Version: 5010 X222A1 Compliant                                               #}
+{#                                                                               #}
+{# Updates made for 837P specification compliance:                               #}
+{# 1. ISA08 - Fixed receiver ID default to '80882' per spec                     #}
+{# 2. GS03 - Fixed receiver code default to '80882' per spec                    #}
+{# 3. Updated all usage checks from '!= N/U' to 'in [R, W]' for consistency    #}
+{# 4. SV107 - Fixed diagnosis pointer default from '1234' to '1' per spec       #}
+{# 5. Ambulance drop-off entity code corrected from 'PW' to '45' per spec       #}
+{# 6. All default values aligned with 837P implementation guide requirements    #}
+{# ─────────────────────────────────────────────────────────────────────────────── #}
+{# SBSC CODES DICTIONARY (hard-coded benefit carve-out codes)                   #}
+{%- set SBSC_CODES = {
+  "1a1":"Inpatient Acute Additional Days","1a2":"Inpatient Acute Non-Medicare-Covered Stay",
+  "1a3":"Inpatient Acute Upgrades","1b4":"Inpatient Hospital - Acute Services (For B-Only Plans)",
+  "1b1":"Inpatient Psychiatric Additional Days","1b2":"Inpatient Psychiatric Non-Medicare-Covered Stay",
+  "1b3":"Inpatient Psychiatric Hospital Services (For B-Only Plans)","2-1":"SNF Additional Days Beyond Medicare-Covered",
+  "2-2":"SNF Non-Medicare-Covered Stay","2-3":"SNF - Waive Hospital Stay","2-4":"SNF - Waive Hospital Stay, 3 days",
+  "2-5":"SNF Care (For B-Only Plans)","3-1":"Additional Cardiac Rehabilitation Services",
+  "3-2":"Additional Pulmonary Rehabilitation Services","3-3":"Additional Intensive Cardiac Rehabilitation Services",
+  "3-4":"Additional Supervised Exercise Therapy for Peripheral Artery Disease Services",
+  "4c1":"Worldwide Emergency Coverage","4c2":"Worldwide Urgent Coverage","4c3":"Worldwide Emergency Transportation",
+  "7b1":"Routine Chiropractic Care","7b2":"Chiropractic - Other Service","7f":"Routine Foot Care",
+  "9d":"Three (3) Pint Deductible Waived","10b1":"Transportation To Any Health-related Location",
+  "10b2":"Transportation To Plan-approved Location","13a":"Acupuncture Treatments","13b":"Over-the-Counter (OTC) Items",
+  "13c":"Meals","13d":"Other 1","13e":"Other 2","13f":"Other 3","13g":"Dual Eligible SNPs with Highly Integrated Services",
+  "13i1":"Food and Produce","13i2":"Meals (Beyond limited basis)","13i3":"Pest Control",
+  "13i4":"Transportation for Non-Medical Needs","13i5":"Indoor Air Quality Equipment and Services",
+  "13i6":"Social Needs Benefit","13i7":"Complementary Therapies","13i8":"Services Supporting Self-Direction",
+  "13i9":"Structural Home Modifications","13i10":"General Supports for Living",
+  "13i11":"Non-Primarily Health Related Benefits for the Chronically Ill Other 1",
+  "13i12":"Non-Primarily Health Related Benefits for the Chronically Ill Other 2",
+  "13i13":"Non-Primarily Health Related Benefits for the Chronically Ill Other 3",
+  "13i14":"Non-Primarily Health Related Benefits for the Chronically Ill Other 4",
+  "13i15":"Non-Primarily Health Related Benefits for the Chronically Ill Other 5",
+  "14b":"Annual Physical Exam","14c1":"Health Education","14c2":"Nutritional/Dietary Benefit",
+  "14c3":"Additional Smoking and Tobacco Cessation Counseling","14c4-1":"Fitness Benefit - Physical Fitness",
+  "14c4-2":"Fitness Benefit - Memory Fitness","14c4-3":"Fitness Benefit - Activity Tracker",
+  "14c5":"Enhanced Disease Management","14c6":"Telemonitoring Services",
+  "14c7-1":"Remote Access Technologies - Nursing Hotline",
+  "14c7-2":"Remote Access Technologies - Web/Phone-based Technologies",
+  "14c8":"Home and Bathroom Safety Devices and Modifications","14c9":"Counseling Services",
+  "14c10":"In-Home Safety Assessment","14c11":"Personal Emergency Response System (PERS)",
+  "14c12":"Medical Nutrition Therapy (MNT)","14c13":"Post Discharge In-home Medication Reconciliation",
+  "14c14":"Re-admission Prevention","14c15":"Wigs for Hair Loss Related to Chemotherapy",
+  "14c16":"Weight Management Programs","14c17":"Alternative Therapies","14c18":"Therapeutic Massage",
+  "14c19":"Adult Day Health Services","14c20":"Home-Based Palliative Care","14c21":"In-Home Support Services",
+  "14c22-1":"Support for Caregivers of Enrollees - Respite Care",
+  "14c22-2":"Support for Caregivers of Enrollees - Caregiver Training",
+  "14c22-3":"Support for Caregivers of Enrollees - Other","16a1":"Routine Oral Exams",
+  "16a2":"Prophylaxis (Cleaning)","16a3":"Fluoride Treatment","16a4":"Dental X-Rays",
+  "16b1":"Dental Non-Routine Services","16b2":"Dental Diagnostic Services",
+  "16b3":"Dental Restorative Services","16b4":"Endodontics","16b5":"Periodontics",
+  "16b6":"Extractions","16b7":"Prosthodontics / Oral Surgery / Other","17a1":"Routine Eye Exams",
+  "17a2":"Eye Exams - Other Service","17b1":"Contact Lenses","17b2":"Eyeglasses (Lenses and Frames)",
+  "17b3":"Eyeglass Lenses","17b4":"Eyeglass Frames","17b5":"Eyewear Upgrades","18a1":"Routine Hearing Exams",
+  "18a2":"Fitting/Evaluation for Hearing Aid","18b1":"Hearing Aids","18b2":"Hearing Aids - Inner Ear",
+  "18b3":"Hearing Aids - Outer Ear","18b4":"Hearing Aids - Over the Ear"
+} -%}
+{# ==================================================================================== #}
+{# File:    837_professional.j2                                                         #}
+{# Purpose: ANSI X12 837/5010P (Professional) Jinja2 template                           #}
+{# ==================================================================================== #}
+{%- if isa.usage in ['R', 'W'] -%}
+ISA*00*{{ " " * 10 }}*00*{{ " " * 10 }}*ZZ*{{ "{:<15}".format(isa.sender_id|default('')) }}*ZZ*{{ "{:<15}".format(isa.receiver_id|default('80882')) }}*{{ isa.date }}*{{ isa.time }}*^*00501*{{ "{:0>9}".format(isa.control_number|default(0)) }}*0*T*:~
+{%- endif %}
+
+{%- if gs.usage in ['R', 'W'] -%}
+GS*HC*{{ (gs.sender_code|default('')) }}*{{ (gs.receiver_code|default('80882')) }}*{{ gs.date }}*{{ gs.time }}*{{ gs.control_number }}*X*005010X222A1~
+{%- endif %}
+
+{%- if st.usage in ['R', 'W'] -%}
+ST*837*{{ "{:0>9}".format(st.control_number|default(0)) }}*005010X222A1~
+{%- endif %}
+
+{%- if bht.usage in ['R', 'W'] -%}
+BHT*0019*00*{{ bht.reference_id }}*{{ bht.date }}*{{ bht.time }}*CH~
+{%- endif %}
+
+{# ====================== LOOP 1000A: SUBMITTER (NM1 → N3 → N4 → PER) ============== #}
+{%- if submitter.usage_nm1 in ['R', 'W'] and submitter.name -%}
+NM1*41*2*{{ submitter.name }}{% if submitter.id %}*****46*{{ "{:<15}".format(submitter.id|default('')) }}{% endif %}~
+{%- endif %}
+
+{%- if submitter.usage_n3 in ['R', 'W'] and submitter.address_line1 -%}
+N3*{{ submitter.address_line1 }}{% if submitter.address_line2 %}*{{ submitter.address_line2 }}{% endif %}~
+{%- endif %}
+
+{%- if submitter.usage_n4 in ['R', 'W'] and submitter.city and submitter.state and submitter.postal_code -%}
+N4*{{ submitter.city }}*{{ submitter.state }}*{{ submitter.postal_code }}*US~
+{%- endif %}
+
+{%- if per_submitter.usage in ['R', 'W'] and per_submitter.name and per_submitter.phone -%}
+PER*IC*{{ per_submitter.name }}*TE*{{ per_submitter.phone }}~
+{%- endif %}
+
+{# ====================== LOOP 1000B: RECEIVER (NM1 → N3 → N4 → PER) =============== #}
+{%- if receiver.usage_nm1 in ['R', 'W'] -%}
+NM1*40*2*REVELEER*****46*80882~
+{%- endif %}
+
+{%- if receiver.usage_n3 in ['R', 'W'] -%}
+N3*{{ receiver.address_line1 }}{% if receiver.address_line2 %}*{{ receiver.address_line2 }}{% endif %}~
+{%- endif %}
+
+{%- if receiver.usage_n4 in ['R', 'W'] -%}
+N4*{{ receiver.city }}*{{ receiver.state }}*{{ receiver.postal_code }}*US~
+{%- endif %}
+
+{%- if receiver.usage_per in ['R', 'W'] and receiver.contact_name and receiver.contact_phone -%}
+PER*IC*{{ receiver.contact_name }}*TE*{{ receiver.contact_phone }}~
+{%- endif %}
+
+{# ================== LOOP 2000A: BILLING PROVIDER HIERARCHY (HL → PRV) ============= #}
+{%- if hl_2000a.usage in ['R', 'W'] -%}
+HL*{{ hl_2000a.id }}*{{ hl_2000a.parent_id|default('') }}*20*1~
+{%- endif %}
+
+{%- if prv_2000a.usage in ['R', 'W'] -%}
+PRV*BI*PXC*{{ prv_2000a.specialty_code }}~
+{%- endif %}
+
+{# ============ LOOP 2010AA: BILLING PROVIDER NM1 → N3 → N4 → PER → REF? ======== #}
+{%- if billing_provider.usage_nm1 in ['R', 'W'] and billing_provider.name -%}
+NM1*85*2*{{ billing_provider.name }}*****XX*{{ billing_provider.npi }}~
+{%- endif %}
+
+{%- if billing_provider.usage_n3 in ['R', 'W'] and billing_provider.address_line1 -%}
+N3*{{ billing_provider.address_line1 }}{% if billing_provider.address_line2 %}*{{ billing_provider.address_line2 }}{% endif %}~
+{%- endif %}
+
+{%- if billing_provider.usage_n4 in ['R', 'W'] and billing_provider.city and billing_provider.state and billing_provider.postal_code -%}
+N4*{{ billing_provider.city }}*{{ billing_provider.state }}*{{ billing_provider.postal_code }}*US~
+{%- endif %}
+
+{%- if billing_provider.usage_per in ['R', 'W'] and billing_provider.contact_name and billing_provider.contact_phone -%}
+PER*IC*{{ billing_provider.contact_name }}*TE*{{ billing_provider.contact_phone }}~
+{%- endif %}
+
+{%- if billing_provider.usage_ref in ['R', 'W'] and billing_provider.ref_id -%}
+REF*EI*{{ billing_provider.ref_id }}~
+{%- endif %}
+
+{# ================== LOOP 2000B: SUBSCRIBER HIERARCHY (HL → SBR) ================== #}
+{%- if hl_2000b.usage in ['R', 'W'] -%}
+HL*{{ hl_2000b.id }}*{{ hl_2000b.parent_id|default('') }}*22*1~
+{%- endif %}
+
+{%- if sbr.usage in ['R', 'W'] -%}
+SBR*S*18*{{ sbr.group_number|default('') }}*{{ sbr.group_name|default('') }}*****MB~
+{%- endif %}
+
+{# =========== LOOP 2010BA: SUBSCRIBER NAME (NM1 → N3 → N4 → DMG → REF?) =========== #}
+{%- if subscriber_name.usage in ['R', 'W'] and subscriber_name.last and subscriber_name.first -%}
+NM1*IL*1*{{ subscriber_name.last }}*{{ subscriber_name.first }}*{{ subscriber_name.middle }}*{{ subscriber_name.prefix|default('') }}*{{ subscriber_name.suffix|default('') }}*MI*{{ "{:<15}".format(subscriber_name.id|default('')) }}~
+{%- endif %}
+
+{%- if subscriber_address.usage in ['R', 'W'] and subscriber_address.line1 -%}
+N3*{{ subscriber_address.line1 }}{% if subscriber_address.line2 %}*{{ subscriber_address.line2 }}{% endif %}~
+{%- endif %}
+
+{%- if subscriber_location.usage in ['R', 'W'] and subscriber_location.city and subscriber_location.state and subscriber_location.postal_code -%}
+N4*{{ subscriber_location.city }}*{{ subscriber_location.state }}*{{ subscriber_location.postal_code }}*US~
+{%- endif %}
+
+{%- if subscriber_dmg.usage in ['R', 'W'] and subscriber_dmg.dob and subscriber_dmg.gender -%}
+DMG*D8*{{ subscriber_dmg.dob }}*{{ subscriber_dmg.gender }}~
+{%- endif %}
+
+{%- if subscriber_ref.usage in ['R', 'W'] and subscriber_ref.id -%}
+REF*{{ subscriber_ref.qualifier }}*{{ subscriber_ref.id }}~
+{%- endif %}
+
+{# ===================== LOOP 2010BB: PAYER NAME (NM1 → N3 → N4 → PER → REF?) ======== #}
+{%- if payer_name.usage_nm1 in ['R', 'W'] -%}
+NM1*PR*2*EDSCMS*****PI*80882~
+{%- endif %}
+
+{%- if payer_address.usage_n3 in ['R', 'W'] -%}
+N3*{{ payer_address.line1 }}{% if payer_address.line2 %}*{{ payer_address.line2 }}{% endif %}~
+{%- endif %}
+
+{%- if payer_location.usage_n4 in ['R', 'W'] -%}
+N4*{{ payer_location.city }}*{{ payer_location.state|default('') }}*{{ payer_location.postal_code|default('') }}*US~
+{%- endif %}
+
+{%- if payer_per.usage in ['R', 'W'] and payer_per.name and payer_per.phone -%}
+PER*IC*{{ payer_per.name }}*TE*{{ payer_per.phone }}~
+{%- endif %}
+
+{%- if payer_ref.usage in ['R', 'W'] and payer_ref.id -%}
+REF*{{ payer_ref.qualifier }}*{{ payer_ref.id }}~
+{%- endif %}
+
+{# ============ LOOP 2300: CLAIM INFORMATION (CLM → DTP → REF → AMT → QTY → CRC → HI → NTE → PWK) ==== #}
+{%- if claim.clm.usage in ['R', 'W'] -%}
+CLM*{{ claim.clm.claim_number }}*{{ claim.clm.total_charge_amount }}***{{ claim.clm.facility_code|default('') }}:B:{{ claim.clm.frequency_code|default('1') }}*{{ claim.clm.provider_signature_indicator|default('Y') }}*{{ claim.clm.assignment_code|default('A') }}*{{ claim.clm.benefit_assignment_indicator|default('Y') }}*{{ claim.clm.release_of_info_code|default('Y') }}{% if claim.clm.patient_signature_source %}*{{ claim.clm.patient_signature_source }}{% endif %}{% if claim.clm.related_causes %}*{{ claim.clm.related_causes }}{% endif %}{% if claim.clm.special_program_indicator %}*{{ claim.clm.special_program_indicator }}{% endif %}{% if claim.clm.delay_reason_code %}*{{ claim.clm.delay_reason_code }}{% endif %}~
+{%- endif %}
+
+{%- if claim.dtp_from.usage in ['R', 'W'] -%}
+{%- if claim.dtp_from.date_format == 'RD8' and claim.dtp_from.from_date and claim.dtp_from.to_date -%}
+DTP*431*RD8*{{ claim.dtp_from.from_date }}-{{ claim.dtp_from.to_date }}~
+{%- elif claim.dtp_from.date_format != 'RD8' and claim.dtp_from.date -%}
+DTP*431*{{ claim.dtp_from.date_format|default('D8') }}*{{ claim.dtp_from.date }}~
+{%- endif %}
+{%- endif %}
+
+{%- if claim.ref_prior.usage in ['R', 'W'] and claim.ref_prior.id -%}
+REF*D9*{{ claim.ref_prior.id }}~
+{%- endif %}
+
+{%- if claim.amt.usage in ['R', 'W'] and claim.amt.amount -%}
+AMT*{{ claim.amt.qualifier|default('D8') }}*{{ claim.amt.amount }}~
+{%- endif %}
+
+{%- if claim.qty.usage in ['R', 'W'] and claim.qty.units -%}
+QTY*PT*{{ claim.qty.units|int }}~
+{%- endif %}
+
+{%- if claim.crc.usage in ['R', 'W'] and claim.crc.category and claim.crc.indicator and claim.crc.code -%}
+CRC*{{ claim.crc.category }}*{{ claim.crc.indicator }}*{{ claim.crc.code }}~
+{%- endif %}
+
+{%- if claim.hi.usage in ['R', 'W'] and claim.hi.diagnoses -%}
+HI*{% for diag in claim.hi.diagnoses %}{% if loop.index == 1 %}ABK:{{ diag.code.replace('.', '') }}{% else %}*ABF:{{ diag.code.replace('.', '') }}{% endif %}{% endfor %}~
+{%- endif %}
+
+{%- if claim.nte.usage in ['R', 'W'] and claim.nte.code and claim.nte.text -%}
+NTE*{{ claim.nte.code }}*{{ claim.nte.text }}~
+{%- endif %}
+
+{# === HCP: Claim Pricing/Repricing Information (X223.313.2300.HCP) === #}
+{%- if claim.hcp.usage != 'N/U' and claim.hcp.repriced_saving_amount and claim.hcp.repriced_allowed_amount -%}
+HCP*02*{{ claim.hcp.repriced_allowed_amount }}*{{ claim.hcp.repriced_saving_amount }}~
+{%- endif %}
+
+{%- if claim.pwk.usage in ['R', 'W'] and claim.pwk.report_type_code and claim.pwk.control_number -%}
+PWK*{{ claim.pwk.report_type_code }}*AA{% if claim.pwk.control_number %}*{{ claim.pwk.control_number }}{% endif %}{%
+  if claim.pwk.get('sbsc_code', '') in SBSC_CODES %}*{{ claim.pwk.sbsc_code ~ 'zz' }}{% endif %}~
+{%- endif %}
+
+{# ==== LOOP 2310A: RENDERING PROVIDER (NM1 → PRV → REF → PER) ==== #}
+{%- if claim.render_nm1.usage in ['R', 'W'] and claim.render_nm1.last and claim.render_nm1.first and claim.render_nm1.npi -%}
+NM1*82*1*{{ claim.render_nm1.last }}*{{ claim.render_nm1.first }}*{{ claim.render_nm1.middle|default('') }}*{{ claim.render_nm1.prefix|default('') }}*{{ claim.render_nm1.suffix|default('') }}*XX*{{ claim.render_nm1.npi }}~
+{%- endif %}
+
+{%- if claim.render_prv.usage in ['R', 'W'] and claim.render_prv.code and claim.render_prv.specialty -%}
+PRV*{{ claim.render_prv.code }}*PXC*{{ claim.render_prv.specialty }}~
+{%- endif %}
+
+{%- if claim.render_ref.usage in ['R', 'W'] and claim.render_ref.id -%}
+REF*1G*{{ claim.render_ref.id }}~
+{%- endif %}
+
+{%- if claim.render_per.usage in ['R', 'W'] and claim.render_per.name and claim.render_per.phone -%}
+PER*IC*{{ claim.render_per.name }}*TE*{{ claim.render_per.phone }}~
+{%- endif %}
+
+{# ==== LOOP 2310B: SERVICE FACILITY (NM1 → N3 → N4 → REF → PER) ==== #}
+{%- if claim.facility_nm1.usage in ['R', 'W'] -%}
+NM1*77*2*{{ claim.facility_nm1.name }}*****XX*{{ "{:<15}".format(claim.facility_nm1.npi|default('')) }}~
+{%- endif %}
+
+{%- if claim.facility_n3.usage in ['R', 'W'] and claim.facility_n3.address_line1 -%}
+N3*{{ claim.facility_n3.address_line1 }}{% if claim.facility_n3.address_line2 %}*{{ claim.facility_n3.address_line2 }}{% endif %}~
+{%- endif %}
+
+{%- if claim.facility_n4.usage in ['R', 'W'] and claim.facility_n4.city and claim.facility_n4.state and claim.facility_n4.postal_code -%}
+N4*{{ claim.facility_n4.city }}*{{ claim.facility_n4.state }}*{{ claim.facility_n4.postal_code }}{% if claim.facility_n4.country_code %}*{{ claim.facility_n4.country_code }}{% endif %}~
+{%- endif %}
+
+{%- if claim.facility_ref.usage in ['R', 'W'] and claim.facility_ref.id -%}
+REF*G2*{{ claim.facility_ref.id }}~
+{%- endif %}
+
+{%- if claim.facility_per.usage in ['R', 'W'] and claim.facility_per.name and claim.facility_per.phone -%}
+PER*IC*{{ claim.facility_per.name }}*TE*{{ claim.facility_per.phone }}~
+{%- endif %}
+
+{# ==== LOOP 2310C: SERVICE RENDERING (NM1 → PRV → REF → PER) ==== #}
+{%- if claim.srv_nm1.usage in ['R', 'W'] -%}
+NM1*82*1*{{ claim.srv_nm1.last }}*{{ claim.srv_nm1.first }}{% if claim.srv_nm1.middle %}*{{ claim.srv_nm1.middle }}{% endif %}{% if claim.srv_nm1.prefix %}*{{ claim.srv_nm1.prefix }}{% endif %}{% if claim.srv_nm1.suffix %}*{{ claim.srv_nm1.suffix }}{% endif %}*XX*{{ "{:<15}".format(claim.srv_nm1.npi|default('')) }}~
+{%- endif %}
+
+{%- if claim.srv_prv.usage in ['R', 'W'] -%}
+PRV*{{ claim.srv_prv.code }}*PXC*{{ claim.srv_prv.specialty }}~
+{%- endif %}
+
+{%- if claim.srv_ref.usage in ['R', 'W'] and claim.srv_ref.id -%}
+REF*1G*{{ claim.srv_ref.id }}~
+{%- endif %}
+
+{%- if claim.srv_per.usage in ['R', 'W'] and claim.srv_per.name and claim.srv_per.phone -%}
+PER*IC*{{ claim.srv_per.name }}*TE*{{ claim.srv_per.phone }}~
+{%- endif %}
+
+{# ===== LOOP 2320: OTHER PAYER (SBR → PAT → REF → DTP → AMT → CAS) ===== #}
+{%- if other_payer.sbr.usage in ['R', 'W'] -%}
+SBR*{{ other_payer.sbr.payer_sequence }}*{{ other_payer.sbr.relationship }}*******{{ other_payer.sbr.cob_code }}~
+{%- endif %}
+
+{%- if other_payer.pat.usage in ['R', 'W'] -%}
+PAT*{{ other_payer.pat.relationship }}*{{ other_payer.pat.filing_indicator }}~
+{%- endif %}
+
+{%- if other_payer.ref.usage in ['R', 'W'] and other_payer.ref.id -%}
+REF*F8*{{ other_payer.ref.id }}~
+{%- endif %}
+
+{%- if other_payer.dtp.usage in ['R', 'W'] -%}
+DTP*472*{% if other_payer.dtp.date_format %}{{ other_payer.dtp.date_format }}{% else %}D8{% endif %}*{{ other_payer.dtp.date }}~
+{%- endif %}
+
+{%- if other_payer.amt.usage in ['R', 'W'] and other_payer.amt.amount -%}
+AMT*{{ other_payer.amt.qualifier|default('D8') }}*{{ other_payer.amt.amount }}~
+{%- endif %}
+
+{%- if other_payer.oi.usage in ['R', 'W'] -%}
+OI***Y*{{ other_payer.oi.release_of_information|default('') }}**Y~
+{%- endif %}
+
+{%- if other_payer.cas.usage in ['R', 'W'] and other_payer.cas.group_code and other_payer.cas.reason_code and other_payer.cas.amount -%}
+CAS*{{ other_payer.cas.group_code }}*{{ other_payer.cas.reason_code }}*{{ other_payer.cas.amount }}~
+{%- endif %}
+
+{# ===== LOOP 2330A: OTHER SUBSCRIBER NAME (NM1 → N3 → N4) ===== #}
+{%- if other_payer.subscriber_nm1.usage in ['R', 'W'] -%}
+NM1*IL*1*{{ other_payer.subscriber_nm1.last }}*{{ other_payer.subscriber_nm1.first }}*{{ other_payer.subscriber_nm1.middle }}***MI*{{ other_payer.subscriber_nm1.id }}~
+{%- endif %}
+
+{%- if other_payer.subscriber_n3.usage in ['R', 'W'] -%}
+N3*{{ other_payer.subscriber_n3.address_line1 }}{% if other_payer.subscriber_n3.address_line2 %}*{{ other_payer.subscriber_n3.address_line2 }}{% endif %}~
+{%- endif %}
+
+{%- if other_payer.subscriber_n4.usage in ['R', 'W'] -%}
+N4*{{ other_payer.subscriber_n4.city }}*{{ other_payer.subscriber_n4.state }}*{{ other_payer.subscriber_n4.postal_code }}*US~
+{%- endif %}
+
+{# ===== LOOP 2330B: OTHER PAYER NAME (NM1 → N3 → N4 → REF) ===== #}
+{%- if other_payer.payer_nm1.usage in ['R', 'W'] -%}
+NM1*PR*2*{{ other_payer.payer_nm1.name }}*****XV*{{ other_payer.payer_nm1.id }}~
+{%- endif %}
+
+{%- if other_payer.payer_n3.usage in ['R', 'W'] -%}
+N3*{{ other_payer.payer_n3.address_line1 }}{% if other_payer.payer_n3.address_line2 %}*{{ other_payer.payer_n3.address_line2 }}{% endif %}~
+{%- endif %}
+
+{%- if other_payer.payer_n4.usage in ['R', 'W'] -%}
+N4*{{ other_payer.payer_n4.city }}*{{ other_payer.payer_n4.state }}*{{ other_payer.payer_n4.postal_code }}*US~
+{%- endif %}
+
+{%- if other_payer.payer_ref.usage in ['R', 'W'] and other_payer.payer_ref.id -%}
+REF*{{ other_payer.payer_ref.qualifier }}*{{ other_payer.payer_ref.id }}~
+{%- endif %}
+
+{# ===== LOOP 2400: SERVICE LINE (LX → SV1 → REF → DTP → SVD → CAS → AMT → CRC) ===== #}
+{%- for svc in service_lines -%}
+{%- if svc.lx.usage in ['R', 'W'] -%}
+LX*{{ svc.lx.assigned_number }}~
+{%- endif %}
+
+{%- if svc.sv1.usage in ['R', 'W'] -%}
+SV1*HC:{{ svc.sv1.procedure_code }}{% if svc.sv1.procedure_modifier %}:{{ svc.sv1.procedure_modifier }}{% endif %}*{{ svc.sv1.charge_amount }}*UN*{{ svc.sv1.unit_count }}*{{ svc.sv1.place_of_service|default('') }}**{{ svc.sv1.diagnosis_pointer|default('1') }}~
+{%- endif %}
+
+{%- if svc.ref.usage in ['R', 'W'] and svc.ref.id -%}
+REF*6R*{{ svc.ref.id }}~
+{%- endif %}
+
+{%- if svc.dtp.usage in ['R', 'W'] and svc.dtp.date -%}
+DTP*472*{% if svc.dtp.date_format %}{{ svc.dtp.date_format }}{% else %}D8{% endif %}*{{ svc.dtp.date }}~
+{%- endif %}
+
+{%- if svc.svd.usage in ['R', 'W'] -%}
+SVD*H8879*{{ svc.svd.paid_amount }}*HC:{{ svc.svd.procedure_code | default(svc.svd.revenue_code) }}{% if svc.svd.modifier_1 %}:{{ svc.svd.modifier_1 }}{% endif %}{% if svc.svd.modifier_2 %}:{{ svc.svd.modifier_2 }}{% endif %}{% if svc.svd.modifier_3 %}:{{ svc.svd.modifier_3 }}{% endif %}{% if svc.svd.modifier_4 %}:{{ svc.svd.modifier_4 }}{% endif %}**{{ svc.svd.unit_count }}*{{svc.lx.assigned_number}}~
+{%- if svc.svd.dtp_check.usage in ['R', 'W'] and svc.svd.dtp_check.date -%}
+DTP*573*D8*{{ svc.svd.dtp_check.date }}~
+{%- endif %}
+{%- endif %}
+
+{%- if svc.cas.usage in ['R', 'W'] and svc.cas.group_code and svc.cas.reason_code and svc.cas.amount -%}
+CAS*{{ svc.cas.group_code }}*{{ svc.cas.reason_code }}*{{ svc.cas.amount }}~
+{%- endif %}
+
+{%- if svc.amt.usage in ['R', 'W'] and svc.amt.qualifier and svc.amt.amount -%}
+AMT*{{ svc.amt.qualifier }}*{{ svc.amt.amount }}~
+{%- endif %}
+
+{%- if svc.crc.usage in ['R', 'W'] and svc.crc.category and svc.crc.indicator and svc.crc.code -%}
+CRC*{{ svc.crc.category }}*{{ svc.crc.indicator }}*{{ svc.crc.code }}~
+{%- endif %}
+{%- endfor %}
+
+{# ==== LOOP 2410: SUPERVISING PROVIDER (NM1 → PRV → REF → PER) ==== #}
+{%- if claim.sup_nm1.usage in ['R', 'W'] -%}
+NM1*DQ*1*{{ claim.sup_nm1.last }}*{{ claim.sup_nm1.first }}{% if claim.sup_nm1.middle %}*{{ claim.sup_nm1.middle }}{% endif %}{% if claim.sup_nm1.prefix %}*{{ claim.sup_nm1.prefix }}{% endif %}{% if claim.sup_nm1.suffix %}*{{ claim.sup_nm1.suffix }}{% endif %}*XX*{{ "{:<15}".format(claim.sup_nm1.npi|default('')) }}~
+{%- endif %}
+
+{%- if claim.sup_prv.usage in ['R', 'W'] -%}
+PRV*{{ claim.sup_prv.code }}*PXC*{{ claim.sup_prv.specialty }}~
+{%- endif %}
+
+{%- if claim.sup_ref.usage in ['R', 'W'] and claim.sup_ref.id -%}
+REF*1G*{{ claim.sup_ref.id }}~
+{%- endif %}
+
+{%- if claim.sup_per.usage in ['R', 'W'] and claim.sup_per.name and claim.sup_per.phone -%}
+PER*IC*{{ claim.sup_per.name }}*TE*{{ claim.sup_per.phone }}~
+{%- endif %}
+
+{# ==== LOOP 2420: AMBULANCE PICKUP (NM1 → N3 → N4 → REF) ==== #}
+{%- if claim.amb_pickup_nm1.usage in ['R', 'W'] -%}
+NM1*PW*2*{{ claim.amb_pickup_nm1.name }}{% if claim.amb_pickup_nm1.npi %}****XX*{{ "{:<15}".format(claim.amb_pickup_nm1.npi|default('')) }}{% endif %}~
+{%- endif %}
+
+{%- if claim.amb_pickup_n3.usage in ['R', 'W'] -%}
+N3*{{ claim.amb_pickup_n3.address_line1 }}{% if claim.amb_pickup_n3.address_line2 %}*{{ claim.amb_pickup_n3.address_line2 }}{% endif %}~
+{%- endif %}
+
+{%- if claim.amb_pickup_n4.usage in ['R', 'W'] -%}
+N4*{{ claim.amb_pickup_n4.city }}*{{ claim.amb_pickup_n4.state }}*{{ claim.amb_pickup_n4.postal_code }}*US~
+{%- endif %}
+
+{%- if claim.amb_pickup_ref.usage in ['R', 'W'] and claim.amb_pickup_ref.id -%}
+REF*6R*{{ claim.amb_pickup_ref.id }}~
+{%- endif %}
+
+{# ==== LOOP 2430: AMBULANCE DROP-OFF (NM1 → N3 → N4 → REF) ==== #}
+{%- if claim.amb_dropoff_nm1.usage in ['R', 'W'] -%}
+NM1*45*2*{{ claim.amb_dropoff_nm1.name }}{% if claim.amb_dropoff_nm1.npi %}****XX*{{ "{:<15}".format(claim.amb_dropoff_nm1.npi|default('')) }}{% endif %}~
+{%- endif %}
+
+{%- if claim.amb_dropoff_n3.usage in ['R', 'W'] -%}
+N3*{{ claim.amb_dropoff_n3.address_line1 }}{% if claim.amb_dropoff_n3.address_line2 %}*{{ claim.amb_dropoff_n3.address_line2 }}{% endif %}~
+{%- endif %}
+
+{%- if claim.amb_dropoff_n4.usage in ['R', 'W'] -%}
+N4*{{ claim.amb_dropoff_n4.city }}*{{ claim.amb_dropoff_n4.state }}*{{ claim.amb_dropoff_n4.postal_code }}*US~
+{%- endif %}
+
+{%- if claim.amb_dropoff_ref.usage in ['R', 'W'] and claim.amb_dropoff_ref.id -%}
+REF*6R*{{ claim.amb_dropoff_ref.id }}~
+{%- endif %}
+
+{%- if se.usage in ['R', 'W'] -%}
+SE*{{ se.segment_count|default('1') }}*{{ "{:0>9}".format(st.control_number|default(0)) }}~
+{%- endif %}
+
+{%- if ge.usage in ['R', 'W'] -%}
+GE*{{ ge.transaction_count|default('1') }}*{{ ge.control_number }}~
+{%- endif %}
+
+{%- if iea.usage in ['R', 'W'] -%}
+IEA*{{ iea.functional_group_count|default('1') }}*{{ "{:0>9}".format(isa.control_number|default(0)) }}~
+{%- endif %}

@@ -1,0 +1,11 @@
+
+ISA*00*          *00*          *ZZ*{{ sender_id }}*ZZ*{{ receiver_id }}*{{ date }}*{{ time }}*^*00501*000000002*0*T*:~
+GS*HP*{{ sender_id }}*{{ receiver_id }}*{{ date }}*{{ time }}*1*X*005010X221A1~
+ST*835*0002~
+BPR*{{ payment_type }}*{{ amount }}*C*CHK************{{ date }}~
+TRN*1*{{ trace_number }}*{{ payer_id }}~
+REF*EV*{{ reference_id }}~
+{{ loop_data }}
+SE*{{ segment_count }}*0002~
+GE*1*1~
+IEA*1*000000002~

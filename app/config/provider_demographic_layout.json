@@ -1,0 +1,238 @@
+{
+  "file_name_pattern": "ProviderDemographicFile_{date}.txt",
+
+  "headers": [
+    "Provider's Health Plan ID",
+    "Enrollment ID",
+    "Group Enrollment ID",
+    "National Provider Identifier (NPI)",
+    "Business Tax ID",
+    "Medicare ID",
+    "State License ID",
+    "Facility Name",
+    "Last Name",
+    "First Name",
+    "Middle Initial",
+    "Degree",
+    "Gender",
+    "Location/Clinic Name",
+    "Address1",
+    "Address2/Suite",
+    "City",
+    "State",
+    "Zip",
+    "County",
+    "Language Spoken",
+    "Phone Number",
+    "Fax Number",
+    "Office Hours",
+    "Office Email Address",
+    "Website",
+    "Accepting New Patients Indicator",
+    "Specialty",
+    "Board Certification Status",
+    "Provider Type",
+    "Network/Product Affiliations",
+    "Hospital Affiliations",
+    "Group Practice Affiliations",
+    "High Performance Network",
+    "Tiers"
+  ],
+
+  "field_mappings": {
+    "Provider's Health Plan ID": {
+      "source": "id",
+      "required": true
+    },
+    "Enrollment ID": {
+      "source": "subscriber_id",
+      "required": true
+    },
+    "Group Enrollment ID": {
+      "source": "member_composite_id",
+      "required": true,
+      "note": "CONCAT(group_id, division_id, subscriber_id, member_seq)"
+    },
+    "National Provider Identifier (NPI)": {
+      "source": "npi",
+      "required": true
+    },
+    "Business Tax ID": {
+      "source": "federal_id",
+      "required": false,
+      "note": "Recommended"
+    },
+    "Medicare ID": {
+      "source": "medicare_id",
+      "required": false
+    },
+    "State License ID": {
+      "source": "state_license_id",
+      "required": false
+    },
+    "Facility Name": {
+      "source": "org_name",
+      "required": true
+    },
+    "Last Name": {
+      "source": "last_name",
+      "required": true
+    },
+    "First Name": {
+      "source": "first_name",
+      "required": true
+    },
+    "Middle Initial": {
+      "source": "middle_name",
+      "required": true,
+      "max_length": 2
+    },
+    "Degree": {
+      "source": "degree",
+      "required": false
+    },
+    "Gender": {
+      "source": "gender",
+      "required": false,
+      "note": "Recommended"
+    },
+    "Location/Clinic Name": {
+      "source": "org_name",
+      "required": false
+    },
+    "Address1": {
+      "source": "address",
+      "required": true
+    },
+    "Address2/Suite": {
+      "source": "address2",
+      "required": true
+    },
+    "City": {
+      "source": "city",
+      "required": true
+    },
+    "State": {
+      "source": "state",
+      "required": true,
+      "exact_length": 2,
+      "format": "state_format"
+    },
+    "Zip": {
+      "source": "zip_code",
+      "required": true,
+      "format": "zip_code_format"
+    },
+    "County": {
+      "source": "county",
+      "required": false,
+      "note": "Recommended - derive from counties table"
+    },
+    "Language Spoken": {
+      "source": "language_spoken",
+      "required": false
+    },
+    "Phone Number": {
+      "source": "phone_number",
+      "required": false
+    },
+    "Fax Number": {
+      "source": "fax_number",
+      "required": false
+    },
+    "Office Hours": {
+      "source": "office_hours",
+      "required": false
+    },
+    "Office Email Address": {
+      "source": "email_address",
+      "required": false,
+      "format": "email_format"
+    },
+    "Website": {
+      "source": "website",
+      "required": false,
+      "format": "website_format"
+    },
+    "Accepting New Patients Indicator": {
+      "source": "accepting_new_patients",
+      "required": true,
+      "format": "boolean_values"
+    },
+    "Specialty": {
+      "source": "specialty",
+      "required": true,
+      "note": "CONCAT(specialty1, '~', specialty2, '~', specialty3)"
+    },
+    "Board Certification Status": {
+      "source": "board_certification_status",
+      "required": false
+    },
+    "Provider Type": {
+      "source": "provider_type",
+      "required": true
+    },
+    "Network/Product Affiliations": {
+      "source": "network_name",
+      "required": false
+    },
+    "Hospital Affiliations": {
+      "source": "hospital_affiliations",
+      "required": false
+    },
+    "Group Practice Affiliations": {
+      "source": "group_practice_affiliations",
+      "required": false
+    },
+    "High Performance Network": {
+      "source": "high_performance_network",
+      "required": false,
+      "note": "Recommended"
+    },
+    "Tiers": {
+      "source": "tier",
+      "required": false,
+      "note": "Recommended"
+    }
+  },
+
+  "transformations": {
+    "boolean_fields": [
+      "Accepting New Patients Indicator"
+    ],
+    "phone_fields": [
+      "Phone Number",
+      "Fax Number"
+    ],
+    "gender_fields": [
+      "Gender"
+    ]
+  },
+
+  "validation_rules": {
+    "email_format": "^[\\w\\.-]+@[\\w\\.-]+\\.[a-zA-Z]{2,}$",
+    "website_format": "^(https?:\\/\\/)?([\\w-]+\\.)+[\\w-]+(\\/.*)?$",
+    "state_format": "^[A-Z]{2}$",
+    "zip_code_format": "^\\d{5}(-\\d{4})?$",
+    "boolean_values": [
+      "Y",
+      "N"
+    ],
+
+    "length_validations": {
+      "STATE": {
+        "exact_length": 2,
+        "type": "string"
+      }
+    },
+
+    "all_phone_fields_length": 10,
+    "all_boolean_fields_length": 1
+  },
+
+  "file_config": {
+    "production_pattern": "ProviderDemographicFile_{date}.txt",
+    "test_pattern": "ProviderDemographicFile_{date}.txt",
+    "date_format": "YYYYMMDD"
+  }
+}

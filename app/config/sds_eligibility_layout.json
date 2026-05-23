@@ -1,0 +1,134 @@
+{
+  "fileFormat": "pipe_delimited",
+  "delimiter": "|",
+  "hasHeader": true,
+  "hasTrailer": false,
+  "fileNameTemplate": "SDS_Eligibility_{date}",
+  "field_mappings": {
+    "Subscriber_ID": {
+      "source": "Subscriber_ID",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Member_ID": {
+      "source": "Member_ID",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Alternate_ID": {
+      "source": "Alternate_ID",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "SSN": {
+      "source": "SSN",
+      "required": false,
+      "max_length": 11,
+      "field_type": "Alpha"
+    },
+    "Group_Number": {
+      "source": "Group_Number",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Member_DOB": {
+      "source": "Member_DOB",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "YYYY-MM-DD"
+    },
+    "Member_First_Name": {
+      "source": "Member_First_Name",
+      "required": true,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Member_Last_Name": {
+      "source": "Member_Last_Name",
+      "required": true,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Member_Middle_Initial": {
+      "source": "Member_Middle_Initial",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Member_Address": {
+      "source": "Member_Address",
+      "required": true,
+      "max_length": 200,
+      "field_type": "Alpha"
+    },
+    "Member_City": {
+      "source": "Member_City",
+      "required": true,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Member_State": {
+      "source": "Member_State",
+      "required": true,
+      "max_length": 2,
+      "field_type": "Alpha"
+    },
+    "Member_Zip": {
+      "source": "Member_Zip",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Member_Effective_Date": {
+      "source": "Member_Effective_Date",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "YYYY-MM-DD"
+    },
+    "Member_Termination_Date": {
+      "source": "Member_Termination_Date",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "YYYY-MM-DD"
+    },
+    "Primary_Network": {
+      "source": "Primary_Network",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Primary_Network_Group_Identifier": {
+      "source": "Primary_Network_Group_Identifier",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Wrap_Network": {
+      "source": "Wrap_Network",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Wrap_Network_Group_Identifier": {
+      "source": "Wrap_Network_Group_Identifier",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    }
+  },
+  "transformations": {
+    "date_fields": [
+      "Member_DOB",
+      "Member_Effective_Date",
+      "Member_Termination_Date"
+    ]
+  }
+}
+

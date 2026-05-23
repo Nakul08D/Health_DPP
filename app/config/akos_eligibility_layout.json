@@ -1,0 +1,202 @@
+{
+  "file_name_pattern": "Eligibility_{file_type}_{timestamp}.txt",
+  "delimiter": "|",
+  "has_header": true,
+  "headers": [
+    "External_ID",
+    "First_name",
+    "Middle_name",
+    "Last_name",
+    "DOB",
+    "Gender",
+    "Member_Type",
+    "Subscriber_ID",
+    "SSN",
+    "Division",
+    "Plan",
+    "Effective_Date",
+    "Term_Date",
+    "Email",
+    "Mobile_Phone",
+    "Home_Phone",
+    "Work_Phone",
+    "Address_1",
+    "Address_2",
+    "City",
+    "State",
+    "Zip",
+    "Insurance_Payer",
+    "Insurance_Group_Number",
+    "Insurance_Member_ID",
+    "Location",
+    "Provider",
+    "Company",
+    "Bill_From_Date",
+    "Dependent_Code"
+  ],
+  "field_mappings": {
+    "External_ID": {
+      "source": "External_ID",
+      "required": true,
+      "max_length": 50
+    },
+    "First_name": {
+      "source": "First_name",
+      "required": true,
+      "max_length": 50
+    },
+    "Middle_name": {
+      "source": "Middle_name",
+      "required": false,
+      "max_length": 50
+    },
+    "Last_name": {
+      "source": "Last_name",
+      "required": true,
+      "max_length": 50
+    },
+    "DOB": {
+      "source": "DOB",
+      "required": true,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "Gender": {
+      "source": "Gender",
+      "required": true,
+      "max_length": 10
+    },
+    "Member_Type": {
+      "source": "Member_Type",
+      "required": true,
+      "max_length": 20
+    },
+    "Subscriber_ID": {
+      "source": "Subscriber_ID",
+      "required": true,
+      "max_length": 50
+    },
+    "SSN": {
+      "source": "SSN",
+      "required": false,
+      "max_length": 11
+    },
+    "Division": {
+      "source": "Division",
+      "required": false,
+      "max_length": 50
+    },
+    "Plan": {
+      "source": "Plan",
+      "required": false,
+      "max_length": 50
+    },
+    "Effective_Date": {
+      "source": "Effective_Date",
+      "required": true,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "Term_Date": {
+      "source": "Term_Date",
+      "required": false,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "Email": {
+      "source": "Email",
+      "required": false,
+      "max_length": 100
+    },
+    "Mobile_Phone": {
+      "source": "Mobile_Phone",
+      "required": false,
+      "max_length": 20
+    },
+    "Home_Phone": {
+      "source": "Home_Phone",
+      "required": false,
+      "max_length": 20
+    },
+    "Work_Phone": {
+      "source": "Work_Phone",
+      "required": false,
+      "max_length": 20
+    },
+    "Address_1": {
+      "source": "Address_1",
+      "required": false,
+      "max_length": 100
+    },
+    "Address_2": {
+      "source": "Address_2",
+      "required": false,
+      "max_length": 100
+    },
+    "City": {
+      "source": "City",
+      "required": false,
+      "max_length": 50
+    },
+    "State": {
+      "source": "State",
+      "required": false,
+      "max_length": 2
+    },
+    "Zip": {
+      "source": "Zip",
+      "required": false,
+      "max_length": 10
+    },
+    "Insurance_Payer": {
+      "source": "Insurance_Payer",
+      "required": false,
+      "max_length": 100
+    },
+    "Insurance_Group_Number": {
+      "source": "Insurance_Group_Number",
+      "required": false,
+      "max_length": 50
+    },
+    "Insurance_Member_ID": {
+      "source": "Insurance_Member_ID",
+      "required": false,
+      "max_length": 50
+    },
+    "Location": {
+      "source": "Location",
+      "required": false,
+      "max_length": 100
+    },
+    "Provider": {
+      "source": "Provider",
+      "required": false,
+      "max_length": 100
+    },
+    "Company": {
+      "source": "Company",
+      "required": false,
+      "max_length": 100
+    },
+    "Bill_From_Date": {
+      "source": "Bill_From_Date",
+      "required": false,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "Dependent_Code": {
+      "source": "Dependent_Code",
+      "required": false,
+      "max_length": 10
+    }
+  },
+  "validation_rules": {
+    "date_format": "YYYY-MM-DD"
+  },
+  "file_config": {
+    "production_pattern": "Eligibility_{file_type}_{timestamp}.txt",
+    "test_pattern": "Eligibility_{file_type}_TEST_{timestamp}.txt",
+    "timestamp_format": "YYYY_MM_DD"
+  }
+}
+

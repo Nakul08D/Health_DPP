@@ -1,0 +1,195 @@
+{
+  "file_name_pattern": "QXA_Eligibility_{timestamp}.txt",
+  "delimiter": "|",
+  "has_header": true,
+  "headers": [
+    "MEMBER ID",
+    "MEMBER TYPE",
+    "PRIMARY MEMBER ID",
+    "FIRST NAME",
+    "LAST NAME",
+    "ADDRESS LINE 1",
+    "ADDRESS LINE 2",
+    "CITY",
+    "STATE",
+    "ZIP CODE",
+    "PHONE NUMBER",
+    "FAX NUMBER",
+    "EMAIL ADDRESS",
+    "GENDER",
+    "EFFECTIVE DATE",
+    "TERMINATION DATE",
+    "BIRTHDATE",
+    "CLIENT CODE",
+    "GROUP NUMBER",
+    "SUB-GROUP NUMBER",
+    "PLAN CODE"
+  ],
+  "field_mappings": {
+    "MEMBER ID": {
+      "source": "member_id",
+      "required": true,
+      "max_length": 20,
+      "description": "Must be unique for each family"
+    },
+    "MEMBER TYPE": {
+      "source": "member_type",
+      "required": true,
+      "max_length": 1,
+      "valid_values": ["P", "D"],
+      "default": "P",
+      "description": "P - Primary, D - Dependent"
+    },
+    "PRIMARY MEMBER ID": {
+      "source": "primary_member_id",
+      "required": false,
+      "max_length": 20,
+      "description": "Required for Dependent records"
+    },
+    "FIRST NAME": {
+      "source": "first_name",
+      "required": true,
+      "max_length": 50
+    },
+    "LAST NAME": {
+      "source": "last_name",
+      "required": true,
+      "max_length": 50
+    },
+    "ADDRESS LINE 1": {
+      "source": "address_line_1",
+      "required": true,
+      "max_length": 50
+    },
+    "ADDRESS LINE 2": {
+      "source": "address_line_2",
+      "required": false,
+      "max_length": 50
+    },
+    "CITY": {
+      "source": "city",
+      "required": true,
+      "max_length": 50
+    },
+    "STATE": {
+      "source": "state",
+      "required": true,
+      "max_length": 2
+    },
+    "ZIP CODE": {
+      "source": "zip_code",
+      "required": true,
+      "max_length": 5
+    },
+    "PHONE NUMBER": {
+      "source": "phone_number",
+      "required": false,
+      "max_length": 15,
+      "description": "Requested if available as Advocacy Support is impacted"
+    },
+    "FAX NUMBER": {
+      "source": "fax_number",
+      "required": false,
+      "max_length": 15,
+      "description": "Requested if available as Advocacy Support is impacted"
+    },
+    "EMAIL ADDRESS": {
+      "source": "email_address",
+      "required": false,
+      "max_length": 100,
+      "description": "Requested if available as Advocacy Support is impacted"
+    },
+    "GENDER": {
+      "source": "gender",
+      "required": true,
+      "max_length": 1,
+      "valid_values": ["M", "F"]
+    },
+    "EFFECTIVE DATE": {
+      "source": "effective_date",
+      "required": true,
+      "max_length": 10,
+      "format": "MM/DD/YYYY"
+    },
+    "TERMINATION DATE": {
+      "source": "termination_date",
+      "required": false,
+      "max_length": 10,
+      "format": "MM/DD/YYYY",
+      "description": "Coverage termination date represents the last date of coverage that claim will be paid"
+    },
+    "BIRTHDATE": {
+      "source": "birthdate",
+      "required": true,
+      "max_length": 10,
+      "format": "MM/DD/YYYY"
+    },
+    "CLIENT CODE": {
+      "source": "client_code",
+      "required": true,
+      "max_length": 20,
+      "description": "Issued by AMPS"
+    },
+    "GROUP NUMBER": {
+      "source": "group_number",
+      "required": true,
+      "max_length": 20,
+      "description": "The SBR03 and REF*1L Segments are required to reflect only the group code with no additional parameters"
+    },
+    "SUB-GROUP NUMBER": {
+      "source": "sub_group_number",
+      "required": false,
+      "max_length": 20
+    },
+    "PLAN CODE": {
+      "source": "plan_code",
+      "required": false,
+      "max_length": 20,
+      "description": "QHDHP plan identifier if applicable"
+    }
+  },
+  "transformations": {
+    "date_fields": [
+      "EFFECTIVE DATE",
+      "TERMINATION DATE",
+      "BIRTHDATE"
+    ],
+    "phone_fields": [
+      "PHONE NUMBER",
+      "FAX NUMBER"
+    ]
+  },
+  "validation_rules": {
+    "member_type_values": ["P", "D"],
+    "gender_values": ["M", "F"],
+    "date_format": "MM/DD/YYYY",
+    "phone_format": "^\\d{10,15}$",
+    "length_validations": {
+      "MEMBER ID": {
+        "max_length": 20,
+        "type": "string"
+      },
+      "MEMBER TYPE": {
+        "exact_length": 1,
+        "type": "string"
+      },
+      "STATE": {
+        "exact_length": 2,
+        "type": "string"
+      },
+      "ZIP CODE": {
+        "exact_length": 5,
+        "type": "string"
+      },
+      "GENDER": {
+        "exact_length": 1,
+        "type": "string"
+      }
+    }
+  },
+  "file_config": {
+    "production_pattern": "QXA_Eligibility_{timestamp}.txt",
+    "test_pattern": "QXA_Eligibility_TEST_{timestamp}.txt",
+    "timestamp_format": "YYYYMMDDHHMMSS"
+  }
+}

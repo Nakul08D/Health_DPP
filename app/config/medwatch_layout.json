@@ -1,0 +1,653 @@
+{
+  "fileFormat": "pipe_delimited",
+  "delimiter": "|",
+  "hasHeader": true,
+  "hasTrailer": false,
+  "fileNameTemplate": "Qualexa_Eligibility_{date}",
+  "field_mappings": {
+    "GroupID": {
+      "source": "GroupID",
+      "required": true,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "SubGroupID": {
+      "source": "SubGroupID",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "GroupName": {
+      "source": "GroupName",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "MemberId": {
+      "source": "MemberId",
+      "required": true,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "DependentCode": {
+      "source": "DependentCode",
+      "required": true,
+      "max_length": 2,
+      "field_type": "Alpha"
+    },
+    "RelationshipCode": {
+      "source": "RelationshipCode",
+      "required": true,
+      "max_length": 1,
+      "field_type": "Numeric",
+      "valid_values": ["0", "1", "2", "3"]
+    },
+    "FirstName": {
+      "source": "FirstName",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "MiddleInitial": {
+      "source": "MiddleInitial",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Alpha"
+    },
+    "LastName": {
+      "source": "LastName",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "DOB": {
+      "source": "DOB",
+      "required": true,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "Sex": {
+      "source": "Sex",
+      "required": true,
+      "max_length": 1,
+      "field_type": "Alpha",
+      "valid_values": ["M", "F"]
+    },
+    "Address1": {
+      "source": "Address1",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Address2": {
+      "source": "Address2",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "City": {
+      "source": "City",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "State": {
+      "source": "State",
+      "required": true,
+      "max_length": 2,
+      "field_type": "Alpha"
+    },
+    "Zip": {
+      "source": "Zip",
+      "required": true,
+      "max_length": 9,
+      "field_type": "Alpha"
+    },
+    "SSN": {
+      "source": "SSN",
+      "required": false,
+      "max_length": 11,
+      "field_type": "Alpha",
+      "format": "ssn_with_dashes"
+    },
+    "HomePhone": {
+      "source": "HomePhone",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha",
+      "format": "phone_with_extension"
+    },
+    "CellPhone": {
+      "source": "CellPhone",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha",
+      "format": "phone_with_extension"
+    },
+    "WorkPhone": {
+      "source": "WorkPhone",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha",
+      "format": "phone_with_extension"
+    },
+    "EmailAddress": {
+      "source": "EmailAddress",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Status": {
+      "source": "Status",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "valid_values": ["Active", "Termed"]
+    },
+    "CoverageDateStart": {
+      "source": "CoverageDateStart",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "CoverageDateEnd": {
+      "source": "CoverageDateEnd",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "MedicarePrimary": {
+      "source": "MedicarePrimary",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Numeric",
+      "valid_values": ["0", "1"]
+    },
+    "PolicyNo": {
+      "source": "PolicyNo",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "COB": {
+      "source": "COB",
+      "required": true,
+      "max_length": 1,
+      "field_type": "Numeric",
+      "valid_values": ["0", "1"]
+    },
+    "Qualified": {
+      "source": "Qualified",
+      "required": true,
+      "max_length": 1,
+      "field_type": "Numeric",
+      "valid_values": ["0", "1"]
+    },
+    "CoverageLevel": {
+      "source": "CoverageLevel",
+      "required": true,
+      "max_length": 3,
+      "field_type": "Alpha",
+      "valid_values": ["EMP", "ESP", "ECH", "FAM", "IN"]
+    },
+    "NetworkID": {
+      "source": "NetworkID",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "NetworkDescription": {
+      "source": "NetworkDescription",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "InsuranceLineCode": {
+      "source": "InsuranceLineCode",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha",
+      "valid_values": ["DEN", "HLT", "VIS"]
+    },
+    "PCP NPI": {
+      "source": "PCP NPI",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Numeric"
+    },
+    "PCP TIN": {
+      "source": "PCP TIN",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Numeric"
+    },
+    "PCP First Name": {
+      "source": "PCP First Name",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "PCP Last Name": {
+      "source": "PCP Last Name",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "PCP Practice Name": {
+      "source": "PCP Practice Name",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "PCP Address1": {
+      "source": "PCP Address1",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "PCP Address2": {
+      "source": "PCP Address2",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "PCP City": {
+      "source": "PCP City",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "PCP State": {
+      "source": "PCP State",
+      "required": false,
+      "max_length": 2,
+      "field_type": "Alpha"
+    },
+    "PCP Zip": {
+      "source": "PCP Zip",
+      "required": false,
+      "max_length": 9,
+      "field_type": "Alpha"
+    },
+    "PCP Selection Date": {
+      "source": "PCP Selection Date",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    }
+  },
+  "transformations": {
+    "date_fields": [
+      "DOB", "CoverageDateStart", "CoverageDateEnd", "PCP_SelectionDate"
+    ],
+    "phone_fields": [
+      "HomePhone", "CellPhone", "WorkPhone"
+    ],
+    "boolean_fields": [
+      "MedicarePrimary", "COB", "Qualified"
+    ]
+  },
+  "validation_rules": {
+    "gender_values": ["M", "F"],
+    "relationship_values": ["0", "1", "2", "3"],
+    "status_values": ["Active", "Termed"],
+    "boolean_values": ["0", "1"],
+    "coverage_level_values": ["EMP", "ESP", "ECH", "FAM", "IN"],
+    "insurance_line_values": ["DEN", "HLT", "VIS"],
+    "phone_format": "^[\\d\\+\\-\\(\\)\\sx]+$",
+    "date_format": "^\\d{8}$",
+    "ssn_format": "^\\d{3}-\\d{2}-\\d{4}$",
+    "npi_format": "^\\d{10}$"
+  },
+  "fields": [
+    {
+      "fieldNumber": 1,
+      "fieldName": "GroupID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": true,
+      "description": "Alphanumeric identifier to match the group"
+    },
+    {
+      "fieldNumber": 2,
+      "fieldName": "SubGroupID",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": false,
+      "description": "If multiple Groups share the same master GroupID, put the Master GroupID in the GroupID field and SubGroupID here"
+    },
+    {
+      "fieldNumber": 3,
+      "fieldName": "GroupName",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Alphanumeric Group Name"
+    },
+    {
+      "fieldNumber": 4,
+      "fieldName": "MemberId",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": true,
+      "description": "Alphanumeric identifier to match insurance card"
+    },
+    {
+      "fieldNumber": 5,
+      "fieldName": "DependentCode",
+      "fieldType": "Alpha",
+      "maxLength": 2,
+      "required": true,
+      "description": "Unique for members within a family"
+    },
+    {
+      "fieldNumber": 6,
+      "fieldName": "RelationshipCode",
+      "fieldType": "Numeric",
+      "maxLength": 1,
+      "required": true,
+      "description": "Code specifying the relationship between the benefits subscriber and the member (0=Self, 1=Spouse, 2=Child, 3=Other dependent)"
+    },
+    {
+      "fieldNumber": 7,
+      "fieldName": "FirstName",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "First name of member"
+    },
+    {
+      "fieldNumber": 8,
+      "fieldName": "MiddleInitial",
+      "fieldType": "Alpha",
+      "maxLength": 1,
+      "required": false,
+      "description": "Middle initial of member"
+    },
+    {
+      "fieldNumber": 9,
+      "fieldName": "LastName",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "Last name of member"
+    },
+    {
+      "fieldNumber": 10,
+      "fieldName": "DOB",
+      "fieldType": "Numeric",
+      "maxLength": 8,
+      "required": true,
+      "description": "Date of birth (YYYYMMDD)"
+    },
+    {
+      "fieldNumber": 11,
+      "fieldName": "Sex",
+      "fieldType": "Alpha",
+      "maxLength": 1,
+      "required": true,
+      "description": "Gender of member (M or F)"
+    },
+    {
+      "fieldNumber": 12,
+      "fieldName": "Address1",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "Mailing address line 1"
+    },
+    {
+      "fieldNumber": 13,
+      "fieldName": "Address2",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Mailing address line 2"
+    },
+    {
+      "fieldNumber": 14,
+      "fieldName": "City",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "City"
+    },
+    {
+      "fieldNumber": 15,
+      "fieldName": "State",
+      "fieldType": "Alpha",
+      "maxLength": 2,
+      "required": true,
+      "description": "State"
+    },
+    {
+      "fieldNumber": 16,
+      "fieldName": "Zip",
+      "fieldType": "Alpha",
+      "maxLength": 9,
+      "required": true,
+      "description": "Zip code"
+    },
+    {
+      "fieldNumber": 17,
+      "fieldName": "SSN",
+      "fieldType": "Alpha",
+      "maxLength": 11,
+      "required": false,
+      "description": "Social Security Number of member (format: XXX-XX-XXXX)"
+    },
+    {
+      "fieldNumber": 18,
+      "fieldName": "HomePhone",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Home phone number (may include extension)"
+    },
+    {
+      "fieldNumber": 19,
+      "fieldName": "CellPhone",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Cell phone number (may include extension)"
+    },
+    {
+      "fieldNumber": 20,
+      "fieldName": "WorkPhone",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Work phone number (may include extension)"
+    },
+    {
+      "fieldNumber": 21,
+      "fieldName": "EmailAddress",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Email address"
+    },
+    {
+      "fieldNumber": 22,
+      "fieldName": "Status",
+      "fieldType": "Alpha",
+      "maxLength": 10,
+      "required": true,
+      "description": "Status of member's benefits (Active, Termed)"
+    },
+    {
+      "fieldNumber": 23,
+      "fieldName": "CoverageDateStart",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": true,
+      "description": "Benefits effective date (YYYYMMDD)"
+    },
+    {
+      "fieldNumber": 24,
+      "fieldName": "CoverageDateEnd",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": true,
+      "description": "Benefits termination date (YYYYMMDD) - leave blank if not terminated"
+    },
+    {
+      "fieldNumber": 25,
+      "fieldName": "MedicarePrimary",
+      "fieldType": "Numeric",
+      "maxLength": 1,
+      "required": false,
+      "description": "Indicator if Medicare is the primary insurance coverage (0=No, 1=Yes)"
+    },
+    {
+      "fieldNumber": 26,
+      "fieldName": "PolicyNo",
+      "fieldType": "Alpha",
+      "maxLength": 20,
+      "required": true,
+      "description": "Alphanumeric Policy Number or Benefit Plan"
+    },
+    {
+      "fieldNumber": 27,
+      "fieldName": "COB",
+      "fieldType": "Numeric",
+      "maxLength": 1,
+      "required": true,
+      "description": "Indicator of Coordination of Benefits (0=No, 1=Yes)"
+    },
+    {
+      "fieldNumber": 28,
+      "fieldName": "Qualified",
+      "fieldType": "Numeric",
+      "maxLength": 1,
+      "required": true,
+      "description": "Indicator for High Deductible Qualified Plan (0=No, 1=Yes)"
+    },
+    {
+      "fieldNumber": 29,
+      "fieldName": "CoverageLevel",
+      "fieldType": "Alpha",
+      "maxLength": 3,
+      "required": true,
+      "description": "EMP=Employee; ESP=Employee+Spouse; ECH=Employee+Children; FAM=Family; IN=Individual"
+    },
+    {
+      "fieldNumber": 30,
+      "fieldName": "NetworkID",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "Code or ID specifying Primary Network"
+    },
+    {
+      "fieldNumber": 31,
+      "fieldName": "NetworkDescription",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "Primary Network Description"
+    },
+    {
+      "fieldNumber": 32,
+      "fieldName": "InsuranceLineCode",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": true,
+      "description": "DEN=Dental; HLT=Health; VIS=Vision"
+    },
+    {
+      "fieldNumber": 33,
+      "fieldName": "PCP NPI",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": false,
+      "description": "Primary Care Physician NPI"
+    },
+    {
+      "fieldNumber": 34,
+      "fieldName": "PCP TIN",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": false,
+      "description": "Primary Care Physician TIN"
+    },
+    {
+      "fieldNumber": 35,
+      "fieldName": "PCP First Name",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Primary Care Physician First Name"
+    },
+    {
+      "fieldNumber": 36,
+      "fieldName": "PCP Last Name",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Primary Care Physician Last Name"
+    },
+    {
+      "fieldNumber": 37,
+      "fieldName": "PCP Practice Name",
+      "fieldType": "Alpha",
+      "maxLength": 100,
+      "required": false,
+      "description": "Primary Care Physician Practice Name"
+    },
+    {
+      "fieldNumber": 38,
+      "fieldName": "PCP Address1",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Primary Care Physician Address Line 1"
+    },
+    {
+      "fieldNumber": 39,
+      "fieldName": "PCP Address2",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Primary Care Physician Address Line 2"
+    },
+    {
+      "fieldNumber": 40,
+      "fieldName": "PCP City",
+      "fieldType": "Alpha",
+      "maxLength": 50,
+      "required": false,
+      "description": "Primary Care Physician City"
+    },
+    {
+      "fieldNumber": 41,
+      "fieldName": "PCP State",
+      "fieldType": "Alpha",
+      "maxLength": 2,
+      "required": false,
+      "description": "Primary Care Physician State"
+    },
+    {
+      "fieldNumber": 42,
+      "fieldName": "PCP Zip",
+      "fieldType": "Alpha",
+      "maxLength": 9,
+      "required": false,
+      "description": "Primary Care Physician Zip Code"
+    },
+    {
+      "fieldNumber": 43,
+      "fieldName": "PCP Selection Date",
+      "fieldType": "Numeric",
+      "maxLength": 10,
+      "required": false,
+      "description": "Primary Care Physician Selection Date (YYYYMMDD)"
+    }
+  ]
+}
+

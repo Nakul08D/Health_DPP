@@ -1,0 +1,367 @@
+{# ─────────────────────────────────────────────────────────────────────────────── #}
+{# 837I INSTITUTIONAL EDI BATCH TEMPLATE - REVELEER IMPLEMENTATION              #}
+{# Version: 5010 X223A2 Compliant - Multi-Claim Support                        #}
+{#                                                                               #}
+{# This template generates one EDI file containing multiple claims following     #}
+{# EDI X12 standards for 837I transactions with multiple claim loops.           #}
+{# ─────────────────────────────────────────────────────────────────────────────── #}
+
+{# ==================================================================================== #}
+{# File:    Reveleer_837I_batch.j2                                                      #}
+{# Purpose: ANSI X12 837/5010I (Institutional) Batch Jinja2 template                   #}
+{# ==================================================================================== #}
+
+{# SHARED EDI ENVELOPE - ISA/GS Headers (Only once per file) #}
+{%- if isa.usage != 'N/U' -%}
+ISA*{{ isa.auth_info_qualifier|default('00') }}*{{ "%-10s"|format(isa.auth_information|default('')) }}*{{ isa.security_info_qualifier|default('00') }}*{{ "%-10s"|format(isa.security_information|default('')) }}*{{ isa.id_qualifier_sender|default('ZZ') }}*{{ "%-15s"|format(isa.sender_id) }}*{{ isa.id_qualifier_receiver|default('ZZ') }}*{{ "%-15s"|format(isa.receiver_id|default('80881')) }}*{{ isa.date }}*{{ isa.time }}*{{ isa.control_standards_id|default('^') }}*{{ isa.control_version|default('00501') }}*{{ "{:0>9}".format(isa.control_number) }}*{{ isa.acknowledgment_requested|default('0') }}*{{ isa.usage_indicator|default('T') }}*{{ isa.component_separator|default(':') }}~
+{%- endif %}
+
+{%- if gs.usage != 'N/U' -%}
+GS*{{ gs.functional_id_code|default('HC') }}*{{ gs.sender_code }}*{{ gs.receiver_code|default('80881') }}*{{ gs.date }}*{{ gs.time }}*{{ gs.control_number }}*{{ gs.responsible_agency_code|default('X') }}*{{ gs.version_id|default('005010X223A2') }}~
+{%- endif %}
+
+{# CLAIMS LOOP - Process each claim as separate transaction set #}
+{%- for claim_context in claims -%}
+{%- set outer_loop = loop -%}
+
+{# ================== ST: NEW TRANSACTION SET FOR EACH CLAIM ================== #}
+{%- if claim_context.st.usage != 'N/U' %}
+ST*{{ claim_context.st.transaction_set_id|default('837') }}*{{ "{:0>4}".format(claim_context.st.control_number|default(outer_loop.index))}}*{{ claim_context.st.implementation_convention|default('005010X223A2') }}~
+{%- endif %}
+
+{%- if claim_context.bht.usage != 'N/U' %}
+BHT*{{ claim_context.bht.hierarchical_structure_code|default('0019') }}*{{ claim_context.bht.transaction_set_purpose|default('00') }}*{{ claim_context.bht.originator_application_transaction_id|default(claim_context.claim.clm.claim_number) }}*{{ claim_context.bht.transaction_set_creation_date }}*{{ claim_context.bht.transaction_set_creation_time }}*{{ claim_context.bht.claim_or_encounter_id|default('CH') }}~
+{%- endif %}
+
+{# SUBMITTER/RECEIVER INFO (Per transaction set) #}
+{%- if claim_context.submitter.usage_nm1 != 'N/U' and claim_context.submitter.submitter_last_or_org_name and claim_context.submitter.submitter_identifier -%}
+NM1*{{ claim_context.submitter.entity_id_code|default('41') }}*{{ claim_context.submitter.entity_type_qualifier|default('2') }}*{{ claim_context.submitter.submitter_last_or_org_name }}{% if claim_context.submitter.submitter_first_name %}*{{ claim_context.submitter.submitter_first_name }}{% else %}*{% endif %}{% if claim_context.submitter.submitter_middle_name %}*{{ claim_context.submitter.submitter_middle_name }}{% else %}*{% endif %}{% if claim_context.submitter.name_prefix %}*{{ claim_context.submitter.name_prefix }}{% else %}*{% endif %}**{{ claim_context.submitter.id_code_qualifier|default('46') }}*{{ claim_context.submitter.submitter_identifier }}~
+{%- endif %}
+
+{%- if claim_context.submitter.usage_per != 'N/U' and claim_context.submitter.contact_name and claim_context.submitter.contact_phone -%}
+PER*{{ claim_context.submitter.contact_function_code|default('IC') }}*{{ claim_context.submitter.contact_name }}*{{ claim_context.submitter.communication_number_qualifier|default('TE') }}*{{ claim_context.submitter.contact_phone }}{% if claim_context.submitter.communication_number_qualifier2 and claim_context.submitter.communication_number2 %}*{{ claim_context.submitter.communication_number_qualifier2 }}*{{ claim_context.submitter.communication_number2 }}{% endif %}{% if claim_context.submitter.communication_number_qualifier3 and claim_context.submitter.communication_number3 %}*{{ claim_context.submitter.communication_number_qualifier3 }}*{{ claim_context.submitter.communication_number3 }}{% endif %}~
+{%- endif %}
+
+{%- if claim_context.receiver.usage_nm1 != 'N/U' and claim_context.receiver.receiver_name -%}
+NM1*{{ claim_context.receiver.entity_id_code|default('40') }}*{{ claim_context.receiver.entity_type_qualifier|default('2') }}*{{ claim_context.receiver.receiver_name }}*****{{ claim_context.receiver.id_code_qualifier|default('46') }}*{{ claim_context.receiver.receiver_primary_identifier|default('80881') }}~
+{%- endif %}
+
+{# ================== LOOP 2000A: BILLING PROVIDER HIERARCHY ============= #}
+{%- if claim_context.hl_2000a.usage != 'N/U' %}
+HL*1*{{ claim_context.hl_2000a.parent_id|default('') }}*20*1~
+{%- endif %}
+{%- if claim_context.prv_2000a.usage != 'N/U' and claim_context.prv_2000a.specialty_code %}
+PRV*BI*PXC*{{ claim_context.prv_2000a.specialty_code }}~
+{%- endif %}
+
+{# ============ LOOP 2010AA: BILLING PROVIDER ======== #}
+{%- if claim_context.billing_provider.usage_nm1 != 'N/U' and claim_context.billing_provider.name and claim_context.billing_provider.npi %}
+NM1*85*2*{{ claim_context.billing_provider.name }}*****XX*{{ claim_context.billing_provider.npi }}~
+{%- endif %}
+{%- if claim_context.billing_provider.usage_n3 != 'N/U' and claim_context.billing_provider.address_line1 %}
+N3*{{ claim_context.billing_provider.address_line1 }}{% if claim_context.billing_provider.address_line2 %}*{{ claim_context.billing_provider.address_line2 }}{% endif %}~
+{%- endif %}
+{%- if claim_context.billing_provider.usage_n4 != 'N/U' and claim_context.billing_provider.city|default('') and claim_context.billing_provider.state|default('') and claim_context.billing_provider.postal_code|default('') %}
+N4*{{ claim_context.billing_provider.city|default('') }}*{{ claim_context.billing_provider.state|default('') }}*{{ claim_context.billing_provider.postal_code|default('') }}*~
+{%- endif %}
+{%- if claim_context.billing_provider.usage_per != 'N/U' and claim_context.billing_provider.contact_name and claim_context.billing_provider.contact_phone %}
+PER*IC*{{ claim_context.billing_provider.contact_name }}*TE*{{ claim_context.billing_provider.contact_phone }}~
+{%- endif %}
+{%- if claim_context.billing_provider.usage_ref != 'N/U' and claim_context.billing_provider.ref_id %}
+REF*EI*{{ claim_context.billing_provider.ref_id }}~
+{%- endif %}
+
+{# ============ LOOP 2010AB: PAY-TO PROVIDER ======== #}
+{%- if claim_context.pay_to_provider.usage_nm1 != 'N/U' %}
+NM1*{{ claim_context.pay_to_provider.entity_id_code }}*{{ claim_context.pay_to_provider.entity_type_qualifier }}******~
+{%- endif %}
+{%- if claim_context.pay_to_provider.usage_n3 != 'N/U' and claim_context.pay_to_provider.address_line1 %}
+N3*{{ claim_context.pay_to_provider.address_line1 }}{% if claim_context.pay_to_provider.address_line2 %}*{{ claim_context.pay_to_provider.address_line2 }}{% endif %}~
+{%- endif %}
+{%- if claim_context.pay_to_provider.usage_n4 != 'N/U' and (claim_context.pay_to_provider.city or claim_context.pay_to_provider.state or claim_context.pay_to_provider.postal_code) %}
+N4*{{ claim_context.pay_to_provider.city|default('') }}*{{ claim_context.pay_to_provider.state|default('') }}*{{ claim_context.pay_to_provider.postal_code|default('') }}*~
+{%- endif %}
+
+{# ================== LOOP 2000B: SUBSCRIBER HIERARCHY ================== #}
+{%- if claim_context.hl_2000b.usage != 'N/U' -%}
+HL*2*1*22*0~
+{%- endif %}
+{%- if claim_context.sbr.usage != 'N/U' and claim_context.sbr.insurance_type -%}
+SBR*S*18*{{ claim_context.sbr.group_number|default('') }}*{{ claim_context.sbr.group_name|default('') }}*{{ claim_context.sbr.insurance_type_code|default('') }}****MA~
+{%- endif %}
+
+{# =========== LOOP 2010BA: SUBSCRIBER NAME =========== #}
+{%- if claim_context.subscriber_name.usage != 'N/U' and claim_context.subscriber_name.last|default('') and claim_context.subscriber_name.first|default('') and claim_context.subscriber_name.id|default('') -%}
+NM1*IL*1*{{ claim_context.subscriber_name.last|default('') }}*{{ claim_context.subscriber_name.first|default('') }}*{{ claim_context.subscriber_name.middle|default('') }}***MI*{{ claim_context.subscriber_name.id|default('') }}~
+{%- endif %}
+{%- if claim_context.subscriber_address.usage != 'N/U' and claim_context.subscriber_address.line1|default('') -%}
+N3*{{ claim_context.subscriber_address.line1|default('') }}{% if claim_context.subscriber_address.line2|default('') %}*{{ claim_context.subscriber_address.line2 }}{% endif %}~
+{%- endif %}
+{%- if claim_context.subscriber_location.usage != 'N/U' and claim_context.subscriber_location.city|default('') and claim_context.subscriber_location.state|default('') and claim_context.subscriber_location.postal_code|default('') -%}
+N4*{{ claim_context.subscriber_location.city|default('') }}*{{ claim_context.subscriber_location.state|default('') }}*{{ claim_context.subscriber_location.postal_code|default('') }}*~
+{%- endif %}
+{%- if claim_context.subscriber_dmg.usage != 'N/U' and claim_context.subscriber_dmg.dob|default('') and claim_context.subscriber_dmg.gender|default('') -%}
+DMG*D8*{{ claim_context.subscriber_dmg.dob|default('') }}*{{ claim_context.subscriber_dmg.gender|default('') }}~
+{%- endif %}
+{%- if claim_context.subscriber_ref.usage != 'N/U' and claim_context.subscriber_ref.id -%}
+REF*SY*{{ claim_context.subscriber_ref.id }}~
+{%- endif %}
+
+{# ===================== LOOP 2010BB: PAYER NAME ======== #}
+{%- if claim_context.payer_name.usage_nm1 != 'N/U' -%}
+NM1*PR*2*EDSCMS*****PI*{{ receiver.receiver_primary_identifier|default('80881') }}~
+{%- endif %}
+{%- if claim_context.payer_address.usage_n3 != 'N/U' and claim_context.payer_address.line1 -%}
+N3*{{ claim_context.payer_address.line1 }}{% if claim_context.payer_address.line2 %}*{{ claim_context.payer_address.line2 }}{% endif %}~
+{%- endif %}
+{%- if claim_context.payer_location.usage_n4 != 'N/U' and claim_context.payer_location.city and claim_context.payer_location.state and claim_context.payer_location.postal_code -%}
+N4*{{ claim_context.payer_location.city }}*{{ claim_context.payer_location.state }}*{{ claim_context.payer_location.postal_code }}~
+{%- endif %}
+{%- if claim_context.payer_ref.usage != 'N/U' and claim_context.payer_ref.id -%}
+REF*{{claim_context.payer_ref.qualifier}}*{{ claim_context.payer_ref.id|default('') }}~
+{%- endif %}
+{# ============ LOOP 2300: CLAIM INFORMATION ==== #}
+{%- if claim_context.claim.clm.usage != 'N/U' and claim_context.claim.clm.claim_number and claim_context.claim.clm.total_charge_amount -%}
+CLM*{{ claim_context.claim.clm.claim_number }}*{{ claim_context.claim.clm.total_charge_amount }}***{{ claim_context.claim.clm.facility_type_code }}:A:{{ claim_context.claim.clm.frequency_code[-1:] }}**{{ claim_context.claim.clm.release_of_info_code|default('A') }}*N*I~
+{%- endif %}
+{%- if claim_context.claim.dtp_from.usage != 'N/U' and claim_context.claim.dtp_from.from_date|default('') and claim_context.claim.dtp_from.to_date|default('') -%}
+DTP*434*RD8*{{ claim_context.claim.dtp_from.from_date|default('') }}-{{ claim_context.claim.dtp_from.to_date|default('') }}~
+{%- endif %}
+{# === DTP: Admission Date and Hour (X223.151.2300.DTP) === #}
+{%- if claim_context.claim.dtp_admission.usage != 'N/U' and claim_context.claim.dtp_admission.date and claim_context.claim.dtp_admission.time -%}
+DTP*435*DT*{{ claim_context.claim.dtp_admission.date }}{{ claim_context.claim.dtp_admission.time }}~
+{%- endif %}
+{# === DTP: Discharge Hour (X223.149.2300.DTP) === #}
+{%- if claim_context.claim.dtp_discharge.usage != 'N/U' and claim_context.claim.dtp_discharge.time -%}
+DTP*096*TM*{{ claim_context.claim.dtp_discharge.time }}~
+{%- endif %}
+{%- if claim_context.claim.cl1.usage != 'N/U' and claim_context.claim.cl1.admission_type -%}
+CL1*3*{{ claim_context.claim.cl1.admission_source }}*{{ claim_context.claim.cl1.patient_status }}~
+{%- endif %}
+{%- if claim_context.claim.ref_prior.usage != 'N/U' and claim_context.claim.ref_prior.id -%}
+REF*F8*{{ claim_context.claim.ref_prior.id }}~
+{%- endif %}
+{%- if claim_context.claim.amt.usage != 'N/U' and claim_context.claim.amt.amount -%}
+AMT*D8*{{ claim_context.claim.amt.amount }}~
+{%- endif %}
+{%- if claim_context.claim.qty.usage != 'N/U' and claim_context.claim.qty.units -%}
+QTY*RQ*{{ claim_context.claim.qty.units }}~
+{%- endif %}
+{%- if claim_context.claim.crc.usage != 'N/U' and claim_context.claim.crc.category and claim_context.claim.crc.code -%}
+CRC*{{ claim_context.claim.crc.category }}*{{ claim_context.claim.crc.code }}~
+{%- endif %}
+
+{# === HI: Principal Diagnosis (X223.184) === #}
+{%- if claim_context.claim.principal_diagnosis and claim_context.claim.principal_diagnosis.usage != 'N/U' -%}
+HI*ABK:{{ claim_context.claim.principal_diagnosis.code.replace('.', '') }}{% if claim_context.claim.principal_diagnosis.poa_indicator %}:{{ claim_context.claim.principal_diagnosis.poa_indicator }}{% endif %}~
+{%- endif %}
+
+{# === HI: Admitting Diagnosis (X223.186.2300.HI) === #}
+{# Required when inpatient_indicator = 'Y' - uses qualifier ABJ #}
+{%- if claim_context.claim.admitting_diagnosis and claim_context.claim.admitting_diagnosis.usage != 'N/U' -%}
+HI*ABJ:{{ claim_context.claim.admitting_diagnosis.code.replace('.', '') }}~
+{%- endif %}
+
+{# === HI: Principal Procedure (X223.239.2300.HI) === #}
+{# Situational - uses qualifier BBR for principal procedure code #}
+{%- if claim_context.claim.principal_procedure and claim_context.claim.principal_procedure.usage != 'N/U' -%}
+HI*BBR:{{ claim_context.claim.principal_procedure.code.replace('.', '') }}{% if claim_context.claim.principal_procedure.date %}:D8:{{ claim_context.claim.principal_procedure.date }}{% endif %}~
+{%- endif %}
+
+{# === HI01: Patient Reason for Visit (X223.189.2300.HI01) === #}
+{# Required for outpatient claims (inpatient_indicator = 'N') #}
+{%- if claim_context.claim.patient_reason_for_visit and claim_context.claim.patient_reason_for_visit.usage != 'N/U' -%}
+HI{% for reason in claim_context.claim.patient_reason_for_visit.codes[:3] %}{% if reason.code %}{% if loop.index == 1 %}*APR:{{ reason.code.replace('.', '') }}{% else %}*APR:{{ reason.code.replace('.', '') }}{% endif %}{% endif %}{% endfor %}~
+{%- endif %}
+
+{# === HI: Other Diagnosis Information (X223.220) === #}
+{%- if claim_context.claim.other_diagnosis_codes and claim_context.claim.other_diagnosis_codes.usage != 'N/U' -%}
+HI{% for diag in claim_context.claim.other_diagnosis_codes.codes[:12] %}{% if diag.code %}*ABF:{{ diag.code.replace('.', '') }}{% if diag.poa_indicator %}:{{ diag.poa_indicator }}{% endif %}{% endif %}{% endfor %}~
+{%- endif %}
+
+{# === HI: Value Information (X223.246.2300.HI) === #}
+{# Situational - uses qualifier BE for value codes with amounts #}
+{%- if claim_context.claim.value_codes and claim_context.claim.value_codes.usage != 'N/U' and claim_context.claim.value_codes.codes|length > 0 -%}
+  {%- set valid_value_codes = [] -%}
+  {%- for value in claim_context.claim.value_codes.codes[:12] -%}
+    {%- if value.code and value.amount and value.code|string|trim and value.amount|string|trim -%}
+      {%- set _ = valid_value_codes.append(value) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if valid_value_codes|length > 0 -%}
+HI{% for value in valid_value_codes %}*BE:{{ value.code }}:::{{ value.amount }}{% endfor %}~
+  {%- endif -%}
+{%- endif %}
+
+{# === HCP: Claim Pricing/Repricing Information (X223.313.2300.HCP) === #}
+{%- if claim_context.claim.hcp.usage != 'N/U' and claim_context.claim.hcp.repriced_saving_amount and claim_context.claim.hcp.repriced_allowed_amount -%}
+HCP*02*{{ claim_context.claim.hcp.repriced_allowed_amount }}*{{ claim_context.claim.hcp.repriced_saving_amount }}********UN*{{claim_context.claim.hcp.units}}~
+{%- endif %}
+
+{# === 2310A: Referring Provider === #}
+{%- if claim_context.claim.referring_provider and claim_context.claim.referring_provider.usage != 'N/U' -%}
+  {%- set ref_prov = claim_context.claim.referring_provider -%}
+{%- if ref_prov.last_name and ref_prov.first_name and ref_prov.npi -%}
+NM1*DN*1*{{ ref_prov.last_name }}*{{ ref_prov.first_name }}*{{ ref_prov.middle_name | default('') }}****XX*{{ ref_prov.npi }}~
+{%- endif %}
+{%- endif %}
+
+{# === 2310B: Rendering Provider === #}
+{%- if claim_context.claim.rendering_provider and claim_context.claim.rendering_provider.usage != 'N/U' -%}
+  {%- set rend_prov = claim_context.claim.rendering_provider -%}
+{%- if rend_prov.last_name and rend_prov.first_name and rend_prov.npi -%}
+NM1*82*1*{{ rend_prov.last_name }}*{{ rend_prov.first_name }}*{{ rend_prov.middle_name | default('') }}****XX*{{ rend_prov.npi }}~
+{%- if rend_prov.taxonomy_code -%}
+PRV*PE*PXC*{{ rend_prov.taxonomy_code }}~
+{%- endif %}
+{%- endif %}
+{%- endif %}
+
+{# === 2310C: Service Facility === #}
+{%- if claim_context.claim.service_facility and claim_context.claim.service_facility.usage != 'N/U' -%}
+  {%- set facility = claim_context.claim.service_facility -%}
+{%- if facility.organization_name and facility.npi -%}
+NM1*77*2*{{ facility.organization_name }}*****XX*{{ facility.npi }}~
+{%- if facility.address_line1 and facility.city and facility.state and facility.zip_code -%}
+N3*{{ facility.address_line1 }}{% if facility.address_line2 %}*{{ facility.address_line2 }}{% endif %}~
+N4*{{ facility.city }}*{{ facility.state }}*{{ facility.zip_code }}~
+{%- endif %}
+{%- endif %}
+{%- endif %}
+{%- if claim_context.claim.supervising_provider and claim_context.claim.supervising_provider.usage != 'N/U' -%}
+  {%- set sup_prov = claim_context.claim.supervising_provider -%}
+{%- if sup_prov.last_name and sup_prov.first_name and sup_prov.npi -%}
+NM1*DQ*1*{{ sup_prov.last_name }}*{{ sup_prov.first_name }}*{{ sup_prov.middle_name | default('') }}****XX*{{ sup_prov.npi }}~
+{%- endif %}
+{%- endif %}
+
+{# === 2320: Other Subscriber Information (Secondary Insurance) === #}
+SBR*P*18*******16~
+{%- if claim_context.claim.secondary_insurance  -%}
+AMT*D*{{ claim_context.claim.secondary_insurance.total_claim_charge }}~
+{%- endif %}
+OI***Y***Y~
+{%- if claim_context.claim.secondary_insurance and claim_context.claim.secondary_insurance.usage != 'N/U' -%}
+  {%- set secondary = claim_context.claim.secondary_insurance -%}
+
+{# === 2330A: Other Subscriber (Secondary) === #}
+{%- if secondary.usage != 'N/U' and secondary.subscriber_id -%}
+NM1*IL*1*{{ secondary.last_name }}*{{ secondary.first_name }}*{{ secondary.middle_name }}***MI*{{ secondary.subscriber_id }}~
+{%- endif %}
+{%- if claim_context.subscriber_address.usage != 'N/U' and claim_context.subscriber_address.line1|default('') -%}
+N3*{{ claim_context.subscriber_address.line1|default('') }}{% if claim_context.subscriber_address.line2|default('') %}*{{ claim_context.subscriber_address.line2 }}{% endif %}~
+{%- endif %}
+{%- if claim_context.subscriber_location.usage != 'N/U' and claim_context.subscriber_location.city|default('') and claim_context.subscriber_location.state|default('') and claim_context.subscriber_location.postal_code|default('') -%}
+N4*{{ claim_context.subscriber_location.city|default('') }}*{{ claim_context.subscriber_location.state|default('') }}*{{ claim_context.subscriber_location.postal_code|default('') }}*~
+{%- endif %}
+
+{# === 2330B: Other Payer (Secondary) === #}
+NM1*PR*2*Healthy Mississippi, Inc.*****XV*H8879~
+N3*10996 Four Seasons Place*Ste 100C~
+N4*Crown Point*IN*463079998~
+REF*T4*Y~
+{%- endif %}
+
+{# === 2310E: Ambulance Pick-up === #}
+{%- if claim_context.claim.ambulance_pickup and claim_context.claim.ambulance_pickup.usage != 'N/U' -%}
+  {%- set pickup = claim_context.claim.ambulance_pickup -%}
+{%- if pickup.organization_name and pickup.npi -%}
+NM1*PW*2*{{ pickup.organization_name }}****XX*{{ pickup.npi }}~
+{%- if pickup.address_line1 and pickup.city and pickup.state and pickup.zip_code -%}
+N3*{{ pickup.address_line1 }}{% if pickup.address_line2 %}*{{ pickup.address_line2 }}{% endif %}~
+N4*{{ pickup.city }}*{{ pickup.state }}*{{ pickup.zip_code }}~
+{%- endif %}
+{%- endif %}
+{%- endif %}
+
+{# === 2310F: Ambulance Drop-off === #}
+{%- if claim_context.claim.ambulance_dropoff and claim_context.claim.ambulance_dropoff.usage != 'N/U' -%}
+  {%- set dropoff = claim_context.claim.ambulance_dropoff -%}
+{%- if dropoff.organization_name and dropoff.npi -%}
+NM1*45*2*{{ dropoff.organization_name }}****XX*{{ dropoff.npi }}~
+{%- if dropoff.address_line1 and dropoff.city and dropoff.state and dropoff.zip_code -%}
+N3*{{ dropoff.address_line1 }}{% if dropoff.address_line2 %}*{{ dropoff.address_line2 }}{% endif %}~
+N4*{{ dropoff.city }}*{{ dropoff.state }}*{{ dropoff.zip_code }}~
+{%- endif %}
+{%- endif %}
+{%- endif %}
+
+{# ===== LOOP 2400: SERVICE LINE ===== #}
+{%- if claim_context.services -%}
+{%- for svc in claim_context.services -%}
+  {# Only generate service line if we have complete SV2 data #}
+  {%- if svc.sv2.usage != 'N/U' -%}
+    {%- if svc.lx.usage != 'N/U' and svc.lx.assigned_number -%}
+LX*{{ svc.lx.assigned_number }}~
+    {%- endif %}
+SV2*{{ svc.sv2.revenue_code }}*{% if svc.sv2.procedure_code %}{{ svc.sv2.procedure_qualifier|default('HC') }}:{{ svc.sv2.procedure_code }}{% if svc.sv2.modifier_1 %}:{{ svc.sv2.modifier_1 }}{% endif %}{% if svc.sv2.modifier_2 %}:{{ svc.sv2.modifier_2 }}{% endif %}{% if svc.sv2.modifier_3 %}:{{ svc.sv2.modifier_3 }}{% endif %}{% if svc.sv2.modifier_4 %}:{{ svc.sv2.modifier_4 }}{% endif %}{% if svc.sv2.description %}:{{ svc.sv2.description }}{% endif %}{% endif %}*{{ svc.sv2.charge_amount }}*{{ svc.sv2.unit_basis_code|default('UN') }}*{{ svc.sv2.unit_count|default(1) }}*{% if svc.sv2.monetary_amount %}{{ svc.sv2.monetary_amount }}{% endif %}***~
+    {# === PWK: Line Supplemental Information === #}
+    {%- if svc.pwk.usage != 'N/U' -%}
+PWK*{{ svc.pwk.report_type_code|default('IR') }}*{{ svc.pwk.transmission_code|default('EM') }}*{% if svc.pwk.identification_code_qualifier %}{{ svc.pwk.identification_code_qualifier }}{% else %}{% endif %}*{% if svc.pwk.identification_code %}{{ svc.pwk.identification_code }}{% else %}{% endif %}**~
+    {%- endif %}
+    {# === DTP: Date - Service Date === #}
+    {%- if svc.dtp.usage != 'N/U' and svc.dtp.date and svc.dtp.date != '' -%}
+DTP*{{ svc.dtp.qualifier|default('472') }}*{{ svc.dtp.format_qualifier|default('D8') }}*{{ svc.dtp.date }}~
+    {%- endif %}
+    {# === REF: Line Item Control Number === #}
+    {%- if svc.ref.usage != 'N/U' and svc.ref.id and svc.ref.id != '' -%}
+REF*{{ svc.ref.qualifier|default('6R') }}*{{ svc.ref.id }}~
+    {%- endif %}
+    {# === REF: Repriced Line Item Reference Number === #}
+    {%- if svc.ref_repriced.usage != 'N/U' and svc.ref_repriced.id -%}
+REF*{{ svc.ref_repriced.qualifier|default('9B') }}*{{ svc.ref_repriced.id }}~
+    {%- endif %}
+    {# === REF: Adjusted Repriced Line Item Reference Number === #}
+    {%- if svc.ref_adjusted.usage != 'N/U' and svc.ref_adjusted.id -%}
+REF*{{ svc.ref_adjusted.qualifier|default('9D') }}*{{ svc.ref_adjusted.id }}~
+    {%- endif %}
+    {# === AMT: Service Tax Amount === #}
+    {%- if svc.amt_service_tax.usage != 'N/U' and svc.amt_service_tax.amount -%}
+AMT*{{ svc.amt_service_tax.qualifier|default('GT') }}*{{ svc.amt_service_tax.amount }}~
+    {%- endif %}
+    {# === AMT: Facility Tax Amount === #}
+    {%- if svc.amt_facility_tax.usage != 'N/U' and svc.amt_facility_tax.amount -%}
+AMT*{{ svc.amt_facility_tax.qualifier|default('N8') }}*{{ svc.amt_facility_tax.amount }}~
+    {%- endif %}
+    {# === NTE: Third Party Organization Notes === #}
+    {%- if svc.nte.usage != 'N/U' and svc.nte.text -%}
+NTE*{{ svc.nte.code|default('TPO') }}*{{ svc.nte.text }}~
+    {%- endif %}
+    {# === HCP: Line Pricing/Repricing Information === #}
+    {%- if svc.hcp.usage != 'N/U' and svc.hcp.pricing_methodology and svc.hcp.repriced_allowed_amount -%}
+HCP*{{ svc.hcp.pricing_methodology }}*{{ svc.hcp.repriced_allowed_amount }}*{% if svc.hcp.repriced_saving_amount %}{{ svc.hcp.repriced_saving_amount }}{% endif %}*{% if svc.hcp.repricing_org_id %}{{ svc.hcp.repricing_org_id }}{% endif %}*{% if svc.hcp.per_diem_amount %}{{ svc.hcp.per_diem_amount }}{% endif %}*{% if svc.hcp.apg_code %}{{ svc.hcp.apg_code }}{% endif %}*{% if svc.hcp.apg_amount %}{{ svc.hcp.apg_amount }}{% endif %}*{% if svc.hcp.product_service_id %}{{ svc.hcp.product_service_id }}{% endif %}*{% if svc.hcp.id_qualifier %}{{ svc.hcp.id_qualifier }}{% endif %}*{% if svc.hcp.procedure_code %}{{ svc.hcp.procedure_code }}{% endif %}*{% if svc.hcp.unit_basis_code %}{{ svc.hcp.unit_basis_code }}{% endif %}*{% if svc.hcp.unit_count %}{{ svc.hcp.unit_count }}{% endif %}*{% if svc.hcp.reject_reason %}{{ svc.hcp.reject_reason }}{% endif %}*{% if svc.hcp.policy_compliance %}{{ svc.hcp.policy_compliance }}{% endif %}*{% if svc.hcp.exception_code %}{{ svc.hcp.exception_code }}{% endif %}~
+    {%- endif %}
+    {%- if svc.svd.usage != 'N/U' and svc.svd.unit_count -%}
+SVD*H8879*{{ svc.svd.paid_amount }}*{% if svc.svd.procedure_code %}{{ svc.svd.procedure_qualifier|default('HC') }}:{{ svc.svd.procedure_code }}{% if svc.svd.modifier_1 %}:{{ svc.svd.modifier_1 }}{% endif %}{% if svc.svd.modifier_2 %}:{{ svc.svd.modifier_2 }}{% endif %}{% if svc.svd.modifier_3 %}:{{ svc.svd.modifier_3 }}{% endif %}{% if svc.svd.modifier_4 %}:{{ svc.svd.modifier_4 }}{% endif %}{% endif %}*{{svc.svd.revenue_code}}*{{ svc.svd.unit_count }}*~
+    {%- endif %}
+    {%- if svc.cas.usage != 'N/U' and svc.cas.segments -%}
+    {%- for cas_segment in svc.cas.segments -%}
+CAS*{{ cas_segment.group_code }}*{{ cas_segment.reason_code }}*{{ cas_segment.amount }}{% if cas_segment.quantity %}*{{ cas_segment.quantity }}{% endif %}~
+    {%- endfor %}
+    {%- endif %}
+    {%- if svc.dtp_line.usage != 'N/U' and svc.dtp_line.date and svc.dtp_line.date != '' and svc.svd.usage != 'N/U' -%}
+DTP*573*D8*{{ svc.dtp_line.date }}~
+    {%- endif %}
+    {%- if svc.amt.usage != 'N/U' and svc.amt.qualifier and svc.amt.amount -%}
+AMT*{{ svc.amt.qualifier }}*{{ svc.amt.amount }}~
+    {%- endif %}
+
+  {%- endif %}
+{%- endfor %}
+{%- endif %}
+
+{# END OF CLAIM LOOP #}
+{%- if claim_context.se.usage != 'N/U' -%}
+SE*999*{{ "{:0>4}".format(claim_context.st.control_number|default(outer_loop.index)) }}~
+{%- endif %}
+
+{%- endfor %}
+
+{# SHARED EDI ENVELOPE CLOSURE - GE/IEA (Only once per file) #}
+{%- if ge.usage != 'N/U' -%}
+GE*{{ ge.transaction_set_count|default(claims|length) }}*{{ gs.control_number }}~
+{%- endif %}
+
+{%- if iea.usage != 'N/U' -%}
+IEA*{{ iea.functional_group_count|default('1') }}*{{ "{:0>9}".format(isa.control_number) }}~
+{%- endif %}

@@ -1,0 +1,655 @@
+{# 834 HIPAA Benefit Enrollment and Maintenance EDI Template #}
+{# Configurable: supports both single ST/SE (all members) and multiple ST/SE (one per member) #}
+
+{# Set field separator and segment terminator #}
+{%- set field_sep = '*' -%}
+{%- set segment_term = '~' -%}
+
+{# Configuration: single_transaction_set flag determines mode #}
+{%- set use_single_transaction = single_transaction_set | default(false) -%}
+
+{# ISA Header (Interchange Control Header) - if provided #}
+{%- if isa_header -%}
+ISA{{ field_sep }}{{ isa_header.authorization_info_qualifier|default('00') }}{{ field_sep }}{{ isa_header.authorization_info|default(' ')|string|truncate(10, True, '') }}{{ field_sep }}{{ isa_header.security_info_qualifier|default('00') }}{{ field_sep }}{{ isa_header.security_info|default(' ')|string|truncate(10, True, '') }}{{ field_sep }}{{ isa_header.interchange_id_qualifier_sender|default('ZZ') }}{{ field_sep }}{{ (isa_header.interchange_sender_id|string + '               ')[:15] }}{{ field_sep }}{{ isa_header.interchange_id_qualifier_receiver|default('ZZ') }}{{ field_sep }}{{ isa_header.interchange_receiver_id|string|truncate(15, True, '') }}{{ field_sep }}{{ isa_header.interchange_date|default(current_date) }}{{ field_sep }}{{ isa_header.interchange_time|default(current_time) }}{{ field_sep }}{{ isa_header.interchange_control_standards|default('U') }}{{ field_sep }}{{ isa_header.interchange_control_version|default('00501') }}{{ field_sep }}{{ isa_header.interchange_control_number|string|truncate(9, True, '') }}{{ field_sep }}{{ isa_header.acknowledgment_requested|default('0') }}{{ field_sep }}{{ isa_header.usage_indicator|default('P') }}{{ field_sep }}{{ isa_header.component_element_separator|default('>') }}{{ segment_term }}
+{%- endif -%}
+
+{# GS Header (Functional Group Header) - if provided #}
+{%- if gs_header -%}
+GS{{ field_sep }}{{ gs_header.functional_id_code|default('BE') }}{{ field_sep }}{{ gs_header.application_sender_code }}{{ field_sep }}{{ gs_header.application_receiver_code }}{{ field_sep }}{{ gs_header.date|default(current_date) }}{{ field_sep }}{{ gs_header.time|default(current_time) }}{{ field_sep }}{{ gs_header.group_control_number }}{{ field_sep }}{{ gs_header.responsible_agency_code|default('X') }}{{ field_sep }}{{ gs_header.version|default('005010X220A1') }}{{ segment_term }}
+{%- endif -%}
+
+{# Create flattened member list from all transactions #}
+{%- set all_members = [] -%}
+{%- set transaction_sets = transactions if transactions is iterable and transactions is not string else [transactions] -%}
+{%- for transaction in transaction_sets -%}
+  {%- for member in transaction.members -%}
+    {%- set _ = all_members.append({
+      'member': member,
+      'transaction_header': transaction.header,
+      'control_number': transaction.control_number | default('0001', true)
+    }) -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{# SINGLE TRANSACTION SET MODE: Generate one ST header for all members #}
+{%- if use_single_transaction -%}
+{%- set first_transaction_header = all_members[0].transaction_header if all_members else {} -%}
+{%- set first_control_number = all_members[0].control_number if all_members else '0001' -%}
+
+{# ST - Transaction Set Header (Required) - Single transaction set for all members #}
+ST{{ field_sep }}834{{ field_sep }}{{ first_control_number }}{{ field_sep }}005010X220A1{{ segment_term }}
+
+{# Header Loop - REQUIRED for single transaction set #}
+{# BGN - Beginning Segment (Required) #}
+{%- set bgn = first_transaction_header.bgn -%}
+BGN{{ field_sep }}{{ bgn.purpose_code }}{{ field_sep }}{{ bgn.reference_number }}{{ field_sep }}{{ bgn.creation_date }}{{ field_sep }}{{ bgn.creation_time }}
+{%- if bgn.time_zone_code -%}{{ field_sep }}{{ bgn.time_zone_code }}{%- endif -%}
+{%- if bgn.reference_number -%}{{ field_sep }}{{ bgn.reference_number }}{%- endif -%}
+{{ field_sep }}{{ field_sep }}{{ bgn.action_code }}{{ segment_term }}
+
+{# REF - Transaction Set Policy Number (Situational) #}
+{%- if first_transaction_header.get('policy_ref') -%}
+{%- set ref = first_transaction_header.policy_ref -%}
+REF{{ field_sep }}38{{ field_sep }}{{ ref.policy_number }}{{ segment_term }}
+{%- endif -%}
+
+{# DTP - File Effective Date (Situational) #}
+{%- if first_transaction_header.get('effective_dates') -%}
+{%- for dte in first_transaction_header.effective_dates -%}
+{%- if dte.qualifier in ['007', '090', '091', '303', '382', '388'] -%}
+DTP{{ field_sep }}{{ dte.qualifier }}{{ field_sep }}D8{{ field_sep }}{{ dte.date }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# QTY - Transaction Set Control Totals (Situational) - Total for all members #}
+{%- if first_transaction_header.get('quantities') -%}
+{%- for qty in first_transaction_header.quantities -%}
+{%- if qty.qualifier in ['DT', 'ET', 'TO'] -%}
+{%- if qty.qualifier == 'TO' -%}
+QTY{{ field_sep }}{{ qty.qualifier }}{{ field_sep }}{{ all_members|length }}{{ segment_term }}
+{%- elif qty.qualifier == 'DT' -%}
+QTY{{ field_sep }}{{ qty.qualifier }}{{ field_sep }}{{ all_members|length }}{{ segment_term }}
+{%- else -%}
+QTY{{ field_sep }}{{ qty.qualifier }}{{ field_sep }}{{ qty.quantity }}{{ segment_term }}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 1000A - Sponsor Name (Required) #}
+{%- set sponsor = first_transaction_header.sponsor -%}
+N1{{ field_sep }}P5
+{%- if sponsor.name -%}{{ field_sep }}{{ sponsor.name }}{%- endif -%}
+{{ field_sep }}{{ sponsor.id_qualifier }}{{ field_sep }}{{ sponsor.identifier }}{{ segment_term }}
+
+{# 1000B - Payer (Required) #}
+{%- set payer = first_transaction_header.payer -%}
+N1{{ field_sep }}IN
+{%- if payer.name -%}{{ field_sep }}{{ payer.name }}{%- endif -%}
+{{ field_sep }}{{ payer.id_qualifier }}{{ field_sep }}{{ payer.identifier }}{{ segment_term }}
+
+{# 1000C - TPA/Broker Name (Required, repeat up to 2) #}
+{%- if first_transaction_header.get('tpa_brokers') -%}
+{%- for tpa in first_transaction_header.tpa_brokers[:2] -%}
+N1{{ field_sep }}{{ tpa.entity_code }}{{ field_sep }}{{ tpa.name }}{{ field_sep }}{{ tpa.id_qualifier }}{{ field_sep }}{{ tpa.identifier }}{{ segment_term }}
+{# 1100C - TPA/Broker Account Information (Required if 1000C present) #}
+{%- if tpa.get('account') -%}
+ACT{{ field_sep }}{{ tpa.account.account_number }}
+{%- if tpa.account.get('secondary_account_number') -%}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ tpa.account.secondary_account_number }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{%- endif -%}
+
+{# UNIFIED MEMBER PROCESSING LOOP - Used for both modes #}
+{%- for member_data in all_members -%}
+{%- set member = member_data.member -%}
+{%- set transaction_header = member_data.transaction_header -%}
+
+{# MULTIPLE TRANSACTION SET MODE: Generate ST header for each member #}
+{%- if not use_single_transaction -%}
+{%- set st_control_number = "%04d"|format(loop.index) -%}
+
+{# ST - Transaction Set Header (Required) - One per member #}
+ST{{ field_sep }}834{{ field_sep }}{{ st_control_number }}{{ field_sep }}005010X220A1{{ segment_term }}
+
+{# Header Loop - REQUIRED for each transaction set #}
+{# BGN - Beginning Segment (Required) #}
+{%- set bgn = transaction_header.bgn -%}
+BGN{{ field_sep }}{{ bgn.purpose_code }}{{ field_sep }}{{ bgn.reference_number }}{{ field_sep }}{{ bgn.creation_date }}{{ field_sep }}{{ bgn.creation_time }}
+{%- if bgn.time_zone_code -%}{{ field_sep }}{{ bgn.time_zone_code }}{%- endif -%}
+{%- if bgn.reference_number -%}{{ field_sep }}{%- if 'AVESIS' not in bgn.reference_number -%}{{ bgn.reference_number }}{%- endif -%}{%- endif -%}
+{{ field_sep }}{{ field_sep }}{{ bgn.action_code }}{{ segment_term }}
+
+{# REF - Transaction Set Policy Number (Situational) #}
+{%- if transaction_header.get('policy_ref') -%}
+{%- set ref = transaction_header.policy_ref -%}
+REF{{ field_sep }}38{{ field_sep }}{{ ref.policy_number }}{{ segment_term }}
+{%- endif -%}
+
+{# DTP - File Effective Date (Situational) #}
+{%- if transaction_header.get('effective_dates') -%}
+{%- for dte in transaction_header.effective_dates -%}
+{%- if dte.qualifier in ['007', '090', '091', '303', '382', '388'] -%}
+DTP{{ field_sep }}{{ dte.qualifier }}{{ field_sep }}D8{{ field_sep }}{{ dte.date }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# QTY - Transaction Set Control Totals (Situational) - 1 for single member #}
+{%- if transaction_header.get('quantities') -%}
+{%- for qty in transaction_header.quantities -%}
+{%- if qty.qualifier in ['DT', 'ET', 'TO'] -%}
+{%- if qty.qualifier == 'TO' -%}
+QTY{{ field_sep }}{{ qty.qualifier }}{{ field_sep }}1{{ segment_term }}
+{%- elif qty.qualifier == 'DT' -%}
+QTY{{ field_sep }}{{ qty.qualifier }}{{ field_sep }}1{{ segment_term }}
+{%- else -%}
+QTY{{ field_sep }}{{ qty.qualifier }}{{ field_sep }}{{ qty.quantity }}{{ segment_term }}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 1000A - Sponsor Name (Required) #}
+{%- set sponsor = transaction_header.sponsor -%}
+N1{{ field_sep }}P5
+{%- if sponsor.name -%}{{ field_sep }}{{ sponsor.name }}{%- endif -%}
+{{ field_sep }}{{ sponsor.id_qualifier }}{{ field_sep }}{{ sponsor.identifier }}{{ segment_term }}
+
+{# 1000B - Payer (Required) #}
+{%- set payer = transaction_header.payer -%}
+N1{{ field_sep }}IN
+{%- if payer.name -%}{{ field_sep }}{{ payer.name }}{%- endif -%}
+{{ field_sep }}{{ payer.id_qualifier }}{{ field_sep }}{{ payer.identifier }}{{ segment_term }}
+
+{# 1000C - TPA/Broker Name (Required, repeat up to 2) #}
+{%- if transaction_header.get('tpa_brokers') -%}
+{%- for tpa in transaction_header.tpa_brokers[:2] -%}
+N1{{ field_sep }}{{ tpa.entity_code }}{{ field_sep }}{{ tpa.name }}{{ field_sep }}{{ tpa.id_qualifier }}{{ field_sep }}{{ tpa.identifier }}{{ segment_term }}
+{# 1100C - TPA/Broker Account Information (Required if 1000C present) #}
+{%- if tpa.get('account') -%}
+ACT{{ field_sep }}{{ tpa.account.account_number }}
+{%- if tpa.account.get('secondary_account_number') -%}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ tpa.account.secondary_account_number }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{%- endif -%}
+
+{# UNIFIED MEMBER DETAIL PROCESSING - Same for both modes #}
+
+{# INS - Member Level Detail (Required) #}
+{%- set ins = member.ins -%}
+INS{{ field_sep }}{{ ins.member_indicator }}{{ field_sep }}{{ ins.relationship_code }}{{ field_sep }}{{ ins.maintenance_type }}
+{%- if ins.get('maintenance_reason') -%}{{ field_sep }}{{ ins.maintenance_reason }}{%- else -%}{{ field_sep }}{%- endif -%}
+{{ field_sep }}{{ ins.benefit_status }}
+{%- if ins.get('medicare_status') -%}
+{%- if ins.medicare_status is mapping -%}
+{{ field_sep }}{{ ins.medicare_status.plan_code | default('', true) }}
+{%- if ins.medicare_status.get('eligibility_reason') -%}>{{ ins.medicare_status.eligibility_reason }}{%- endif -%}
+{%- elif ins.medicare_status is string -%}
+{{ field_sep }}{{ ins.medicare_status }}{%- else -%}{{ field_sep }}
+{%- endif -%}
+{%- else -%}{{ field_sep }}
+{%- endif -%}
+{%- if ins.get('cobra_code') -%}{{ field_sep }}{{ ins.cobra_code }}{%- else -%}{{ field_sep }}{%- endif -%}
+{%- if ins.get('employment_status') -%}{{ field_sep }}{{ ins.employment_status }}{%- endif -%}
+{%- if ins.get('student_status') -%}{{ field_sep }}{{ ins.student_status }}{%- endif -%}
+{%- if ins.get('handicap_indicator') -%}{{ field_sep }}{{ ins.handicap_indicator }}{%- endif -%}
+{%- if ins.get('death_date') -%}{{ field_sep }}D8{{ field_sep }}{{ ins.death_date }}{%- endif -%}
+{%- if ins.get('confidentiality_code') -%}{{ field_sep }}{{ ins.confidentiality_code }}{%- endif -%}
+{%- if ins.get('birth_sequence') -%}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ ins.birth_sequence }}{%- endif -%}
+{{ segment_term }}
+
+{# REF - Subscriber Identifier (Required) #}
+REF{{ field_sep }}0F{{ field_sep }}{{ member.subscriber_id }}{{ segment_term }}
+
+{# REF - Member Policy Number (Situational) #}
+{%- if member.get('policy_number') -%}
+REF{{ field_sep }}1L{{ field_sep }}{{ member.policy_number }}{{ segment_term }}
+{%- endif -%}
+
+{# REF - Member Supplemental Identifier (Situational, up to 13) #}
+{%- if member.get('supplemental_ids') -%}
+{%- for supp_id in member.supplemental_ids[:13] -%}
+{%- if supp_id.get('qualifier') in ['17', '23', '3H', '4A', '6O', 'ABB', 'D3', 'DX', 'F6', 'P5', 'Q4', 'QQ', 'ZZ'] -%}
+REF{{ field_sep }}{{ supp_id.qualifier }}{{ field_sep }}{{ supp_id.get('identifier', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# DTP - Member Level Dates (Situational, up to 24) #}
+{%- if member.get('dates') -%}
+{%- for dte in member.dates[:24] -%}
+{%- if dte.get('qualifier') in ['050', '286', '296', '297', '300', '301', '303', '336', '337', '338', '339', '340', '341', '350', '351', '356', '357', '383', '385', '386', '393', '394', '473', '474'] -%}
+DTP{{ field_sep }}{{ dte.qualifier }}{{ field_sep }}D8{{ field_sep }}{{ dte.get('date', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2100A - Member Name (Required) #}
+{%- set nm1 = member.name -%}
+NM1{{ field_sep }}{{ nm1.get('entity_code', 'IL') }}{{ field_sep }}1{{ field_sep }}{{ nm1.last_name }}{{ field_sep }}{{ nm1.get('first_name') | default('', true) }}{{ field_sep }}{{ nm1.get('middle_name') | default('', true) }}{{ field_sep }}{{ nm1.get('prefix') | default('', true) }}{{ field_sep }}{{ nm1.get('suffix') | default('', true) }}
+{%- if nm1.get('id_qualifier') and nm1.get('identifier') -%}{{ field_sep }}{{ nm1.id_qualifier }}{{ field_sep }}{{ nm1.identifier }}{%- endif -%}
+{{ segment_term }}
+
+{# PER - Member Communications Numbers (Situational) #}
+{%- if member.get('communications') -%}
+{%- set comm = member.communications -%}
+PER{{ field_sep }}IP{{ field_sep }}{{ field_sep }}{{ comm.get('primary_qualifier', '') }}{{ field_sep }}{{ comm.get('primary_number', '') }}
+{%- if comm.get('secondary_qualifier') and comm.get('secondary_number') -%}{{ field_sep }}{{ comm.secondary_qualifier }}{{ field_sep }}{{ comm.secondary_number }}{%- endif -%}
+{%- if comm.get('tertiary_qualifier') and comm.get('tertiary_number') -%}{{ field_sep }}{{ comm.tertiary_qualifier }}{{ field_sep }}{{ comm.tertiary_number }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+
+{# N3 - Member Residence Street Address (Situational) #}
+{%- if member.get('address') -%}
+N3{{ field_sep }}{{ member.address.get('line1', '') }}
+{%- if member.address.get('line2') -%}{{ field_sep }}{{ member.address.line2 }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+
+{# N4 - Member City, State, ZIP Code (Situational) #}
+{%- if member.get('address') -%}
+N4{{ field_sep }}{{ member.address.get('city', '') }}
+{%- if member.address.get('state') -%}{{ field_sep }}{{ member.address.state }}{%- endif -%}
+{%- if member.address.get('zip') -%}{{ field_sep }}{{ member.address.zip }}{%- endif -%}
+{%- if member.address.get('country') -%}{{ field_sep }}{{ member.address.country }}{%- endif -%}
+{%- if member.address.get('location_qualifier') -%}{{ field_sep }}{{ member.address.location_qualifier }}{%- endif -%}
+{%- if member.address.get('location_id') -%}{{ field_sep }}{{ member.address.location_id }}{%- endif -%}
+{%- if member.address.get('country_subdivision') -%}{{ field_sep }}{{ member.address.country_subdivision }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+
+{# DMG - Member Demographics (Situational) #}
+{%- if member.get('demographics') -%}
+{%- set dmg = member.demographics -%}
+DMG{{ field_sep }}D8{{ field_sep }}{{ dmg.get('birth_date', '') }}{{ field_sep }}{{ dmg.get('gender', '') }}
+{%- if dmg.get('marital_status') -%}{{ field_sep }}{{ dmg.marital_status }}{%- endif -%}
+{%- if dmg.get('race_ethnicity') -%}
+{{ field_sep }}{{ dmg.race_ethnicity.get('code', '') }}
+{%- if dmg.race_ethnicity.get('qualifier') -%}>{{ dmg.race_ethnicity.qualifier }}{%- endif -%}
+{%- if dmg.race_ethnicity.get('additional_code') -%}>{{ dmg.race_ethnicity.additional_code }}{%- endif -%}
+{%- endif -%}
+{%- if dmg.get('citizenship_status') -%}{{ field_sep }}{{ dmg.citizenship_status }}{%- endif -%}
+{%- if dmg.get('collection_qualifier') and dmg.get('collection_code') -%}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ dmg.collection_qualifier }}{{ field_sep }}{{ dmg.collection_code }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+
+{# EC - Employment Class (Situational) #}
+{%- if member.get('employment_classes') -%}
+{%- for ec in member.employment_classes -%}
+EC{{ field_sep }}{{ ec.get('primary_code', '') }}
+{%- if ec.get('secondary_code') -%}{{ field_sep }}{{ ec.secondary_code }}{%- endif -%}
+{%- if ec.get('tertiary_code') -%}{{ field_sep }}{{ ec.tertiary_code }}{%- endif -%}
+{{ segment_term }}
+{%- endfor -%}
+{%- endif -%}
+
+{# ICM - Member Income (Situational) #}
+{%- if member.get('income') -%}
+{%- set icm = member.income -%}
+ICM{{ field_sep }}{{ icm.get('frequency_code', '') }}{{ field_sep }}{{ icm.get('wage_amount', '') }}
+{%- if icm.get('work_hours') -%}{{ field_sep }}{{ icm.work_hours }}{%- endif -%}
+{%- if icm.get('location_id') -%}{{ field_sep }}{{ icm.location_id }}{%- endif -%}
+{%- if icm.get('salary_grade') -%}{{ field_sep }}{{ icm.salary_grade }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+
+{# AMT - Member Policy Amounts (Situational, up to 7) #}
+{%- if member.get('amounts') -%}
+{%- for amt in member.amounts[:7] -%}
+{%- if amt.get('qualifier') in ['B9', 'C1', 'D2', 'EBA', 'FK', 'P3', 'R'] -%}
+AMT{{ field_sep }}{{ amt.qualifier }}{{ field_sep }}{{ amt.get('amount', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# HLH - Member Health Information (Situational) #}
+{%- if member.get('health_info') -%}
+{%- set hlh = member.health_info -%}
+HLH{{ field_sep }}{{ hlh.get('health_code', '') }}
+{%- if hlh.get('height') -%}{{ field_sep }}{{ hlh.height }}{%- endif -%}
+{%- if hlh.get('weight') -%}{{ field_sep }}{{ hlh.weight }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+
+{# LUI - Member Language (Situational) #}
+{%- if member.get('languages') -%}
+{%- for lang in member.languages -%}
+LUI
+{%- if lang.get('id_qualifier') -%}{{ field_sep }}{{ lang.id_qualifier }}{%- endif -%}
+{%- if lang.get('language_code') -%}{{ field_sep }}{{ lang.language_code }}{%- endif -%}
+{%- if lang.get('description') -%}{{ field_sep }}{{ lang.description }}{%- endif -%}
+{%- if lang.get('use_indicator') -%}{{ field_sep }}{{ lang.use_indicator }}{%- endif -%}
+{{ segment_term }}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2100B - Incorrect Member Name (Required if correction) #}
+{%- if member.get('incorrect_name') -%}
+{%- set inc_nm1 = member.incorrect_name -%}
+NM1{{ field_sep }}70{{ field_sep }}1{{ field_sep }}{{ inc_nm1.get('last_name', '') }}{{ field_sep }}{{ inc_nm1.get('first_name', '') }}{{ field_sep }}{{ inc_nm1.get('middle_name', '') }}{{ field_sep }}{{ inc_nm1.get('prefix', '') }}{{ field_sep }}{{ inc_nm1.get('suffix', '') }}
+{%- if inc_nm1.get('id_qualifier') and inc_nm1.get('identifier') -%}{{ field_sep }}{{ inc_nm1.id_qualifier }}{{ field_sep }}{{ inc_nm1.identifier }}{%- endif -%}
+{{ segment_term }}
+
+{# DMG - Incorrect Member Demographics (Situational) #}
+{%- if member.incorrect_name.get('incorrect_demographics') -%}
+{%- set inc_dmg = member.incorrect_name.incorrect_demographics -%}
+DMG
+{%- if inc_dmg.get('birth_date') -%}{{ field_sep }}D8{{ field_sep }}{{ inc_dmg.birth_date }}{%- endif -%}
+{%- if inc_dmg.get('gender') -%}{{ field_sep }}{{ inc_dmg.gender }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+{%- endif -%}
+
+{# 2100C - Member Mailing Address (Required if different from residence) #}
+{%- if member.get('mailing_address') -%}
+NM1{{ field_sep }}31{{ field_sep }}1{{ segment_term }}
+N3{{ field_sep }}{{ member.mailing_address.get('line1', '') }}
+{%- if member.mailing_address.get('line2') -%}{{ field_sep }}{{ member.mailing_address.line2 }}{%- endif -%}
+{{ segment_term }}
+N4{{ field_sep }}{{ member.mailing_address.get('city', '') }}
+{%- if member.mailing_address.get('state') -%}{{ field_sep }}{{ member.mailing_address.state }}{%- endif -%}
+{%- if member.mailing_address.get('zip') -%}{{ field_sep }}{{ member.mailing_address.zip }}{%- endif -%}
+{%- if member.mailing_address.get('country') -%}{{ field_sep }}{{ member.mailing_address.country }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+
+{# 2100D - Member Employer (Required, up to 3) #}
+{%- if member.get('employers') -%}
+{%- for employer in member.employers[:3] -%}
+NM1{{ field_sep }}36{{ field_sep }}{{ employer.get('entity_type', '') }}{{ field_sep }}{{ employer.get('name', '') }}{{ field_sep }}{{ employer.get('first_name', '') }}{{ field_sep }}{{ employer.get('middle_name', '') }}{{ field_sep }}{{ employer.get('prefix', '') }}{{ field_sep }}{{ employer.get('suffix', '') }}
+{%- if employer.get('id_qualifier') and employer.get('identifier') -%}{{ field_sep }}{{ employer.id_qualifier }}{{ field_sep }}{{ employer.identifier }}{%- endif -%}
+{{ segment_term }}
+
+{# PER - Member Employer Communications (Situational) #}
+{%- if employer.get('communications') -%}
+PER{{ field_sep }}EP
+{%- if employer.communications.get('contact_name') -%}{{ field_sep }}{{ employer.communications.contact_name }}{%- endif -%}
+{{ field_sep }}{{ employer.communications.get('primary_qualifier', '') }}{{ field_sep }}{{ employer.communications.get('primary_number', '') }}
+{%- if employer.communications.get('secondary_qualifier') -%}{{ field_sep }}{{ employer.communications.secondary_qualifier }}{{ field_sep }}{{ employer.communications.get('secondary_number', '') }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+
+{# N3/N4 - Employer Address (Situational) #}
+{%- if employer.get('address') -%}
+N3{{ field_sep }}{{ employer.address.get('line1', '') }}
+{%- if employer.address.get('line2') -%}{{ field_sep }}{{ employer.address.line2 }}{%- endif -%}
+{{ segment_term }}
+N4{{ field_sep }}{{ employer.address.get('city', '') }}
+{%- if employer.address.get('state') -%}{{ field_sep }}{{ employer.address.state }}{%- endif -%}
+{%- if employer.address.get('zip') -%}{{ field_sep }}{{ employer.address.zip }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2100E - Member School (Required, up to 3) #}
+{%- if member.get('schools') -%}
+{%- for school in member.schools[:3] -%}
+NM1{{ field_sep }}M8{{ field_sep }}2{{ field_sep }}{{ school.get('name', '') }}{{ segment_term }}
+
+{# PER - School Communications (Situational) #}
+{%- if school.get('communications') -%}
+PER{{ field_sep }}SK
+{%- if school.communications.get('contact_name') -%}{{ field_sep }}{{ school.communications.contact_name }}{%- endif -%}
+{{ field_sep }}{{ school.communications.get('primary_qualifier', '') }}{{ field_sep }}{{ school.communications.get('primary_number', '') }}{{ segment_term }}
+{%- endif -%}
+
+{# N3/N4 - School Address (Situational) #}
+{%- if school.get('address') -%}
+N3{{ field_sep }}{{ school.address.get('line1', '') }}{{ segment_term }}
+N4{{ field_sep }}{{ school.address.get('city', '') }}
+{%- if school.address.get('state') -%}{{ field_sep }}{{ school.address.state }}{%- endif -%}
+{%- if school.address.get('zip') -%}{{ field_sep }}{{ school.address.zip }}{%- endif -%}
+{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2100F - Custodial Parent (Required if applicable) #}
+{%- if member.get('custodial_parent') -%}
+{%- set cp = member.custodial_parent -%}
+NM1{{ field_sep }}S3{{ field_sep }}1{{ field_sep }}{{ cp.get('last_name', '') }}{{ field_sep }}{{ cp.get('first_name', '') }}{{ field_sep }}{{ cp.get('middle_name', '') }}{{ segment_term }}
+
+{# PER/N3/N4 - Custodial Parent Contact/Address (Situational) #}
+{%- if cp.get('communications') -%}
+PER{{ field_sep }}PQ{{ field_sep }}{{ field_sep }}{{ cp.communications.get('primary_qualifier', '') }}{{ field_sep }}{{ cp.communications.get('primary_number', '') }}{{ segment_term }}
+{%- endif -%}
+{%- if cp.get('address') -%}
+N3{{ field_sep }}{{ cp.address.get('line1', '') }}{{ segment_term }}
+N4{{ field_sep }}{{ cp.address.get('city', '') }}{{ field_sep }}{{ cp.address.get('state', '') }}{{ field_sep }}{{ cp.address.get('zip', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endif -%}
+
+{# 2100G - Responsible Person (Required, up to 13) #}
+{%- if member.get('responsible_persons') -%}
+{%- for rp in member.responsible_persons[:13] -%}
+{%- if rp.get('entity_code') in ['6Y', '9K', 'E1', 'EI', 'EXS', 'GB', 'GD', 'J6', 'LR', 'QD', 'S1', 'TZ', 'X4'] -%}
+NM1{{ field_sep }}{{ rp.entity_code }}{{ field_sep }}1{{ field_sep }}{{ rp.get('last_name', '') }}{{ field_sep }}{{ rp.get('first_name', '') }}{{ segment_term }}
+
+{# PER/N3/N4 - Responsible Person Contact/Address (Situational) #}
+{%- if rp.get('communications') -%}
+PER{{ field_sep }}RP{{ field_sep }}{{ field_sep }}{{ rp.communications.get('primary_qualifier', '') }}{{ field_sep }}{{ rp.communications.get('primary_number', '') }}{{ segment_term }}
+{%- endif -%}
+{%- if rp.get('address') -%}
+N3{{ field_sep }}{{ rp.address.get('line1', '') }}{{ segment_term }}
+N4{{ field_sep }}{{ rp.address.get('city', '') }}{{ field_sep }}{{ rp.address.get('state', '') }}{{ field_sep }}{{ rp.address.get('zip', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2100H - Drop Off Location (Required if applicable) #}
+{%- if member.get('drop_off_location') -%}
+{%- set dol = member.drop_off_location -%}
+NM1{{ field_sep }}45{{ field_sep }}1
+{%- if dol.get('name') -%}{{ field_sep }}{{ dol.name }}{%- endif -%}
+{{ segment_term }}
+{%- if dol.get('address') -%}
+N3{{ field_sep }}{{ dol.address.get('line1', '') }}{{ segment_term }}
+N4{{ field_sep }}{{ dol.address.get('city', '') }}{{ field_sep }}{{ dol.address.get('state', '') }}{{ field_sep }}{{ dol.address.get('zip', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endif -%}
+
+{# 2200 - Disability Information (Required if applicable) #}
+{%- if member.get('disabilities') -%}
+{%- for disability in member.disabilities -%}
+{%- if disability.get('type_code') in ['1', '2', '3', '4'] -%}
+DSB{{ field_sep }}{{ disability.type_code }}
+{%- if disability.get('diagnosis_qualifier') and disability.get('diagnosis_code') -%}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ disability.diagnosis_qualifier }}{{ field_sep }}{{ disability.diagnosis_code }}{%- endif -%}
+{{ segment_term }}
+
+{# DTP - Disability Dates (Situational) #}
+{%- if disability.get('dates') -%}
+{%- for dte in disability.dates[:2] -%}
+{%- if dte.get('qualifier') in ['360', '361'] -%}
+DTP{{ field_sep }}{{ dte.get('qualifier', '') }}{{ field_sep }}D8{{ field_sep }}{{ dte.get('date', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2300 - Health Coverage (Required, up to 99) #}
+{%- if member.get('health_coverage') -%}
+{%- for coverage in member.health_coverage[:99] -%}
+{%- set hd = coverage -%}
+HD{{ field_sep }}{{ hd.get('maintenance_type', '') }}{{ field_sep }}{{ field_sep }}{{ hd.get('insurance_line_code', '') }}
+{%- if hd.get('plan_description') -%}{{ field_sep }}{{ hd.plan_description }}{%- endif -%}
+{%- if hd.get('coverage_level') -%}{{ field_sep }}{{ hd.coverage_level }}{%- endif -%}
+{%- if hd.get('late_enrollment') -%}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ hd.late_enrollment }}{%- endif -%}
+{{ segment_term }}
+
+{# DTP - Health Coverage Dates (Required, up to 6) #}
+{%- if hd.get('dates') -%}
+{%- for dte in hd.dates[:6] -%}
+{%- if dte.get('qualifier') in ['300', '303', '343', '348', '349', '543', '695'] -%}
+DTP{{ field_sep }}{{ dte.qualifier }}{{ field_sep }}{{ dte.get('format', 'D8') }}{{ field_sep }}{{ dte.get('date', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# AMT - Health Coverage Policy (Situational, up to 9) #}
+{%- if hd.get('amounts') -%}
+{%- for amt in hd.amounts[:9] -%}
+{%- if amt.get('qualifier') in ['B9', 'C1', 'D2', 'EBA', 'FK', 'P3', 'R'] -%}
+AMT{{ field_sep }}{{ amt.qualifier }}{{ field_sep }}{{ amt.get('amount', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# REF - Health Coverage Policy Number (Situational, up to 14) #}
+{%- if hd.get('policy_refs') -%}
+{%- for ref in hd.policy_refs[:14] -%}
+{%- if ref.get('qualifier') in ['17', '1L', '9V', 'CE', 'E8', 'M7', 'PID', 'RB', 'X9', 'XM', 'XX1', 'XX2', 'ZX', 'ZZ'] -%}
+REF{{ field_sep }}{{ ref.qualifier }}{{ field_sep }}{{ ref.get('reference_id', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# REF - Prior Coverage Months (Situational) #}
+{%- if hd.get('prior_coverage_months') -%}
+REF{{ field_sep }}QQ{{ field_sep }}{{ hd.prior_coverage_months }}{{ segment_term }}
+{%- endif -%}
+
+{# IDC - Identification Card (Situational, up to 3) #}
+{%- if hd.get('id_cards') -%}
+{%- for card in hd.id_cards[:3] -%}
+IDC{{ field_sep }}{{ card.get('description', '') }}{{ field_sep }}{{ card.get('type_code', '') }}
+{%- if card.get('count') -%}{{ field_sep }}{{ card.count }}{%- endif -%}
+{%- if card.get('action_code') -%}{{ field_sep }}{{ card.action_code }}{%- endif -%}
+{{ segment_term }}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2310 - Provider Information (Required, up to 30) #}
+{%- if hd.get('providers') -%}
+{%- for provider in hd.providers[:30] -%}
+LX{{ field_sep }}{{ loop.index }}{{ segment_term }}
+{%- set prov_nm1 = provider -%}
+NM1{{ field_sep }}{{ prov_nm1.get('entity_code', '') }}{{ field_sep }}{{ prov_nm1.get('entity_type', '') }}
+{%- if prov_nm1.get('name') -%}{{ field_sep }}{{ prov_nm1.name }}{%- endif -%}
+{%- if prov_nm1.get('first_name') -%}{{ field_sep }}{{ prov_nm1.first_name }}{%- endif -%}
+{%- if prov_nm1.get('id_qualifier') and prov_nm1.get('identifier') -%}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ prov_nm1.id_qualifier }}{{ field_sep }}{{ prov_nm1.identifier }}{%- endif -%}
+{{ field_sep }}{{ prov_nm1.get('relationship_code', '') }}{{ segment_term }}
+
+{# Provider Address (Situational) #}
+{%- if provider.get('address') -%}
+N3{{ field_sep }}{{ provider.address.get('line1', '') }}{{ segment_term }}
+N4{{ field_sep }}{{ provider.address.get('city', '') }}{{ field_sep }}{{ provider.address.get('state', '') }}{{ field_sep }}{{ provider.address.get('zip', '') }}{{ segment_term }}
+{%- endif -%}
+
+{# Provider Communications (Situational) #}
+{%- if provider.get('communications') -%}
+PER{{ field_sep }}IC{{ field_sep }}{{ field_sep }}{{ provider.communications.get('primary_qualifier', '') }}{{ field_sep }}{{ provider.communications.get('primary_number', '') }}{{ segment_term }}
+{%- endif -%}
+
+{# PLA - Provider Change Reason (Situational) #}
+{%- if provider.get('change_reason') -%}
+PLA{{ field_sep }}2{{ field_sep }}1P{{ field_sep }}{{ provider.get('effective_date', '') }}{{ field_sep }}{{ field_sep }}{{ provider.change_reason }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2320 - Coordination of Benefits (Required, up to 5) #}
+{%- if hd.get('coordination_benefits') -%}
+{%- for cob in hd.coordination_benefits[:5] -%}
+COB{{ field_sep }}{{ cob.get('payer_sequence', '') }}
+{%- if cob.get('group_policy_number') -%}{{ field_sep }}{{ cob.group_policy_number }}{%- endif -%}
+{{ field_sep }}{{ cob.get('coordination_code', '') }}
+{%- if cob.get('service_types') -%}{{ field_sep }}{{ cob.service_types | join(':') }}{%- endif -%}
+{{ segment_term }}
+
+{# REF - Additional COB Identifiers (Situational) #}
+{%- if cob.get('additional_refs') -%}
+{%- for ref in cob.additional_refs[:4] -%}
+REF{{ field_sep }}{{ ref.get('qualifier', '') }}{{ field_sep }}{{ ref.get('reference_id', '') }}{{ segment_term }}
+{%- endfor -%}
+{%- endif -%}
+
+{# DTP - COB Eligibility Dates (Situational) #}
+{%- if cob.get('dates') -%}
+{%- for dte in cob.dates[:2] -%}
+DTP{{ field_sep }}{{ dte.get('qualifier', '') }}{{ field_sep }}D8{{ field_sep }}{{ dte.get('date', '') }}{{ segment_term }}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2330 - COB Related Entity (Required, up to 3) #}
+{%- if cob.get('related_entities') -%}
+{%- for entity in cob.related_entities[:3] -%}
+NM1{{ field_sep }}{{ entity.get('entity_code', '') }}{{ field_sep }}2
+{%- if entity.get('name') -%}{{ field_sep }}{{ entity.name }}{%- endif -%}
+{%- if entity.get('id_qualifier') and entity.get('identifier') -%}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ field_sep }}{{ entity.id_qualifier }}{{ field_sep }}{{ entity.identifier }}{%- endif -%}
+{{ segment_term }}
+
+{# Entity Address (Situational) #}
+{%- if entity.get('address') -%}
+N3{{ field_sep }}{{ entity.address.get('line1', '') }}{{ segment_term }}
+N4{{ field_sep }}{{ entity.address.get('city', '') }}{{ field_sep }}{{ entity.address.get('state', '') }}{{ field_sep }}{{ entity.address.get('zip', '') }}{{ segment_term }}
+{%- endif -%}
+
+{# Entity Communications (Situational) #}
+{%- if entity.get('communications') -%}
+PER{{ field_sep }}CN{{ field_sep }}{{ field_sep }}TE{{ field_sep }}{{ entity.communications.get('phone', '') }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+
+{# 2700 - Additional Reporting Categories (Required if applicable) #}
+{%- if member.get('reporting_categories') -%}
+LS{{ field_sep }}2700{{ segment_term }}
+{%- for category in member.reporting_categories -%}
+LX{{ field_sep }}{{ loop.index }}{{ segment_term }}
+N1{{ field_sep }}75{{ field_sep }}{{ category.get('name', '') }}{{ segment_term }}
+
+{# REF - Reporting Category Reference (Situational) #}
+{%- if category.get('reference') -%}
+REF{{ field_sep }}{{ category.reference.get('qualifier', '') }}{{ field_sep }}{{ category.reference.get('reference_id', '') }}{{ segment_term }}
+{%- endif -%}
+
+{# DTP - Reporting Category Date (Situational) #}
+{%- if category.get('effective_date') -%}
+DTP{{ field_sep }}007{{ field_sep }}{{ category.get('date_format', 'D8') }}{{ field_sep }}{{ category.effective_date }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+LE{{ field_sep }}2700{{ segment_term }}
+{%- endif -%}
+
+{# MULTIPLE TRANSACTION SET MODE: Generate SE trailer for each member #}
+{%- if not use_single_transaction -%}
+{# SE - Transaction Set Trailer (Required) - One per member #}
+SE{{ field_sep }}1{{ field_sep }}{{ st_control_number }}{{ segment_term }}
+{%- endif -%}
+{%- endfor -%}
+
+{# SINGLE TRANSACTION SET MODE: Generate one SE trailer for all members #}
+{%- if use_single_transaction -%}
+{# SE - Transaction Set Trailer (Required) - Single transaction set for all members #}
+SE{{ field_sep }}1{{ field_sep }}{{ first_control_number }}{{ segment_term }}
+{%- endif -%}
+
+{# GE - Functional Group Trailer (if GS provided) #}
+{%- if gs_header -%}
+{%- if use_single_transaction -%}
+GE{{ field_sep }}1{{ field_sep }}{{ gs_header.group_control_number }}{{ segment_term }}
+{%- else -%}
+GE{{ field_sep }}{{ all_members|length }}{{ field_sep }}{{ gs_header.group_control_number }}{{ segment_term }}
+{%- endif -%}
+{%- endif -%}
+
+{# IEA - Interchange Control Trailer (if ISA provided) #}
+{%- if isa_header -%}
+IEA{{ field_sep }}1{{ field_sep }}{{ isa_header.interchange_control_number }}{{ segment_term }}
+{%- endif -%}

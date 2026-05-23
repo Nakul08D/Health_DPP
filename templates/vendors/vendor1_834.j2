@@ -1,0 +1,97 @@
+ISA*00*          *00*          *ZZ*{{ '{:<15}'.format(sender_id) }}*ZZ*{{ '{:<15}'.format(plan_id) }}*{{ date }}*{{ time }}*^*00501*{{ control_number }}*0*T*:~
+GS*BE*{{ '{:<15}'.format(sender_id) }}*{{ '{:<15}'.format(etin) }}*{{ date }}*{{ time }}*{{ control_number }}*X*005010X220A1~
+ST*834*{{ transaction_control_number }}*005010X220A1~
+BGN*00*{{ transaction_ref_number }}*{{ date }}*{{ time }}****2~
+QTY*TO*1~
+N1*P5*MEDICAID*FI*{{ '{:<9}'.format(medicaid_id) }}~
+N1*IN**94*{{ plan_id }}~
+INS*Y*18*021*28*A***AC~
+REF*0F*{{ reference1 }}~
+REF*17*{{ reference2 }}~
+REF*3H*{{ reference3 }}~
+REF*ABB*{{ reference4 }}~
+DTP*356*D8*{{ effective_date }}~
+NM1*IL*1*{{ subscriber_last_name }}*{{ subscriber_first_name }}*MI***34*{{ subscriber_id }}~
+PER*IP**TE*{{ subscriber_phone }}~
+N3*{{ subscriber_address }}~
+N4*{{ subscriber_city }}*{{ subscriber_state }}*{{ subscriber_zip }}**CY*{{ county_code }}~
+DMG*D8*{{ subscriber_dob }}*{{ subscriber_gender }}~
+LUI*LE*ITA**5~
+LUI*LE*ITA**6~
+LUI*LE*ITA**7~
+NM1*QD*1*{{ case_name }}~
+HD*021**HLT**IND~
+DTP*348*D8*{{ treatment_date }}~
+LX*1~
+NM1*Y2*2******SV*{{ plan_id }}*72~
+COB*P*{{ policy_number }}*1~
+DTP*344*D8*{{ policy_start_date }}~
+DTP*345*D8*{{ policy_end_date }}~
+NM1*36*2*MEDICARE-A~
+LS*2700~
+LX*1~
+N1*75*FAM IND~
+REF*17*I~
+LX*2~
+N1*75*COE CODE~
+REF*17*{{ coe_code }}~
+DTP*007*D8*{{ date1 }}~
+LX*3~
+N1*75*MONEY CODE~
+REF*17*00~
+DTP*007*D8*{{ date2 }}~
+LX*4~
+N1*75*FISCAL COUNTY~
+REF*17*{{ fiscal_county }}~
+DTP*007*D8*{{ date3 }}~
+LX*5~
+N1*75*AID CAT CODE~
+REF*17*{{ aid_cat_code }}~
+DTP*007*D8*{{ date4 }}~
+LX*6~
+N1*75*BEN PKG CODE~
+REF*17*{{ ben_pkg_code }}~
+DTP*007*D8*{{ date5 }}~
+LX*7~
+N1*75*ORIGIN CODE~
+REF*17*{{ origin_code }}~
+DTP*007*D8*{{ date6 }}~
+LX*8~
+N1*75*RRE CODES~
+REF*17*{{ rre_codes }}~
+LX*9~
+N1*75*COPAY EXEMPT IND~
+REF*ZZ*{{ copay_exempt_ind }}~
+LX*10~
+N1*75*WMS ENROLL/DISENROLL REASON CODE~
+REF*ZZ*{{ enroll_reason_code }}~
+DTP*007*D8*{{ date7 }}~
+LX*11~
+N1*75*MED RATE CODE~
+REF*17*{{ med_rate_code }}~
+LX*12~
+N1*75*NAMI~
+REF*9V*{{ nami_value }}~
+DTP*007*D8*{{ date8 }}~
+LX*13~
+N1*75*EXCESS~
+REF*9V*{{ excess_value }}~
+DTP*007*D8*{{ date9 }}~
+LX*14~
+N1*75*RECERT DATE~
+REF*ZZ*{{ recert_date }}~
+LX*15~
+N1*75*DISABILITY ACCOMMODATION INDICATOR~
+REF*ZZ*{{ disability_accom_indicator }}~
+LX*16~
+N1*75*LOW INCOME SUBSIDY CVRG~
+REF*ZZ*{{ low_income_subsidy }}~
+DTP*007*D8*{{ date10 }}~
+LX*17~
+N1*75*MEDICARE PART-D~
+REF*17*{{ medicare_part_d }}~
+DTP*007*RD8*{{ part_d_start_date }}-{{ part_d_end_date }}~
+LE*2700~
+SE*{{ segment_count }}*{{ transaction_control_number }}~
+GE*1*{{ group_control_number }}~
+IEA*1*{{ interchange_control_number }}~

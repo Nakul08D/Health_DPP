@@ -1,0 +1,475 @@
+{
+  "fileFormat": "excel",
+  "fileExtension": ".xlsx",
+  "hasHeader": true,
+  "fileNameTemplate": "CAS_eligibility_{date}",
+  "sheetName": "Sheet1",
+  "headers": [
+    "CardholderID",
+    "PersonCode",
+    "Relationship",
+    "LastName",
+    "FirstName",
+    "MiddleName",
+    "Suffix",
+    "Gender",
+    "DOB",
+    "SSN",
+    "Addr1",
+    "Addr2",
+    "City",
+    "State",
+    "Zip",
+    "Homephone",
+    "ARType",
+    "EffectiveStart",
+    "EffectiveEnd",
+    "EmployeeStatus",
+    "EmployeeStatusDetail",
+    "PrintCard",
+    "PrintCardDate",
+    "ExternalID",
+    "ARDelete",
+    "Secondary Coverage Only",
+    "Suspend",
+    "EmployeeStatusStart",
+    "Client ID",
+    "EmployeeLocation",
+    "EmployeeLocationDetail",
+    "EmployeeLocationStart",
+    "Coverage Level Code",
+    "AlternateID",
+    "OtherStatus",
+    "OtherStatusDetail",
+    "OtherStatusStart",
+    "COBRA",
+    "OtherStatus2",
+    "OtherStatusDetail2",
+    "OtherStatusStart2",
+    "OtherStatus3",
+    "OtherStatusDetail3",
+    "OtherStatusStart3",
+    "Medicare Indicator",
+    "Medicare ID",
+    "Medicare Plan",
+    "Medicare Effective Date",
+    "Email Address",
+    "Mailing Addr1",
+    "Mailing Addr2",
+    "Mailing City",
+    "Mailing State",
+    "Mailing Zip",
+    "Employee Status Effective End",
+    "Other Status Effective End",
+    "Other Status Effective End 2",
+    "Other Status Effective End 3",
+    "Employee Location Effective End",
+    "Marital Status",
+    "Hire Date"
+  ],
+  "field_mappings": {
+    "CardholderID": {
+      "source": "CardholderID",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "PersonCode": {
+      "source": "PersonCode",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Relationship": {
+      "source": "Relationship",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "LastName": {
+      "source": "LastName",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "FirstName": {
+      "source": "FirstName",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "MiddleName": {
+      "source": "MiddleName",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Suffix": {
+      "source": "Suffix",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Gender": {
+      "source": "Gender",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Alpha"
+    },
+    "DOB": {
+      "source": "DOB",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "SSN": {
+      "source": "SSN",
+      "required": false,
+      "max_length": 11,
+      "field_type": "Alpha"
+    },
+    "Addr1": {
+      "source": "Addr1",
+      "required": false,
+      "max_length": 200,
+      "field_type": "Alpha"
+    },
+    "Addr2": {
+      "source": "Addr2",
+      "required": false,
+      "max_length": 200,
+      "field_type": "Alpha"
+    },
+    "City": {
+      "source": "City",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "State": {
+      "source": "State",
+      "required": false,
+      "max_length": 2,
+      "field_type": "Alpha"
+    },
+    "Zip": {
+      "source": "Zip",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Homephone": {
+      "source": "Homephone",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "ARType": {
+      "source": "ARType",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "EffectiveStart": {
+      "source": "EffectiveStart",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "EffectiveEnd": {
+      "source": "EffectiveEnd",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "EmployeeStatus": {
+      "source": "EmployeeStatus",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "EmployeeStatusDetail": {
+      "source": "EmployeeStatusDetail",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "PrintCard": {
+      "source": "PrintCard",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Alpha"
+    },
+    "PrintCardDate": {
+      "source": "PrintCardDate",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "ExternalID": {
+      "source": "ExternalID",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "ARDelete": {
+      "source": "ARDelete",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Secondary Coverage Only": {
+      "source": "Secondary Coverage Only",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Suspend": {
+      "source": "Suspend",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "EmployeeStatusStart": {
+      "source": "EmployeeStatusStart",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Client ID": {
+      "source": "Client ID",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "EmployeeLocation": {
+      "source": "EmployeeLocation",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "EmployeeLocationDetail": {
+      "source": "EmployeeLocationDetail",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "EmployeeLocationStart": {
+      "source": "EmployeeLocationStart",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Coverage Level Code": {
+      "source": "Coverage Level Code",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "AlternateID": {
+      "source": "AlternateID",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "OtherStatus": {
+      "source": "OtherStatus",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "OtherStatusDetail": {
+      "source": "OtherStatusDetail",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "OtherStatusStart": {
+      "source": "OtherStatusStart",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "COBRA": {
+      "source": "COBRA",
+      "required": false,
+      "max_length": 1,
+      "field_type": "Alpha"
+    },
+    "OtherStatus2": {
+      "source": "OtherStatus2",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "OtherStatusDetail2": {
+      "source": "OtherStatusDetail2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "OtherStatusStart2": {
+      "source": "OtherStatusStart2",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "OtherStatus3": {
+      "source": "OtherStatus3",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "OtherStatusDetail3": {
+      "source": "OtherStatusDetail3",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "OtherStatusStart3": {
+      "source": "OtherStatusStart3",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Medicare Indicator": {
+      "source": "Medicare Indicator",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Medicare ID": {
+      "source": "Medicare ID",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Medicare Plan": {
+      "source": "Medicare Plan",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Medicare Effective Date": {
+      "source": "Medicare Effective Date",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Email Address": {
+      "source": "Email Address",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Mailing Addr1": {
+      "source": "Mailing Addr1",
+      "required": false,
+      "max_length": 200,
+      "field_type": "Alpha"
+    },
+    "Mailing Addr2": {
+      "source": "Mailing Addr2",
+      "required": false,
+      "max_length": 200,
+      "field_type": "Alpha"
+    },
+    "Mailing City": {
+      "source": "Mailing City",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Mailing State": {
+      "source": "Mailing State",
+      "required": false,
+      "max_length": 2,
+      "field_type": "Alpha"
+    },
+    "Mailing Zip": {
+      "source": "Mailing Zip",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Employee Status Effective End": {
+      "source": "Employee Status Effective End",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Other Status Effective End": {
+      "source": "Other Status Effective End",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Other Status Effective End 2": {
+      "source": "Other Status Effective End 2",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Other Status Effective End 3": {
+      "source": "Other Status Effective End 3",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Employee Location Effective End": {
+      "source": "Employee Location Effective End",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    },
+    "Marital Status": {
+      "source": "Marital Status",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "Hire Date": {
+      "source": "Hire Date",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha",
+      "format": "MM/DD/YYYY"
+    }
+  },
+  "transformations": {
+    "date_fields": [
+      "DOB",
+      "EffectiveStart",
+      "EffectiveEnd",
+      "PrintCardDate",
+      "EmployeeStatusStart",
+      "EmployeeLocationStart",
+      "OtherStatusStart",
+      "OtherStatusStart2",
+      "OtherStatusStart3",
+      "Medicare Effective Date",
+      "Employee Status Effective End",
+      "Other Status Effective End",
+      "Other Status Effective End 2",
+      "Other Status Effective End 3",
+      "Employee Location Effective End",
+      "Hire Date"
+    ]
+  }
+}
+

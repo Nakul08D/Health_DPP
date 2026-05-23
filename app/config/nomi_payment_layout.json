@@ -1,0 +1,206 @@
+{
+  "fileFormat": "text",
+  "delimiter": "*",
+  "hasHeader": false,
+  "hasTrailer": true,
+  "fileNameTemplate": "{sender_id}_{date}_{time}_{sequence}",
+  "fileExtension": ".txt",
+  "version": "1.3",
+  "description": "Nomi Health Payment File Layout - Updated from NOMI_PAYMENT_FILE_MAPPING.Revised.03042026.v2.xls",
+  "record_types": {
+    "HDR": {
+      "description": "Header Record",
+      "fields": [
+        "RECORD_TYPE", "FILE_ID", "FILE_DATE", "FILE_TIME", "SENDER_ID",
+        "SENDER_NAME", "RECEIVER_ID", "FILE_VERSION", "TEST_INDICATOR", "TOTAL_RECORDS"
+      ]
+    },
+    "PAY": {
+      "description": "Payment Record",
+      "fields": [
+        "RECORD_TYPE", "KEY", "PAYEE_NAME", "PAYEE_ADDRESS_1", "PAYEE_ADDRESS_2",
+        "PAYEE_CITY", "PAYEE_STATE", "PAYEE_ZIP", "PAYEE_TIN", "PAYEE_NPI",
+        "PAYMENT_DATE", "PAYMENT_AMOUNT", "ROUTING_NUMBER", "ACCOUNT_NUMBER",
+        "TRANSACTION_NUMBER", "PAYER_TIN", "PAYER_GROUP", "PAYER_NAME",
+        "PAYER_ADDRESS_1", "PAYER_ADDRESS_2", "PAYER_CITY", "PAYER_STATE",
+        "PAYER_ZIP", "PAYER_ID", "PAYER_TECH_NAME", "PAYER_TECH_EMAIL",
+        "PAYER_TECH_PHONE", "PAYER_TECH_URL", "PAYER_TECH_EXT", "PAYER_TECH_FAX",
+        "PAYER_CONTACT_NAME", "PAYER_CONTACT_EMAIL", "PAYER_CONTACT_PHONE",
+        "PAYER_CONTACT_EXT", "PAYER_CONTACT_FAX"
+      ]
+    },
+    "EOB": {
+      "description": "Explanation of Benefits Record",
+      "fields": [
+        "RECORD_TYPE", "KEY", "RECIPIENT_NAME", "RECIPIENT_ADDRESS_1",
+        "RECIPIENT_ADDRESS_2", "RECIPIENT_CITY", "RECIPIENT_STATE", "RECIPIENT_ZIP",
+        "PAYER_NAME", "PAYER_ADDRESS_1", "PAYER_ADDRESS_2", "PAYER_CITY",
+        "PAYER_STATE", "PAYER_ZIP", "PAYER_TIN", "RECIPIENT_ID", "RECIPIENT_DOB",
+        "RECIPIENT_GENDER", "RECIPIENT_RELATIONSHIP", "SUBSCRIBER_NAME",
+        "SUBSCRIBER_ID", "SUBSCRIBER_ADDRESS_1", "SUBSCRIBER_ADDRESS_2",
+        "SUBSCRIBER_CITY", "SUBSCRIBER_STATE", "SUBSCRIBER_ZIP", "GROUP_NUMBER",
+        "GROUP_NAME", "PLAN_NAME", "PLAN_ID", "EOB_DATE", "EOB_ID", "CLAIM_COUNT",
+        "TOTAL_BILLED", "TOTAL_ALLOWED"
+      ]
+    },
+    "CLP": {
+      "description": "Claim Payment Record",
+      "fields": [
+        "RECORD_TYPE", "KEY", "CLAIM_SEQUENCE", "CLAIM_ID", "CLAIM_FROM_DATE",
+        "CLAIM_TO_DATE", "TOTAL_BILLED_AMOUNT", "TOTAL_ALLOWED_AMOUNT",
+        "TOTAL_PAYMENT_AMOUNT", "TOTAL_PATIENT_RESP", "TOTAL_DISCOUNT",
+        "TOTAL_INELIGIBLE", "TOTAL_PENDED", "TOTAL_DEDUCTIBLE", "TOTAL_COPAY",
+        "TOTAL_COINSURANCE", "TOTAL_BALANCE", "TOTAL_OTHER_CARRIER", "TOTAL_INTEREST",
+        "TOTAL_PROMPT_PAY", "PATIENT_CONTROL_NUM", "CLAIM_STATUS_CODE",
+        "CLAIM_FILING_CODE", "FACILITY_CODE", "FREQ_TYPE_CODE", "DRG_CODE",
+        "DRG_WEIGHT", "COVERAGE_EXPIRATION_DATE", "RENDERING_PROVIDER_NPI",
+        "RENDERING_PROVIDER_TIN", "RENDERING_PROVIDER_FIRST_NAME",
+        "RENDERING_PROVIDER_MIDDLE_NAME", "RENDERING_PROVIDER_LAST_ORG_NAME",
+        "PATIENT_FIRST_NAME", "PATIENT_MIDDLE_NAME", "PATIENT_LAST_NAME",
+        "PATIENT_SUBSCRIBER_ID", "RELATIONSHIP_CODE", "SUBSCRIBER_FIRST_NAME",
+        "SUBSCRIBER_MIDDLE_NAME", "SUBSCRIBER_LAST_NAME", "SUBSCRIBER_ID",
+        "EMPLOYEE_ADDRESS_1", "EMPLOYEE_ADDRESS_2", "EMPLOYEE_CITY", "EMPLOYEE_ST",
+        "EMPLOYEE_ZIP_CODE", "CLAIM_RECEIVED_DATE", "CLAIM_PROCESS_DATE", "EMPLOYER",
+        "GROUP_ID", "NSA_TEMPLATE_ID", "CUSTOM_1", "CUSTOM_2", "CUSTOM_3", "CUSTOM_4",
+        "CORRECTED_SUBSCRIBER_ID", "CORRECTED_SUBSCRIBER_FIRST_NAME",
+        "CORRECTED_SUBSCRIBER_LAST_NAME", "PLAN_ID"
+      ]
+    },
+    "SVC": {
+      "description": "Service Line Record",
+      "fields": [
+        "RECORD_TYPE", "KEY", "CLAIM_ID", "SERVICE_LINE_NUM", "PROCEDURE_CODE",
+        "SERVICE_ID_QUALIFIER", "SERVICE_ID", "MODIFIER_1", "MODIFIER_2",
+        "MODIFIER_3", "MODIFIER_4", "PROCEDURE_DESC", "CUSTOM_PROC_DESCRIPTION",
+        "POS", "UNITS", "LINE_ITEM_CONTROL_NUMBER", "SERVICE_FROM_DATE",
+        "SERVICE_TO_DATE", "BILLED_AMOUNT", "ALLOWED", "PAYMENT",
+        "PATIENT_RESPONSIBILITY", "CUSTOM_ADJ_CODE1", "CUSTOM_ADJ_TEXT1",
+        "CUSTOM_ADJ_CODE2", "CUSTOM_ADJ_TEXT2", "CUSTOM_ADJ_CODE3", "CUSTOM_ADJ_TEXT3",
+        "DISCOUNT", "INELIGIBLE", "PENDED", "DEDUCTIBLE", "COPAY", "COINSURANCE",
+        "BALANCE", "OTHER_CARRIER", "RENDERING_SERVICE_PROVIDER_NPI",
+        "RENDERING_SERVICE_PROVIDER_TIN", "RENDERING_PROVIDER_LAST_ORG_NAME",
+        "RENDERING_PROVIDER_FIRST_NAME", "RENDERING_PROVIDER_MIDDLE_NAME",
+        "RENDERING_PROVIDER_TAXONOMY", "RENDERING_PROVIDER_LICENSE",
+        "RENDERING_PROVIDER_STATE", "ANESTHESIA_MINUTES", "TOOTH_NUMBER",
+        "TOOTH_SURFACE", "ORAL_CAVITY", "PROSTHESIS_CODE", "PROSTHESIS_DATE",
+        "LOCATION_NUMBER", "RATE_CODE_NUMBER", "SVC_ALLOWED", "SVC_DEDUCTION",
+        "SVC_TAX", "SVC_TOTAL_BEFORE_TAX", "SVC_AMT_MED_CAT_1", "SVC_AMT_MED_CAT_2",
+        "SVC_AMT_MED_CAT_3", "SVC_AMT_MED_CAT_4", "SVC_AMT_MED_CAT_5",
+        "SVC_QTY_MED_CAT_1", "SVC_QTY_MED_CAT_2", "SVC_QTY_MED_CAT_3",
+        "SVC_QTY_MED_CAT_4", "SVC_QTY_MED_CAT_5"
+      ]
+    },
+    "ADJ": {
+      "description": "Adjustment Record (Optional)",
+      "fields": [
+        "RECORD_TYPE", "KEY", "CLAIM_ID", "SERVICE_LINE_NUM", "ADJUSTMENT_GROUP",
+        "ADJUSTMENT_REASON", "ADJUSTMENT_AMOUNT", "HEALTH_CARE_REMARK",
+        "ADJUSTMENT_QUANTITY"
+      ]
+    },
+    "DED": {
+      "description": "Deductible Record (Optional)",
+      "fields": [
+        "RECORD_TYPE", "KEY", "DEDUCTIBLE_LINE_NUM", "DEDUCTIBLE_CATEGORY",
+        "DEDUCTIBLE_AMOUNT", "DEDUCTIBLE_MET", "DEDUCTIBLE_REMAINING",
+        "DEDUCTIBLE_NAME", "DEDUCTIBLE_YEAR"
+      ]
+    },
+    "PLB": {
+      "description": "Provider Level Adjustment Record (Optional)",
+      "fields": [
+        "RECORD_TYPE", "KEY", "ADJUSTMENT_REASON_CODE", "ADJUSTMENT_AMOUNT"
+      ]
+    },
+    "TS": {
+      "description": "Transaction Set Record (Optional)",
+      "fields": [
+        "RECORD_TYPE", "KEY", "SUBSIDIARY_PROVIDER_IDENTIFIER", "FACILITY_TYPE_CODE",
+        "FISCAL_PERIOD_DATE", "TOTAL_CLAIM_COUNT", "TOTAL_CLAIM_CHARGE_AMOUNT",
+        "TOTAL_MSP_PAYER_AMOUNT", "TOTAL_NON_LAB_CHARGE", "TOTAL_HCPCS_REPORTED_CHARGE_AMOUNT",
+        "TOTAL_HCPCS_PAYABLE_AMOUNT", "TOTAL_PROFESSIONAL_COMPONENT_AMOUNT",
+        "TOTAL_MSP_PATIENT_LIABILITY_MET_AMOUNT", "TOTAL_PATIENT_REIMBURSEMENT_AMOUNT",
+        "TOTAL_PIP_CLAIM_COUNT", "TOTAL_PIP_ADJUSTMENT_AMOUNT", "TOTAL_DRG_AMOUNT",
+        "TOTAL_FEDERAL_SPECIFIC_AMOUNT", "TOTAL_HOSPITAL_SPECIFIC_AMOUNT",
+        "TOTAL_DISPROPORTIONATE_AMOUNT", "TOTAL_CAPITAL_AMOUNT",
+        "TOTAL_INDIRECT_MEDICAL_EDUCATION_AMOUNT", "TOTAL_OUTLIER_DAY_COUNT",
+        "TOTAL_DAY_OUTLIER_AMOUNT", "TOTAL_COST_OUTLIER_AMOUNT", "AVERAGE_DRG_LENGTH_OF_STAY",
+        "TOTAL_DISCHARGE_COUNT", "TOTAL_COST_REPORT_DAY_COUNT", "TOTAL_COVERED_DAY_COUNT",
+        "TOTAL_NONCOVERED_DAY_COUNT", "TOTAL_MSP_PASS_THROUGH_AMOUNT", "AVERAGE_DRG_WEIGHT",
+        "TOTAL_PPS_CAPITAL_FSP_DRG_AMOUNT", "TOTAL_PPS_CAPITAL_HSP_DRG_AMOUNT",
+        "TOTAL_PPS_DSH_DRG_AMOUNT"
+      ]
+    },
+    "MIA": {
+      "description": "Medicare Inpatient Adjudication Record (Optional)",
+      "fields": [
+        "RECORD_TYPE", "KEY", "CLAIM_ID", "COVERED_DAYS_OR_VISITS_COUNT",
+        "PPS_OPERATING_OUTLIER_AMOUNT", "LIFETIME_PSYCHIATRIC_DAYS_COUNT",
+        "CLAIM_DRG_AMOUNT", "CLAIM_PAYMENT_REMARK_CODE_MIA05",
+        "CLAIM_DISPROPORTIONATE_SHARE_AMOUNT", "CLAIM_MSP_PASS_THROUGH_AMOUNT",
+        "CLAIM_PPS_CAPITAL_AMOUNT", "PPS_CAPITAL_FSP_DRG_AMOUNT",
+        "PPS_CAPITAL_HSP_DRG_AMOUNT", "PPS_CAPITAL_DSH_DRG_AMOUNT",
+        "OLD_CAPITAL_AMOUNT", "PPS_CAPITAL_IME_AMOUNT",
+        "PPS_OPERATING_HOSPITAL_SPECIFIC_DRG_AMOUNT", "COST_REPORT_DAY_COUNT",
+        "PPS_OPERATING_FEDERAL_SPECIFIC_DRG_AMOUNT", "CLAIM_PPS_CAPITAL_OUTLIER_AMOUNT",
+        "CLAIM_INDIRECT_TEACHING_AMOUNT", "NONPAYABLE_PROFESSIONAL_COMPONENT_AMOUNT",
+        "CLAIM_PAYMENT_REMARK_CODE_MIA20", "CLAIM_PAYMENT_REMARK_CODE_MIA21",
+        "CLAIM_PAYMENT_REMARK_CODE_MIA22", "CLAIM_PAYMENT_REMARK_CODE_MIA23",
+        "PPS_CAPITAL_EXCEPTION_AMOUNT"
+      ]
+    },
+    "MOA": {
+      "description": "Medicare Outpatient Adjudication Record (Optional)",
+      "fields": [
+        "RECORD_TYPE", "KEY", "CLAIM_ID", "REIMBURSEMENT_RATE",
+        "CLAIM_HCPCS_PAYABLE_AMOUNT", "CLAIM_PAYMENT_REMARK_CODE_MOA03",
+        "CLAIM_PAYMENT_REMARK_CODE_MOA04", "CLAIM_PAYMENT_REMARK_CODE_MOA05",
+        "CLAIM_PAYMENT_REMARK_CODE_MOA06", "CLAIM_PAYMENT_REMARK_CODE_MOA07",
+        "CLAIM_ESRD_PAYMENT_AMOUNT", "NONPAYABLE_PROFESSIONAL_COMPONENT_AMOUNT"
+      ]
+    },
+    "TRL": {
+      "description": "Trailer Record",
+      "fields": [
+        "RECORD_TYPE", "TOTAL_RECORDS", "TOTAL_CLAIMS", "TOTAL_SERVICES",
+        "TOTAL_BILLED", "TOTAL_ALLOWED", "TOTAL_PAID"
+      ]
+    }
+  },
+  "defaults": {
+    "SENDER_ID": "TPA0001",
+    "SENDER_NAME": "Qualexa",
+    "RECEIVER_ID": "841905194",
+    "FILE_VERSION": "1.3",
+    "TEST_INDICATOR": "T",
+    "PAYER_NAME": "Qualexa",
+    "PAYER_ADDRESS_1": "10996 Four Seasons Pl",
+    "PAYER_ADDRESS_2": "Suite 100A",
+    "PAYER_CITY": "Crown Point",
+    "PAYER_STATE": "IN",
+    "PAYER_ZIP": "46307"
+  },
+  "data_gaps": [
+    "Bank account information (ROUTING_NUMBER, ACCOUNT_NUMBER) - Required for payment routing",
+    "Adjustment group and CARC code mappings - Need mapping from ex_code",
+    "Deductible tracking - DED record cannot be fully populated",
+    "Health Care Remark Codes - Not tracked in database"
+  ],
+  "configuration_required": [
+    "TPA identifier (SENDER_ID)",
+    "TPA name (SENDER_NAME) - Use Qualexa",
+    "Test/Production indicator (TEST_INDICATOR)",
+    "Payer TIN",
+    "Technical contact details",
+    "Business contact details"
+  ],
+  "notes": {
+    "receiver_id": "Nomi Health identifier is 841905194 (not 1NOMI)",
+    "payer_name": "The TPA is Qualexa - use Qualexa info for payer fields",
+    "decimal_format": "Amounts use implied decimal format (12345 = $123.45)",
+    "tin_format": "TIN fields should be 9 digits only - strip non-numeric characters",
+    "npi_format": "NPI fields should be 10 digits only - strip non-numeric characters"
+  }
+}
+
+

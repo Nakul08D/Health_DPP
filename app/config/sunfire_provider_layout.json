@@ -1,0 +1,35 @@
+{
+  "standard_fields": [
+    {"field_number": 1, "field_name": "NPI", "field_format": "NUMERIC", "required": "R", "source_field": "npi", "default_value": null, "transformation": "string_value", "max_length": 10},
+    {"field_number": 2, "field_name": "Address1", "field_format": "TEXT", "required": "R", "source_field": "street_address1", "default_value": null, "transformation": "string_value", "max_length": 200},
+    {"field_number": 3, "field_name": "Address2", "field_format": "TEXT", "required": "C", "source_field": "street_address2", "default_value": null, "transformation": "string_value", "max_length": 100},
+    {"field_number": 4, "field_name": "City", "field_format": "TEXT", "required": "R", "source_field": "city", "default_value": null, "transformation": "string_value", "max_length": 50},
+    {"field_number": 5, "field_name": "State", "field_format": "TEXT", "required": "R", "source_field": "state_code", "default_value": null, "transformation": "string_value", "max_length": 2},
+    {"field_number": 6, "field_name": "Zip", "field_format": "ALPHANUMERIC", "required": "R", "source_field": "zip_code", "default_value": null, "transformation": "zip_code_5", "max_length": 5},
+    {"field_number": 7, "field_name": "PCPID", "field_format": "ALPHANUMERIC", "required": "C", "source_field": "provider_id", "default_value": null, "transformation": "string_value", "max_length": 50, "note": "Optional if provider is not a PCP"},
+    {"field_number": 8, "field_name": "AcceptingNewPatients", "field_format": "TEXT", "required": "R", "source_field": "accepting_new_patients", "default_value": "Y", "transformation": "boolean_yn", "valid_values": ["Y", "N"], "max_length": 1},
+    {"field_number": 9, "field_name": "PCPIndicator", "field_format": "TEXT", "required": "R", "source_field": "pcp_indicator", "default_value": "N", "transformation": "boolean_yn", "valid_values": ["Y", "N"], "max_length": 1},
+    {"field_number": 10, "field_name": "NetworkCode", "field_format": "ALPHANUMERIC", "required": "R", "source_field": "network_code", "default_value": null, "transformation": "string_value", "max_length": 20},
+    {"field_number": 11, "field_name": "GroupName", "field_format": "TEXT", "required": "C", "source_field": "provider_group_name", "default_value": null, "transformation": "string_value", "max_length": 250, "note": "Required if provider has more than one PCP ID for same location and network"},
+    {"field_number": 12, "field_name": "MedicalGroupID", "field_format": "ALPHANUMERIC", "required": "C", "source_field": "medical_group_id", "default_value": null, "transformation": "string_value", "max_length": 100, "note": "Mandatory for California plans"},
+    {"field_number": 13, "field_name": "Rating", "field_format": "NUMERIC", "required": "O", "source_field": "rating", "default_value": null, "transformation": "numeric_value", "valid_values": ["1", "2", "3", "4", "5"], "max_length": 1},
+    {"field_number": 14, "field_name": "PreferredIndicator", "field_format": "TEXT", "required": "O", "source_field": "preferred_indicator", "default_value": "N", "transformation": "boolean_yn", "valid_values": ["Y", "N"], "max_length": 1}
+  ],
+  "field_transformations": {
+    "string_value": "Return string value as-is, respecting max_length",
+    "zip_code_5": "Extract first 5 digits of zip code",
+    "boolean_yn": "Convert boolean to Y/N",
+    "numeric_value": "Return numeric value as string"
+  },
+  "notes": {
+    "file_format": "Pipe delimited text file",
+    "delimiter": "|",
+    "file_naming": "Provider_YYYYMMDD_hhmmss.txt",
+    "required_codes": {
+      "R": "Required",
+      "O": "Optional",
+      "C": "Conditional"
+    },
+    "description": "Sunfire Provider file layout specification - pipe delimited format with 14 fields"
+  }
+}

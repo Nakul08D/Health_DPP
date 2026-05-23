@@ -1,0 +1,258 @@
+{
+  "fileFormat": "pipe_delimited",
+  "delimiter": "|",
+  "hasHeader": true,
+  "hasTrailer": false,
+  "fileNameTemplate": "QUALX_PaidClaims_{date}",
+  "field_mappings": {
+    "Cigna Claim Number": {
+      "source": "cigna_claim_number",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Payer Assigned Claim Number": {
+      "source": "payer_assigned_claim_number",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Claim Line Sequence": {
+      "source": "claim_line_sequence",
+      "required": true,
+      "max_length": 10,
+      "field_type": "Numeric"
+    },
+    "Tax Identification Number": {
+      "source": "tax_identification_number",
+      "required": false,
+      "max_length": 15,
+      "field_type": "Alpha"
+    },
+    "NPI": {
+      "source": "npi",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Numeric"
+    },
+    "Provider Last Name or Company Name": {
+      "source": "provider_last_name_or_company_name",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Provider First Name": {
+      "source": "provider_first_name",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Alternate Member ID": {
+      "source": "alternate_member_id",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Social Security Number": {
+      "source": "social_security_number",
+      "required": false,
+      "max_length": 11,
+      "field_type": "Alpha"
+    },
+    "Patient Last Name": {
+      "source": "patient_last_name",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Patient First Name": {
+      "source": "patient_first_name",
+      "required": true,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Patient Date of Birth": {
+      "source": "patient_date_of_birth",
+      "required": true,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "Cigna Policy Number": {
+      "source": "cigna_policy_number",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Payer Assigned Group Number": {
+      "source": "payer_assigned_group_number",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Group Name": {
+      "source": "group_name",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Network": {
+      "source": "network",
+      "required": false,
+      "max_length": 20,
+      "field_type": "Alpha"
+    },
+    "Check Number": {
+      "source": "check_number",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Check Date": {
+      "source": "check_date",
+      "required": false,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "Payee Name": {
+      "source": "payee_name",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Payee Address 1": {
+      "source": "payee_address_1",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Payee Address 2": {
+      "source": "payee_address_2",
+      "required": false,
+      "max_length": 100,
+      "field_type": "Alpha"
+    },
+    "Payee City": {
+      "source": "payee_city",
+      "required": false,
+      "max_length": 50,
+      "field_type": "Alpha"
+    },
+    "Payee State": {
+      "source": "payee_state",
+      "required": false,
+      "max_length": 2,
+      "field_type": "Alpha"
+    },
+    "Payee Zip": {
+      "source": "payee_zip",
+      "required": false,
+      "max_length": 10,
+      "field_type": "Alpha"
+    },
+    "Date of Service From": {
+      "source": "date_of_service_from",
+      "required": true,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "Date of Service To": {
+      "source": "date_of_service_to",
+      "required": true,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "Cigna Process Date": {
+      "source": "cigna_process_date",
+      "required": false,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "Paid Date": {
+      "source": "paid_date",
+      "required": true,
+      "max_length": 8,
+      "field_type": "Numeric",
+      "format": "YYYYMMDD"
+    },
+    "Charge": {
+      "source": "charge",
+      "required": true,
+      "max_length": 15,
+      "field_type": "Decimal"
+    },
+    "Allowed Amount": {
+      "source": "allowed_amount",
+      "required": true,
+      "max_length": 15,
+      "field_type": "Decimal"
+    },
+    "Paid Amount": {
+      "source": "paid_amount",
+      "required": true,
+      "max_length": 15,
+      "field_type": "Decimal"
+    },
+    "Copayment": {
+      "source": "copayment",
+      "required": false,
+      "max_length": 15,
+      "field_type": "Decimal"
+    },
+    "Coinsurance": {
+      "source": "coinsurance",
+      "required": false,
+      "max_length": 15,
+      "field_type": "Decimal"
+    },
+    "Deductible": {
+      "source": "deductible",
+      "required": false,
+      "max_length": 15,
+      "field_type": "Decimal"
+    },
+    "COB Amount": {
+      "source": "cob_amount",
+      "required": false,
+      "max_length": 15,
+      "field_type": "Decimal"
+    },
+    "Non Covered Amount": {
+      "source": "non_covered_amount",
+      "required": false,
+      "max_length": 15,
+      "field_type": "Decimal"
+    }
+  },
+  "transformations": {
+    "date_fields": [
+      "Patient Date of Birth",
+      "Check Date",
+      "Date of Service From",
+      "Date of Service To",
+      "Cigna Process Date",
+      "Paid Date"
+    ],
+    "decimal_fields": [
+      "Charge",
+      "Allowed Amount",
+      "Paid Amount",
+      "Copayment",
+      "Coinsurance",
+      "Deductible",
+      "COB Amount",
+      "Non Covered Amount"
+    ]
+  },
+  "validation_rules": {
+    "date_format": "^\\d{8}$",
+    "npi_format": "^\\d{10}$",
+    "state_format": "^[A-Z]{2}$",
+    "decimal_format": "^-?\\d+\\.?\\d*$"
+  }
+}
+

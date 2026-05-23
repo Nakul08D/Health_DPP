@@ -1,0 +1,196 @@
+{
+  "delimiter": "|",
+  "has_header": true,
+  "headers": [
+    "MEMBER_ID",
+    "MEMBER_LAST_NAME",
+    "MEMBER_FIRST_NAME",
+    "MEMBER_MIDDLE_INITIAL",
+    "MEMBER_GENDER",
+    "MEMBER_DATE_OF_BIRTH",
+    "MEMBER_ADDRESS1",
+    "MEMBER_ADDRESS2",
+    "MEMBER_CITY",
+    "MEMBER_STATE",
+    "MEMBER_ZIP_CODE",
+    "MEMBER_PHONE_NUMBER",
+    "PLAN_EFFECTIVE_DATE",
+    "PLAN_TERM_DATE",
+    "DATE_OF_DEATH",
+    "CLIENT_INTERNAL_MAPPING_CODE",
+    "MTM_EFFECTIVE_DATE",
+    "MEMBER_MBI",
+    "CMS_CONTRACT_NUMBER",
+    "CMS_PBP_NUMBER",
+    "CARRIER",
+    "ACCOUNT",
+    "GROUP",
+    "ACCESSIBLE_FORMAT",
+    "ISO_LANGUAGE",
+    "MEMBER_PRIMARY_LANGUAGE",
+    "NEEDS_TRANSLATION",
+    "DMP_STATUS",
+    "DMP_DATE"
+  ],
+  "field_mappings": {
+    "MEMBER_ID": {
+      "source": "MEMBER_ID",
+      "required": true,
+      "max_length": 50
+    },
+    "MEMBER_LAST_NAME": {
+      "source": "MEMBER_LAST_NAME",
+      "required": true,
+      "max_length": 100
+    },
+    "MEMBER_FIRST_NAME": {
+      "source": "MEMBER_FIRST_NAME",
+      "required": true,
+      "max_length": 100
+    },
+    "MEMBER_MIDDLE_INITIAL": {
+      "source": "MEMBER_MIDDLE_INITIAL",
+      "required": false,
+      "max_length": 1
+    },
+    "MEMBER_GENDER": {
+      "source": "MEMBER_GENDER",
+      "required": false,
+      "max_length": 1
+    },
+    "MEMBER_DATE_OF_BIRTH": {
+      "source": "MEMBER_DATE_OF_BIRTH",
+      "required": false,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "MEMBER_ADDRESS1": {
+      "source": "MEMBER_ADDRESS1",
+      "required": false,
+      "max_length": 100
+    },
+    "MEMBER_ADDRESS2": {
+      "source": "MEMBER_ADDRESS2",
+      "required": false,
+      "max_length": 100
+    },
+    "MEMBER_CITY": {
+      "source": "MEMBER_CITY",
+      "required": false,
+      "max_length": 50
+    },
+    "MEMBER_STATE": {
+      "source": "MEMBER_STATE",
+      "required": false,
+      "max_length": 2
+    },
+    "MEMBER_ZIP_CODE": {
+      "source": "MEMBER_ZIP_CODE",
+      "required": false,
+      "max_length": 10
+    },
+    "MEMBER_PHONE_NUMBER": {
+      "source": "MEMBER_PHONE_NUMBER",
+      "required": false,
+      "max_length": 10
+    },
+    "PLAN_EFFECTIVE_DATE": {
+      "source": "PLAN_EFFECTIVE_DATE",
+      "required": false,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "PLAN_TERM_DATE": {
+      "source": "PLAN_TERM_DATE",
+      "required": false,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "DATE_OF_DEATH": {
+      "source": "DATE_OF_DEATH",
+      "required": false,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "CLIENT_INTERNAL_MAPPING_CODE": {
+      "source": "CLIENT_INTERNAL_MAPPING_CODE",
+      "required": false,
+      "max_length": 50
+    },
+    "MTM_EFFECTIVE_DATE": {
+      "source": "MTM_EFFECTIVE_DATE",
+      "required": false,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    },
+    "MEMBER_MBI": {
+      "source": "MEMBER_MBI",
+      "required": false,
+      "max_length": 50
+    },
+    "CMS_CONTRACT_NUMBER": {
+      "source": "CMS_CONTRACT_NUMBER",
+      "required": false,
+      "max_length": 20
+    },
+    "CMS_PBP_NUMBER": {
+      "source": "CMS_PBP_NUMBER",
+      "required": false,
+      "max_length": 20
+    },
+    "CARRIER": {
+      "source": "CARRIER",
+      "required": false,
+      "max_length": 50
+    },
+    "ACCOUNT": {
+      "source": "ACCOUNT",
+      "required": false,
+      "max_length": 50
+    },
+    "GROUP": {
+      "source": "GROUP",
+      "required": false,
+      "max_length": 50
+    },
+    "ACCESSIBLE_FORMAT": {
+      "source": "ACCESSIBLE_FORMAT",
+      "required": false,
+      "max_length": 50
+    },
+    "ISO_LANGUAGE": {
+      "source": "ISO_LANGUAGE",
+      "required": false,
+      "max_length": 10
+    },
+    "MEMBER_PRIMARY_LANGUAGE": {
+      "source": "MEMBER_PRIMARY_LANGUAGE",
+      "required": false,
+      "max_length": 100
+    },
+    "NEEDS_TRANSLATION": {
+      "source": "NEEDS_TRANSLATION",
+      "required": false,
+      "max_length": 10
+    },
+    "DMP_STATUS": {
+      "source": "DMP_STATUS",
+      "required": false,
+      "max_length": 50
+    },
+    "DMP_DATE": {
+      "source": "DMP_DATE",
+      "required": false,
+      "max_length": 10,
+      "format": "YYYY-MM-DD"
+    }
+  },
+  "validation_rules": {
+    "date_format": "YYYY-MM-DD"
+  },
+  "file_config": {
+    "production_pattern": "Qualexa_Eligibility_{timestamp}.txt",
+    "test_pattern": "Qualexa_Eligibility_TEST_{timestamp}.txt",
+    "timestamp_format": "%Y%m%d_%H%M%S"
+  }
+}
